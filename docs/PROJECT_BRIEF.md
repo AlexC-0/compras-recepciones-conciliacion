@@ -1,4 +1,4 @@
-﻿# Alcance y reglas de negocio
+# Alcance y reglas de negocio
 
 Compras, recepciones y conciliación conecta un perfil autenticado con proveedores y referencias, borradores y confirmación de pedidos, recepciones parciales, facturas ficticias y conciliación acumulada. Es una aplicación local de un único repositorio, sin ERP, pagos, impuestos, descuentos, portes, contabilidad ni conversiones de moneda o unidades.
 
@@ -31,20 +31,32 @@ Se calcula por línea de pedido, sin asignar facturas a recepciones concretas:
 - Facturada pendiente de recibir = máximo de facturada menos recibida y cero.
 - También se conserva la cantidad pendiente de facturar respecto de la pedida.
 
-Las cantidades y los precios se presentan separados. Una parcialidad no supone discrepancia de precio. Cada precio facturado identifica documento y línea, precio acordado, subtotal, esperado y diferencia. No se compensan diferencias de líneas distintas. Un pedido con cantidades pendientes no se presenta con cantidades completas; no hay acción de cierre ni de resolución manual.
+Las cantidades y los precios se presentan separados. Una parcialidad no supone discrepancia de precio. Cada precio facturado identifica documento y línea, precio acordado, subtotal, esperado y diferencia. No se compensan diferencias de líneas distintas. Un pedido con cantidades pendientes no se presenta con cantidades completas; no hay acción de cierre; las decisiones justificadas se consultan por línea de factura.
+
+## Decisiones de precio
+
+La unidad de decisión es una línea concreta de factura ficticia vinculada a su línea de pedido. Los estados son sin diferencia, diferencia pendiente de justificar, diferencia aceptada y aceptación que requiere revisión. La comparación exacta de precios permite justificar incluso un efecto monetario redondeado de 0,00 EUR.
+
+Administración acepta o reabre con motivo obligatorio, recortado y de máximo 1000 caracteres. Cada actuación añade una versión inmutable con actor autenticado, instante del servidor, motivo y fotografía calculada en servidor: pedido y líneas, factura, cantidad, precios, subtotales, diferencia, cantidades acumuladas y revisión del sustento. Compras y Recepción solo consultan. Reabrir conserva la aceptación anterior y devuelve la diferencia a pendiente.
+
+La fotografía histórica explica los datos evaluados; la consulta actual refleja documentos posteriores. Aceptar no corrige una factura, no compensa otras líneas y no altera importes, cantidades ni referencias. No completa pendientes ni permite cerrar pedidos.
+
+La revisión del sustento pertenece a la línea del pedido y cambia al registrar una recepción o factura que la afecte. La versión de decisión pertenece a la línea facturada y cambia al añadir una actuación. Un cambio en otra línea no invalida decisiones ajenas; un replay no modifica ninguna revisión. Una aceptación con sustento antiguo requiere nueva revisión explícita y conserva su fotografía. Las futuras rectificaciones utilizarán el mismo punto compartido de actualización, sin implementarse ahora.
+
+Las mutaciones esperan ambas versiones. La información obsoleta devuelve 409 sin escrituras parciales; consultar información vigente no reemplaza automáticamente las versiones del intento conservado. La respuesta idempotente identifica la operación original; el estado vigente procede de una consulta posterior.
 
 ## Permisos y trazabilidad
 
-Compras crea proveedores, referencias y pedidos, edita borradores y confirma. Recepción consulta pedidos confirmados y registra recepciones. Administración consulta pedidos y recepciones y registra facturas ficticias, sin privilegios de superusuario. Los tres consultan documentos, actividad y conciliación. La falta de sesión devuelve 401; una escritura de otro perfil devuelve 403; un borrador ajeno al perfil devuelve 404.
+Compras crea proveedores, referencias y pedidos, edita borradores y confirma. Recepción consulta pedidos confirmados y registra recepciones. Administración consulta pedidos y recepciones y registra facturas ficticias y decisiones justificadas de precio, sin privilegios de superusuario. Los tres consultan documentos, actividad y conciliación. La falta de sesión devuelve 401; una escritura de otro perfil devuelve 403; un borrador ajeno al perfil devuelve 404.
 
 Sesiones de servidor con expiración, cuentas activas, hash scrypt, cookie HttpOnly/SameSite, protección CSRF y origen y limitación de intentos. No hay secretos de sesión en localStorage. La auditoría conserva actor, instante del servidor, acción, entidad, líneas, transición y UUID de operación; no registra credenciales, cookies ni claves de idempotencia. Las fechas documentales son DATE y los eventos TIMESTAMPTZ.
 
 ## Integridad y concurrencia
 
-La clave idempotente se bloquea por actor y operación antes de la cabecera. Recepciones, facturas, edición y confirmación bloquean la misma cabecera. Después del bloqueo se releen sesión y acumulados; documento, líneas, evento y resultado se escriben en un único cliente y transacción. Los límites de bloqueo y conflictos transaccionales se traducen a errores comprensibles. Las claves foráneas, unicidad y restricciones de PostgreSQL complementan las validaciones del servicio.
+La clave idempotente se bloquea por actor y operación antes de la cabecera. Recepciones, facturas, decisiones de precio, edición y confirmación bloquean la misma cabecera. Después del bloqueo se releen sesión y acumulados; documento, líneas, evento y resultado se escriben en un único cliente y transacción. Los límites de bloqueo y conflictos transaccionales se traducen a errores comprensibles. Las claves foráneas, unicidad y restricciones de PostgreSQL complementan las validaciones del servicio.
 
 ## Evolución pendiente de V1
 
-Resolución justificada de diferencias; anulación íntegra y trazable de recepciones y facturas; sustitutos vinculados al original; recálculo y revisión de resoluciones cuando cambien sus datos; cancelación solo sin documentos activos; cierre únicamente con cantidades completadas y diferencias corregidas o aceptadas; mantenimiento adicional, filtros y navegación de pendientes; respaldo, restauración y aceptación desde instalación limpia.
+Anulación íntegra y trazable de recepciones y facturas; sustitutos vinculados al original; revisión del sustento ante futuras rectificaciones; cancelación solo sin documentos activos; cierre únicamente con cantidades completadas y diferencias corregidas o aceptadas; mantenimiento adicional, filtros y navegación de pendientes; respaldo, restauración y aceptación desde instalación limpia.
 
 Las rectificaciones futuras conservarán originales y referencias. No incorporarán pagos, abonos fiscales, contabilidad ni devoluciones físicas. La implementación actual no constituye el cierre de V1.

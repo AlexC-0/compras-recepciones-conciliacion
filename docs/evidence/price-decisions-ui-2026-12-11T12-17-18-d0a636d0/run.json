@@ -1,0 +1,112 @@
+{
+  "prepare": {
+    "directory": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0",
+    "supplier": "Suministros de justificación 1796991494338",
+    "code": "JUNTA-1796991494338",
+    "zeroCode": "ARANDELA-1796991494338",
+    "number": "142",
+    "zeroNumber": "143",
+    "orderId": "9b7fcfe1-83a5-4380-8d5b-47b7ad594245",
+    "zeroOrderId": "73979d15-57d5-42b7-833d-f49e566a2b6a",
+    "firstReference": "Factura ficticia acordada 1796991494338",
+    "differenceReference": "Factura ficticia con diferencia 1796991494338",
+    "zeroReference": "Factura ficticia con efecto cero 1796991494338",
+    "receiptReference": "Albarán ficticio de justificación 1796991494338"
+  },
+  "receive": {
+    "received": "6.000"
+  },
+  "accept": {
+    "state": "accepted",
+    "originalsUnchanged": true,
+    "subtotal": "26.00",
+    "expected": "25.00",
+    "difference": "1.00",
+    "pendingReceipt": "4.000"
+  },
+  "read_compras": {
+    "historyReadable": true,
+    "writeControlsVisible": false
+  },
+  "read_recepcion": {
+    "historyReadable": true,
+    "writeControlsVisible": false
+  },
+  "change": {
+    "state": "review_required",
+    "receivedThen": "6.000",
+    "receivedNow": "7.000",
+    "changedDocuments": [
+      "Albarán ficticio de justificación 1796991494338 adicional"
+    ]
+  },
+  "review-reopen": {
+    "state": "pending",
+    "history": [
+      {
+        "version": 1,
+        "action": "accepted",
+        "reason": "Precio excepcional de suministro urgente documentado",
+        "received": "6.000"
+      },
+      {
+        "version": 2,
+        "action": "accepted",
+        "reason": "Aceptación revisada tras comprobar la recepción adicional",
+        "received": "7.000"
+      },
+      {
+        "version": 3,
+        "action": "reopened",
+        "reason": "Reapertura para contrastar la condición de suministro",
+        "received": "7.000"
+      }
+    ],
+    "pendingReceipt": "3.000"
+  },
+  "zero": {
+    "state": "accepted",
+    "agreed": "1.0000",
+    "invoiced": "1.0001",
+    "difference": "0.00"
+  },
+  "recoveryAttempt": {
+    "passed": false,
+    "error": "El selector exacto del motivo dejó de coincidir al contener texto; se conserva el intento y se añade aria-label explícito."
+  },
+  "recovery": {
+    "attempts": 2,
+    "sameKey": true,
+    "conflict": 409,
+    "draftPreserved": true,
+    "explicitNewDecision": true,
+    "newHistoryEntries": 1,
+    "state": "accepted"
+  },
+  "visual": {
+    "viewports": [
+      1440,
+      768,
+      375
+    ],
+    "pageOverflow": false,
+    "keyboardNextControl": "Ver documentos de origen",
+    "pendingQuantitiesVisible": true,
+    "finalHistoryEntries": 4,
+    "os": "Windows 10 Home x64 10.0.19045",
+    "browser": "Chrome 158.0.0.0"
+  },
+  "browserCleanup": {
+    "logout": true,
+    "auxiliaryTabsOpened": 1,
+    "auxiliaryTabsClosed": 1,
+    "sharedWindowsAndContextsClosed": 0
+  },
+  "console": {
+    "expectedAnonymousSession401": 1,
+    "expectedConflict409": 2,
+    "externalScriptBlockedByCsp": 1,
+    "applicationExceptions": 0
+  },
+  "recordedAt": "2026-12-11T12:28:22.141Z"
+}

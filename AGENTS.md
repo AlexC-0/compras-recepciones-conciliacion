@@ -15,3 +15,9 @@
 - En navegador compartido, identificar primero la pestaña autorizada del proyecto. No cerrar navegadores ni contextos compartidos. Cerrar solo la pestaña de prueba propia y desconectar solo el ejecutor propio.
 - Registrar por separado comprobaciones ejecutadas y pendientes. Cada ejecución conserva una ruta nueva, incluidos ensayos fallidos corregidos.
 - Usa nombres del dominio en archivos, pantallas y ejemplos. Documenta funcionalidades, configuración, decisiones, comprobaciones y limitaciones, sin relatos de coordinación ni firmas automáticas.
+
+- Decisiones de precio por línea de factura: solo Administración escribe; los tres perfiles leen. Motivo recortado de 1 a 1000 caracteres. Aceptar no modifica documentos, acuerdos, precios, importes ni pendientes.
+- Mantener separados versión de decisión y revisión del sustento por línea de pedido. Recepciones/facturas y futuras rectificaciones usan recordSupportChange bajo la misma cabecera y transacción; solo las líneas afectadas cambian. Los replays no cambian revisiones.
+- Comparar las dos versiones esperadas después de bloquear. Decisión, fotografía del servidor, evento y resultado idempotente se confirman juntos. Distinguir resultado original de consulta vigente; ante 409 conservar intento y pedir nueva decisión explícita.
+- Conservar inmutables support_changes y price_decision_actions. Reapertura y revisión añaden actuaciones, con actor, instante y motivo, sin reescribir fotografías anteriores.
+- Compatibilidad de migraciones históricas limitada a las dos huellas acreditadas de 001 y de 002; conservar los valores persistidos. Rechazar cualquier otro SQL. Nuevas migraciones UTF-8 sin BOM y LF, con eol=lf en Git. No regenerar inventarios ni recibos históricos.

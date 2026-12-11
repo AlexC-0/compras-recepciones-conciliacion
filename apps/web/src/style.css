@@ -587,3 +587,88 @@ tbody tr:last-child td {
     padding: 12px 10px;
   }
 }
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 12px;
+  color: #203730;
+  border: 1px solid #aebeb3;
+  border-radius: 5px;
+  background: white;
+  resize: vertical;
+  outline-offset: 4px;
+}
+.decision-list {
+  padding: 0;
+  list-style: none;
+}
+.decision-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.decision-list p {
+  margin: 8px 0 0;
+}
+.decision-detail {
+  margin-top: 28px;
+  border-top: 2px solid var(--line);
+  padding-top: 15px;
+}
+.decision-state {
+  line-height: 1.8;
+}
+.decision-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 24px;
+  font-size: 13px;
+}
+.decision-values div {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.decision-values dt {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.decision-values dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.decision-form {
+  border-top: 1px solid var(--line);
+  margin-top: 25px;
+  padding-top: 15px;
+}
+.decision-history {
+  padding-left: 24px;
+}
+.decision-history > li {
+  padding: 10px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+.decision-history p {
+  font-size: 13px;
+}
+.decision-history summary {
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .decision-values {
+    grid-template-columns: 1fr;
+  }
+  .decision-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

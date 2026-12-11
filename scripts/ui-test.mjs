@@ -1,4 +1,6 @@
-﻿import { chromium } from "playwright-core";
+import { chromium } from "playwright-core";
+import { resolve } from "node:path";
+import { priceDecisionStep } from "../tests/price-decisions-ui.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { config, url } from "./local-db.mjs";
@@ -92,11 +94,9 @@ try {
   await page
     .getByLabel("Proveedor", { exact: true })
     .selectOption({ label: supplier });
-  await page
-    .getByLabel("Referencia 1", { exact: true })
-    .selectOption({
-      label: code + " · Tornillo de acero de demostración (unidad)",
-    });
+  await page.getByLabel("Referencia 1", { exact: true }).selectOption({
+    label: code + " · Tornillo de acero de demostración (unidad)",
+  });
   await fill("Cantidad 1", "10");
   await fill("Precio unitario 1", "12.5000");
   await button("Crear borrador");
@@ -166,7 +166,7 @@ try {
     )
       throw Error("Desbordamiento global");
   }
-  result.completed = true;
+
   result.supplier = supplier;
   result.expected = {
     received: "6.000",
@@ -176,8 +176,30 @@ try {
     difference: "1.00",
   };
   await logout();
+  const decisionProof = {};
+  let data = { directory: resolve(folder) };
+  for (const [role, steps] of [
+    ["compras", ["prepare"]],
+    ["recepcion", ["receive"]],
+    ["administracion", ["accept"]],
+    ["compras", ["read"]],
+    ["recepcion", ["read", "change"]],
+    ["administracion", ["review-reopen", "zero", "recovery"]],
+  ]) {
+    await login(role);
+    for (const step of steps) {
+      const observed = await priceDecisionStep(page, step, data);
+      decisionProof[role + ":" + step] = observed;
+      if (step === "prepare") data = observed;
+    }
+    await logout();
+  }
+  result.priceDecisions = decisionProof;
+  result.completed = true;
 } catch (error) {
-  result.error = error.message;
+  result.error =
+    "Fallo en prueba de interfaz: " +
+    (error instanceof Error ? error.name : "desconocido");
 } finally {
   result.finishedAt = new Date().toISOString();
   writeFileSync(`${folder}/run.json`, JSON.stringify(result, null, 2));

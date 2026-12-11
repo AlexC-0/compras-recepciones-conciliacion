@@ -16,7 +16,7 @@
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
-    "test:integration": "node --test --test-concurrency=1 tests/integration.ts",
+    "test:integration": "node --test --test-concurrency=1 tests/integration.ts tests/price-decisions.ts tests/migration-fingerprints.ts",
     "test:ui": "node scripts/ui-test.mjs",
     "evidence": "node scripts/evidence.mjs"
   },

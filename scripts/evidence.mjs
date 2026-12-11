@@ -1,4 +1,4 @@
-﻿import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 const folder = `docs/evidence/integration-${new Date().toISOString().replaceAll(":", "-")}-${randomUUID().slice(0, 8)}`;
@@ -10,6 +10,8 @@ const result = spawnSync(
     "--test-concurrency=1",
     "--test-reporter=spec",
     "tests/integration.ts",
+    "tests/price-decisions.ts",
+    "tests/migration-fingerprints.ts",
   ],
   { encoding: "utf8", windowsHide: true },
 );
@@ -23,7 +25,7 @@ writeFileSync(
     {
       command: "npm run evidence",
       testCommand:
-        "node --test --test-concurrency=1 --test-reporter=spec tests/integration.ts",
+        "node --test --test-concurrency=1 --test-reporter=spec tests/integration.ts tests/price-decisions.ts tests/migration-fingerprints.ts",
       exitCode: result.status,
       recordedAt: new Date().toISOString(),
       database: "compras_test",

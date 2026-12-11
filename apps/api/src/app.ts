@@ -27,6 +27,12 @@ import {
 } from "./domain.ts";
 import { transaction, databaseFault } from "./db.ts";
 import { z } from "zod";
+import {
+  priceDecisions,
+  decidePrice,
+  decisionSchema,
+  recordSupportChange,
+} from "./price-decisions.ts";
 type Auth = {
   id: string;
   username: string;
@@ -116,7 +122,14 @@ export function createApp(pool: Pool, options: Options) {
     scope: string,
     body: unknown,
     orderId: string | null,
-    work: (c: PoolClient, a: Auth) => Promise<{ id: string; detail: unknown }>,
+    work: (
+      c: PoolClient,
+      a: Auth,
+    ) => Promise<{
+      id: string;
+      detail: unknown;
+      response?: Record<string, unknown>;
+    }>,
   ) {
     origin(req);
     const actor = await auth(pool, req, allowed);
@@ -147,6 +160,8 @@ export function createApp(pool: Pool, options: Options) {
       if (saved) {
         if (saved.fingerprint !== fingerprint)
           throw new Fault(409, "La clave ya se utilizó con otro contenido.");
+        await auth(c, req, allowed);
+        req.res?.setHeader("Idempotency-Replayed", "true");
         return saved.result;
       }
       const result = await work(c, current);
@@ -162,7 +177,7 @@ export function createApp(pool: Pool, options: Options) {
           JSON.stringify(result.detail),
         ],
       );
-      const response = { id: result.id };
+      const response = { id: result.id, ...result.response };
       await c.query("INSERT INTO receipts VALUES($1,$2,$3,$4,$5)", [
         actor.id,
         scope,
@@ -555,6 +570,13 @@ export function createApp(pool: Pool, options: Options) {
                   l.subtotal,
                 ],
               );
+            await recordSupportChange(
+              c,
+              key,
+              doc,
+              lines.map((l) => l.orderLineId),
+              kind,
+            );
             return {
               id: doc,
               detail: {
@@ -568,6 +590,29 @@ export function createApp(pool: Pool, options: Options) {
         ),
       );
     });
+  }
+  for (const [suffix, action] of [
+    ["accept", "accepted"],
+    ["reopen", "reopened"],
+  ] as const) {
+    app.post(
+      `/api/orders/:id/price-decisions/:invoiceLineId/${suffix}`,
+      async (req, res) => {
+        await auth(pool, req, roles.invoice);
+        const orderId = parse(id, req.params.id),
+          lineId = parse(id, req.params.invoiceLineId),
+          body = parse(decisionSchema, req.body);
+        const result = await mutate(
+          req,
+          roles.invoice,
+          `price.${suffix}:${orderId}:${lineId}`,
+          body,
+          orderId,
+          (c, actor) => decidePrice(c, actor, orderId, lineId, body, action),
+        );
+        res.status(201).json(result);
+      },
+    );
   }
   app.get("/api/orders/:id", async (req, res) => {
     const a = await auth(pool, req),
@@ -641,10 +686,19 @@ export function createApp(pool: Pool, options: Options) {
         };
       });
       const { rows: events } = await c.query(
-        "SELECT e.id,e.action,e.occurred_at,e.operation_id,e.detail,u.display_name actor FROM events e JOIN users u ON u.id=e.actor_id WHERE e.entity_id=$1 OR e.entity_id IN(SELECT id FROM documents WHERE order_id=$1) ORDER BY occurred_at,e.id",
+        "SELECT e.id,e.action,e.occurred_at,e.operation_id,e.detail,u.display_name actor FROM events e JOIN users u ON u.id=e.actor_id WHERE e.entity_id=$1 OR e.entity_id IN(SELECT id FROM documents WHERE order_id=$1) OR e.entity_id IN(SELECT id FROM price_decision_actions WHERE order_id=$1) ORDER BY occurred_at,e.id",
         [key],
       );
-      return { ...o, lines, documents, documentLines, reconciliation, events };
+      const decisions = await priceDecisions(c, key);
+      return {
+        ...o,
+        lines,
+        documents,
+        documentLines,
+        reconciliation,
+        events,
+        priceDecisions: decisions,
+      };
     });
     res.json(result);
   });
@@ -674,12 +728,10 @@ export function createApp(pool: Pool, options: Options) {
       console.error("Fallo interno de operación", {
         code: (error as { code?: string }).code ?? "application",
       });
-      res
-        .status(500)
-        .json({
-          error:
-            "No se pudo completar la operación. Reintenta con la misma clave.",
-        });
+      res.status(500).json({
+        error:
+          "No se pudo completar la operación. Reintenta con la misma clave.",
+      });
     },
   );
   return app;

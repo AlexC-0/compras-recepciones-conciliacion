@@ -5,6 +5,7 @@ import type { Server } from "node:http";
 import { createApp } from "../apps/api/src/app.ts";
 import { poolFor, identity } from "../apps/api/src/db.ts";
 import { config, url } from "../scripts/local-db.mjs";
+import { verifyFingerprint } from "../scripts/migration-fingerprints.mjs";
 const cfg = config(),
   pool = poolFor(url(cfg, "compras_test", "compras_runtime")),
   owner = poolFor(url(cfg, "compras_test", "compras_owner"));
@@ -944,7 +945,7 @@ test("Cambio de proveedor y referencias en borrador, congelado al confirmar", as
 
 test("Migraciones conservadas y seed repetible sin sustituir ni reactivar cuentas", async () => {
   const { execFileSync } = await import("node:child_process");
-  const { readFileSync } = await import("node:fs");
+  const { readFileSync, readdirSync } = await import("node:fs");
   const { createHash } = await import("node:crypto");
   const snapshot = async () => {
     const { rows } = await owner.query(
@@ -963,15 +964,15 @@ test("Migraciones conservadas y seed repetible sin sustituir ni reactivar cuenta
   const { rows } = await owner.query(
     "SELECT name,sha256 FROM migrations ORDER BY name",
   );
-  assert.equal(rows.length, 2);
+  assert.equal(
+    rows.length,
+    readdirSync("db/migrations").filter((name) => name.endsWith(".sql")).length,
+  );
   for (const row of rows) {
     const contents = readFileSync("db/migrations/" + row.name, "utf8").replace(
       /^\uFEFF/,
       "",
     );
-    assert.equal(
-      createHash("sha256").update(contents).digest("hex"),
-      row.sha256,
-    );
+    verifyFingerprint(row.name, contents, row.sha256);
   }
 });

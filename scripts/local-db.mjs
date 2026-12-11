@@ -14,6 +14,10 @@ import { execFileSync } from "node:child_process";
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { createServer } from "node:net";
 import pg from "pg";
+import {
+  verifyFingerprint,
+  validateNewMigration,
+} from "./migration-fingerprints.mjs";
 import { passwordHash } from "../apps/api/src/domain.ts";
 import { identity, poolFor } from "../apps/api/src/db.ts";
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -139,6 +143,34 @@ async function prepare(c) {
   }
 }
 async function migrate(c) {
+  // Validar todos los destinos e históricos antes de aplicar cambios en cualquiera de ellos.
+  for (const [database, purpose] of [
+    ["compras_dev", "development"],
+    ["compras_test", "test"],
+  ]) {
+    const check = poolFor(url(c, database, "compras_owner"));
+    try {
+      const {
+        rows: [state],
+      } = await check.query(
+        "SELECT to_regclass('compras.migrations') installed",
+      );
+      if (state.installed) {
+        await identity(check, purpose, true);
+        const { rows } = await check.query(
+          "SELECT name,sha256 FROM migrations ORDER BY name",
+        );
+        for (const row of rows)
+          verifyFingerprint(
+            row.name,
+            readFileSync(resolve(root, "db/migrations", row.name), "utf8"),
+            row.sha256,
+          );
+      }
+    } finally {
+      await check.end();
+    }
+  }
   for (const [database, purpose] of [
     ["compras_dev", "development"],
     ["compras_test", "test"],
@@ -173,13 +205,13 @@ async function migrate(c) {
         } = await p.query("SELECT sha256 FROM migrations WHERE name=$1", [
           "001_purchasing.sql",
         ]);
-        if (old?.sha256 !== digest)
-          throw Error("La migración aplicada ha cambiado");
+        verifyFingerprint("001_purchasing.sql", sql, old?.sha256);
       } else {
         const { rows } = await p.query(
           "SELECT nspname FROM pg_namespace WHERE nspname='compras'",
         );
         if (rows.length) throw Error("Esquema existente sin marcador");
+        validateNewMigration("001_purchasing.sql", sql);
         const client = await p.connect();
         try {
           await client.query("BEGIN");
@@ -204,10 +236,11 @@ async function migrate(c) {
       for (const name of readdirSync(resolve(root, "db/migrations"))
         .filter((n) => n.endsWith(".sql") && n !== "001_purchasing.sql")
         .sort()) {
-        const contents = readFileSync(
+        const rawContents = readFileSync(
           resolve(root, "db/migrations", name),
           "utf8",
-        ).replace(/^\uFEFF/, "");
+        );
+        const contents = rawContents.replace(/^\uFEFF/, "");
         const sum = createHash("sha256").update(contents).digest("hex");
         const {
           rows: [saved],
@@ -215,10 +248,10 @@ async function migrate(c) {
           name,
         ]);
         if (saved) {
-          if (saved.sha256 !== sum)
-            throw Error("Migración aplicada modificada: " + name);
+          verifyFingerprint(name, contents, saved.sha256);
           continue;
         }
+        validateNewMigration(name, rawContents);
         const client = await p.connect();
         try {
           await client.query("BEGIN");

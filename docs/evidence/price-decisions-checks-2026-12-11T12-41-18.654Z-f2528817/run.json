@@ -1,0 +1,416 @@
+{
+  "recordedAt": "2026-12-11T12:41:19.642Z",
+  "git": {
+    "root": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion",
+    "branch": "main",
+    "head": "dceb08d096e78028a2b7ac3262bc6090f9d5fe59",
+    "origin": "https://github.com/AlexC-0/compras-recepciones-conciliacion.git",
+    "remoteMain": "dceb08d096e78028a2b7ac3262bc6090f9d5fe59",
+    "stagedFiles": [],
+    "commitsOrPushesPerformed": false
+  },
+  "executed": [
+    {
+      "command": "npm run evidence",
+      "exitCode": 0,
+      "tests": 52,
+      "passed": 52,
+      "failed": 0,
+      "regression": 27,
+      "priceDecisions": 23,
+      "migrationFingerprints": 2,
+      "evidence": "docs/evidence/integration-2026-12-11T12-32-50.231Z-d8d05918"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "includesTypecheck": true
+    },
+    {
+      "command": "node scripts/check-migrations.mjs",
+      "exitCode": 0,
+      "databases": 2,
+      "tablesPerDatabase": 14,
+      "unchangedAfterTwoRuns": true,
+      "evidence": "docs/evidence/migration-compatibility-2026-12-11T12-36-32.527Z-368be246"
+    },
+    {
+      "command": "node --check scripts/ui-test.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check tests/price-decisions-ui.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "command": "Chrome mediante extensión",
+      "passed": true,
+      "evidence": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0",
+      "correctedAttemptPreserved": true
+    },
+    {
+      "command": "npm run db:stop",
+      "exitCode": 0,
+      "dataDirectoryPreserved": true
+    }
+  ],
+  "pending": [
+    "Ejecutor alternativo completo mediante CDP",
+    "Instalación limpia con esta ampliación",
+    "Auditoría exhaustiva de accesibilidad y rendimiento",
+    "Capacidad productiva y despliegue externo",
+    "Cierre de V1"
+  ],
+  "editorial": {
+    "affectedTextFiles": 35,
+    "forbiddenTermsFound": 0,
+    "remoteMetadataAndGitRead": true,
+    "remoteAdministrativeAudit": false
+  },
+  "newSql": [
+    {
+      "name": "003_price_decisions.sql",
+      "sha256": "29d7dc25eee555d1bd1d7d4fd692d7dba032ae941546aa6140bc3c5d7c2ca3b1",
+      "lfWithoutBom": true,
+      "gitHashStable": true
+    },
+    {
+      "name": "004_existing_support.sql",
+      "sha256": "ad93ffaf8eb6eeb8e0a89e22c2310fb6301f7059f1f56e54593ae9fe1c3caea7",
+      "lfWithoutBom": true,
+      "gitHashStable": true
+    }
+  ],
+  "cleanup": {
+    "ownUiProcess": 10552,
+    "verifiedExecutableAndCommand": true,
+    "ownUiStopped": true,
+    "ownPostgresStopped": true,
+    "sharedBrowserClosed": false,
+    "auxiliaryTabs": {
+      "logout": true,
+      "auxiliaryTabsOpened": 1,
+      "auxiliaryTabsClosed": 1,
+      "sharedWindowsAndContextsClosed": 0
+    }
+  },
+  "sourceInventory": [
+    {
+      "name": ".gitattributes",
+      "bytes": 32,
+      "sha256": "27e8bab28b503e7af1cace7c5db732ba92c960ecb03590ea9d0061296ab65621"
+    },
+    {
+      "name": "AGENTS.md",
+      "bytes": 4056,
+      "sha256": "ddf44dd13ed8c9e96bf15225085e85ee5132ba131e519d2f751cbdae8f8fcd9c"
+    },
+    {
+      "name": "README.md",
+      "bytes": 6515,
+      "sha256": "04a68c5fcf9f1102fa8f6068d86bb98f7f92102b0b255ff3f36a3653b4f2dcaf"
+    },
+    {
+      "name": "apps/api/src/app.ts",
+      "bytes": 23333,
+      "sha256": "89057dfa2844379fce1021069d9d6ade96deed9de34a464897818d3874dd3828"
+    },
+    {
+      "name": "apps/api/src/price-decisions.ts",
+      "bytes": 6968,
+      "sha256": "bfd10e56faf192fd8d55ccb1e2623f5b7917615435d7aaf0caac1677ac8a1135"
+    },
+    {
+      "name": "apps/web/src/PriceDecisions.tsx",
+      "bytes": 12208,
+      "sha256": "1621b35fb201b43ae0a6691d55357ae43e49ed649e73e75a53f65666c706832e"
+    },
+    {
+      "name": "apps/web/src/main.tsx",
+      "bytes": 35377,
+      "sha256": "2410e7cd847b1b86387f4cf3e2d378bda60fe3f62aa212b659b149739a3c06d1"
+    },
+    {
+      "name": "apps/web/src/operations.tsx",
+      "bytes": 4043,
+      "sha256": "9e2e52e6626f153388639b82f282188ab8c8ae37dc8b65d87989497057f282b0"
+    },
+    {
+      "name": "apps/web/src/style.css",
+      "bytes": 10938,
+      "sha256": "a5c20e6582365ea7777cd0417ac2735e21e46b2c3ad5f2d36c8f66da4aab9542"
+    },
+    {
+      "name": "db/migrations/003_price_decisions.sql",
+      "bytes": 3280,
+      "sha256": "29d7dc25eee555d1bd1d7d4fd692d7dba032ae941546aa6140bc3c5d7c2ca3b1"
+    },
+    {
+      "name": "db/migrations/004_existing_support.sql",
+      "bytes": 401,
+      "sha256": "ad93ffaf8eb6eeb8e0a89e22c2310fb6301f7059f1f56e54593ae9fe1c3caea7"
+    },
+    {
+      "name": "docs/DECISIONS.md",
+      "bytes": 5334,
+      "sha256": "cd3537ead0c8aa6720d44ed948a7727df12fbde6eae223fc34332bdcdd9b2434"
+    },
+    {
+      "name": "docs/DEMO.md",
+      "bytes": 5039,
+      "sha256": "e4696b38310d35a1d0a049e0c56edd9648821d6ca360a2bb1eda5f7194cd8586"
+    },
+    {
+      "name": "docs/PROJECT_BRIEF.md",
+      "bytes": 8050,
+      "sha256": "20ef386f816770a81ae2633ff3429514215b31490377f494b29416164d0cbab5"
+    },
+    {
+      "name": "docs/STATUS.md",
+      "bytes": 8575,
+      "sha256": "e101d85e2d20c9e9136dfe57f0a81027afb0adfd0c6a2927f818e3ad70631496"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T12-14-28.553Z-8c0e4952/results.txt",
+      "bytes": 6056,
+      "sha256": "0eb2b09a398d6128f276248c35ad8f1d639ddbb271d7be4d88ef6494e2ec7698"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T12-14-28.553Z-8c0e4952/run.json",
+      "bytes": 380,
+      "sha256": "7536e08f5b02996c4ab787d0a065310dabcec51cd57ca5ee4b4557f819cdf913"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T12-32-50.231Z-d8d05918/results.txt",
+      "bytes": 6057,
+      "sha256": "601b8f707c00ae13c4153aac4e3ad5287891b1ec0a0033769d90be41f2da655b"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T12-32-50.231Z-d8d05918/run.json",
+      "bytes": 380,
+      "sha256": "cf42980183bfa1155b057b0de69339410f24d5184195c483b4ac02e4e1714e6d"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-11T12-05-24.687Z-1d503399/run.json",
+      "bytes": 5641,
+      "sha256": "47e3d93cf91ccacada19f392eedbb76042e8da2957bf65b7dd3832cee72474d7"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-11T12-27-50.310Z-e9e6cbb6/run.json",
+      "bytes": 5645,
+      "sha256": "1ee0da2d052b0767ebd1f4d379d983a6c6c3c81b886818677e12f7ec92e8ab3b"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-11T12-30-29.216Z-7ad047c6/run.json",
+      "bytes": 6258,
+      "sha256": "6b27b97964cc0b0f5bdd8e3d0744effdce68e42706f550f9a507c88b507c760e"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-11T12-36-32.527Z-368be246/run.json",
+      "bytes": 6448,
+      "sha256": "089547a9eaad727a44ed215919610d7bb186691cc3aa92ea5a5bca8b5692802e"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/accepted.png",
+      "bytes": 212282,
+      "sha256": "fde742f6e9d25a54999973bf6223588d2c96143c8e9a512a81ed67dd1ffadf0e"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/decision-1440.png",
+      "bytes": 268394,
+      "sha256": "6b115974547cea2158e058fc37115fbba29dd2dc0033e7ee4c469d772bf4cf78"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/decision-375.png",
+      "bytes": 238591,
+      "sha256": "bb80fb5980d697eb374a88489f699decbe17ace9f879c8124e943a5394761622"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/decision-768.png",
+      "bytes": 266447,
+      "sha256": "1ad0a4103b3a78e40230d15b58deaa8e2c4ab966a45b3b46a43df83fe2bde043"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/recovery-label-attempt.png",
+      "bytes": 234357,
+      "sha256": "a551a8f3c23f672b22f8b7bf32ecf35e0725670fb917b4395ef6c4e9c96a7818"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/reopened.png",
+      "bytes": 207814,
+      "sha256": "ec7872702f0c674d44d66db5b751b1e9941b78ead8ef6e6935c824f6c117bf9b"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/requires-review.png",
+      "bytes": 198378,
+      "sha256": "189b35d1ab6e580455de3dc542de6f8d1ab3133518ada978d0ca67810e48ce66"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/retry-recovered.png",
+      "bytes": 272053,
+      "sha256": "297084cb43cb0b4c0f84911bca016304f90159a35c1c6f899ae3b868665ce681"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/run.json",
+      "bytes": 3145,
+      "sha256": "4b1cc292f7f9233e134bc753fd645289a03cbea98b0a904e4a76dde5ea9dc007"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/zero-effect.png",
+      "bytes": 193114,
+      "sha256": "72e4f2e420052769536398efca5faddb2d01d3f975a4c8493104e5a2e5f183d5"
+    },
+    {
+      "name": "package.json",
+      "bytes": 1396,
+      "sha256": "ceef786f97bb9cd1a2fb3d5fe1dce0a50677041e5cf27520b66be112c4a732f5"
+    },
+    {
+      "name": "scripts/check-migrations.mjs",
+      "bytes": 4752,
+      "sha256": "c55e809f899e6f27f8ee0272d241ff2b4237f8928c1642e9b1c8aadebe9e7ddf"
+    },
+    {
+      "name": "scripts/evidence.mjs",
+      "bytes": 1334,
+      "sha256": "5a9529bd43319ff9588031794931d2f6dd60269f23da44e5b974d04958b996aa"
+    },
+    {
+      "name": "scripts/local-db.mjs",
+      "bytes": 12037,
+      "sha256": "76b3a221b2323ddf29fda117b0291f733b12e5ef044813b1767d0c62b60510ad"
+    },
+    {
+      "name": "scripts/migration-fingerprints.d.mts",
+      "bytes": 357,
+      "sha256": "b74317124b974bb459bdc424b668f360b6c7271f31ae7974268634ee21948cef"
+    },
+    {
+      "name": "scripts/migration-fingerprints.mjs",
+      "bytes": 1582,
+      "sha256": "8fd80258e3eca971b4fd6166cff3439b210671d5f630408d6a8489b1d5ba8bf2"
+    },
+    {
+      "name": "scripts/ui-test.mjs",
+      "bytes": 6988,
+      "sha256": "3bf7f04f1a382a7e604227c78b3f4e92f59b3a9b8d4af16063d37a59525b675c"
+    },
+    {
+      "name": "tests/integration.ts",
+      "bytes": 29061,
+      "sha256": "bcd3a07e855db3960b6a7a498639eb8d532dfe124df24728543ba71cd94ab6cd"
+    },
+    {
+      "name": "tests/migration-fingerprints.ts",
+      "bytes": 2091,
+      "sha256": "fa8dbf0cae32c45ad63ca15a67aa9a1b75954f2da51ccb323d0f605210f51b1e"
+    },
+    {
+      "name": "tests/price-decisions-ui.mjs",
+      "bytes": 16117,
+      "sha256": "7668745028729b4cf3880794f47196bdb3fc45b2b00954bc683368a3d07220a7"
+    },
+    {
+      "name": "tests/price-decisions.ts",
+      "bytes": 28510,
+      "sha256": "d69634da702828d0f962ec2973406544377970dab4078a57301cfcdeb1412cc4"
+    }
+  ],
+  "historicalEvidence": {
+    "trackedFilesUnchanged": true,
+    "inventory": [
+      {
+        "name": "docs/evidence/ATTEMPTS.md",
+        "sha256": "283bd05cb44bb4e087ff01c0deda8b9f3d078d8233da93e5bc5deaac22d5ef6c"
+      },
+      {
+        "name": "docs/evidence/final-check-2026-12-11T11-41-25.649Z-be554338/run-utf8.json",
+        "sha256": "e2a5f2f27aa44f9fc94ccc3e48265b7db65430e4486ce8e835cf3bc51d5c206c"
+      },
+      {
+        "name": "docs/evidence/final-check-2026-12-11T11-41-25.649Z-be554338/run.json",
+        "sha256": "b7010400d74a49d9e166d8205f1924cdd764e7f5e03b85880a9c6e393eef4562"
+      },
+      {
+        "name": "docs/evidence/integration-2026-12-11T11-18-05.043Z-81c98a7b/results.txt",
+        "sha256": "7a6fd4fd043ab22dda30af6fc015ff0db525b05c9cfae786a1e36a3e00464734"
+      },
+      {
+        "name": "docs/evidence/integration-2026-12-11T11-18-05.043Z-81c98a7b/run.json",
+        "sha256": "64e452176d0babc516fceafe808574589df70e4d0ebc80ddbbae138b3cd5cd6a"
+      },
+      {
+        "name": "docs/evidence/integration-2026-12-11T11-18-59.433Z-aa457bc4/results.txt",
+        "sha256": "fbbb3ec40e6afbc5848fa141d8524db41fff4a9165758263495b84cb744f8145"
+      },
+      {
+        "name": "docs/evidence/integration-2026-12-11T11-18-59.433Z-aa457bc4/run.json",
+        "sha256": "227f5654432312402e648a7a62801fa4a581c083cd3d82e001528979e568441f"
+      },
+      {
+        "name": "docs/evidence/integration-2026-12-11T11-19-30.168Z-09315658/results.txt",
+        "sha256": "44d6955b1bbbd0a8c1ba064956617b5b5d1a181bdc93f40377c6107ac2d74d0e"
+      },
+      {
+        "name": "docs/evidence/integration-2026-12-11T11-19-30.168Z-09315658/run.json",
+        "sha256": "a629458655401f27bd07138b949d894255e4f67cd1ca425d7cc95c49f28a9acb"
+      },
+      {
+        "name": "docs/evidence/integration-2026-12-11T11-32-58.090Z-a685247f/results.txt",
+        "sha256": "9ca6c8b1981785b0b91d4e2acec7a4e9dc2fe3414d5caa8e33da3b696de2d0d5"
+      },
+      {
+        "name": "docs/evidence/integration-2026-12-11T11-32-58.090Z-a685247f/run.json",
+        "sha256": "3a48b6755242da32833df1fdbe601fc2f7ec64f19d469b8925ed7b456f2b9d7c"
+      },
+      {
+        "name": "docs/evidence/local-check-2026-12-11T11-39-10.671Z-d809652b/run.json",
+        "sha256": "38cf50dad97ee067fadcbcaabdc47e926287a23ef5facbfca6c5e52e0e158cfe"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-1440-dismissed.png",
+        "sha256": "8ce68f69746501d68a75a149c0bf5a566bdc0db51d666727694be53e25953c97"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-1440-final.png",
+        "sha256": "e8f2c9b3e86554720af4890a3cf4a159c20628753519dcc0655e9fae1d4f80a9"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-1440.png",
+        "sha256": "62052ca26d06847d67d6ce4ab067e5659629b4a6ee4c7e4228140b755faca261"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-375.png",
+        "sha256": "ce1047705eb56c7563f02eab0911a01d03f9f3393e3010ebde0f8b04cad4680f"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-768.png",
+        "sha256": "8b824b820d1a4b844ff4312bab896723d62034ec76d6964f1d2c42a345a8c97c"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-current-1440.png",
+        "sha256": "f3a4494350392abc88727f9b0e9f26eb1f400867586d800d1a9879791957da71"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-current-375.png",
+        "sha256": "d8e2f6462632655abc707ca718baf311bc7a6577fad2d692b912530bd2ffc5a5"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-current-768.png",
+        "sha256": "3c3005ad56f02734b48908e2829b16d5034863f2c8c22026129193732c57e4f1"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/run-utf8.json",
+        "sha256": "12281e3d86fa61d102eeddd7edcd866e49a43542d8edb4e6f1c6bfc7d8fd95eb"
+      },
+      {
+        "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/run.json",
+        "sha256": "44545b3452e530cf4aaaee5eb589a5fca3aef9f37d94190208cb7d1c75b2897f"
+      }
+    ]
+  }
+}
