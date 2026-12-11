@@ -1,0 +1,12 @@
+﻿# Decisiones técnicas
+
+1. PostgreSQL real y clúster local propio. Las identidades de desarrollo y pruebas se comprueban antes de operar. El empaquetador de binarios permite ejecutar en Windows sin un servicio global ni Docker. Se conserva el directorio de datos.
+2. NUMERIC, cadenas JSON y decimal.js. La coma flotante binaria no representa todos los decimales monetarios. La escala se valida antes de PostgreSQL para evitar redondeos silenciosos de entradas y se redondea únicamente el subtotal de línea. La interfaz cambia el separador visible sin recalcular importes.
+3. Un cliente por transacción. BEGIN y COMMIT actúan sobre la conexión que los recibe; alternar conexiones del pool dejaría escrituras fuera de la transacción. La función `transaction` adquiere y libera una sola conexión y garantiza rollback ante errores.
+4. Bloquear y recalcular. Dos operaciones pueden haber leído el mismo pendiente antes de escribir. La cabecera bloqueada serializa sus escrituras; la segunda recalcula después de esperar y rechaza el exceso. Edición y confirmación usan el mismo bloqueo y una versión.
+5. Idempotencia y referencia documental cumplen funciones diferentes. La primera recupera el resultado de un intento con clave y cuerpo idénticos. La segunda evita registrar otra vez un documento incluso usando otra clave o pedido. Ambas se mantienen en PostgreSQL.
+6. Inmutabilidad. Restricciones, permisos y triggers impiden modificar documentos registrados y auditoría, o cabeceras y líneas de pedidos confirmados. No se deshabilitan restricciones para probar o corregir datos.
+7. Sesión bloqueada sin permisos de edición de cuentas. Una función SQL SECURITY DEFINER con search_path fijo permite releer y bloquear sesión/usuario. PUBLIC no puede ejecutarla; el rol de ejecución no recibe UPDATE sobre cuentas. Caducidad se comprueba de nuevo antes de confirmar.
+8. Lectura coherente. El detalle y sus acumulados se consultan en una única transacción de lectura REPEATABLE READ para no combinar estados de commits distintos.
+9. Diferencias independientes. Se identifica precio distinto aunque su efecto monetario redondeado sea cero. Parcialidad indica un documento incompleto; pendiente expresa una cantidad restante; discrepancia de precio compara el precio de una factura con el acordado.
+10. Alcance local. La API se vincula a loopback y exige el origen configurado. No se publica ni se configura infraestructura externa. HTTPS/production requieren cookie Secure y trabajo de despliegue posterior.

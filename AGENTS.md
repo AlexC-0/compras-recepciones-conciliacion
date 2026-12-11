@@ -1,0 +1,17 @@
+﻿# Compras, recepciones y conciliación
+
+- Trabajar únicamente en esta raíz y en los recursos locales propios identificados en `.local`.
+- No ejecutar staging, commit ni push; dejar los cambios preparados para revisión. No crear remotos ni publicar servicios.
+- API: `apps/api/src`. Interfaz: `apps/web/src`. SQL: `db/migrations`. Pruebas: `tests`. Herramientas locales: `scripts`. Documentación: `docs`.
+- Comandos: `npm ci`, `npm run db:setup`, `npm run db:start`, `npm run db:stop`, `npm run db:migrate`, `npm run seed`, `npm run typecheck`, `npm run build`, `npm run evidence`.
+- En Windows, detener únicamente las APIs propias y el PostgreSQL propio antes de `npm ci`. Conservar `.local/pgdata`, configuración e identidades. No detener servicios globales ni recursos ajenos.
+- PostgreSQL real. Verificar base, propietario, rol, host, puerto, marcador y propósito antes de pruebas o migraciones. Desarrollo: `compras_dev`; pruebas: `compras_test`; propietario: `compras_owner`; ejecución: `compras_runtime`; esquema: `compras`; marcador: `compras-recepciones-conciliacion`.
+- No borrar bases ni datos para repetir pruebas. No modificar migraciones aplicadas: verificar sus huellas y añadir otra migración. El seed es aditivo y no sustituye ni reactiva cuentas.
+- Guardar contraseñas, conexiones, sesiones y configuración operativa únicamente en recursos locales ignorados. No mostrarlos en evidencias ni documentación.
+- Autorizar en servidor antes de replay. Bloquear clave por actor/operación y después cabecera de pedido. Releer sesión después de esperar y antes del commit. Recalcular acumulados bajo el bloqueo.
+- Una transacción utiliza un solo cliente PostgreSQL. Documento, líneas, auditoría y resultado idempotente se confirman juntos. Conservar originales, referencias únicas y eventos inmutables. No deshabilitar restricciones.
+- Validar cantidades y precios como cadenas decimales antes de escribir. No calcular importes con Number ni parseFloat. EUR, cantidad NUMERIC(12,3), precio NUMERIC(14,4), importes NUMERIC(24,2); redondeo por línea con empate alejándose de cero.
+- No ampliar permisos de Administración a funciones de Compras o Recepción. No usar selección de rol como autenticación. No incorporar una ruta pública de inyección de fallos.
+- En navegador compartido, identificar primero la pestaña autorizada del proyecto. No cerrar navegadores ni contextos compartidos. Cerrar solo la pestaña de prueba propia y desconectar solo el ejecutor propio.
+- Registrar por separado comprobaciones ejecutadas y pendientes. Cada ejecución conserva una ruta nueva, incluidos ensayos fallidos corregidos.
+- Usa nombres del dominio en archivos, pantallas y ejemplos. Documenta funcionalidades, configuración, decisiones, comprobaciones y limitaciones, sin relatos de coordinación ni firmas automáticas.

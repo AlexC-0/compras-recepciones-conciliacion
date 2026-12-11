@@ -1,0 +1,74 @@
+Base de pruebas verificada: {"db":"compras_test","role":"compras_runtime","owner":"compras_owner","host":"127.0.0.1","port":55473,"marker":"compras-recepciones-conciliacion","purpose":"test"}
+✔ Recorrido completo: pedido, recepción de 6, factura de 4, diferencia de precio y rechazo sin efectos (596.1101ms)
+✔ Borrador editable, versión obsoleta y edición concurrente protegida (122.6276ms)
+✔ Pedido confirmado inmutable en API y en PostgreSQL (123.1889ms)
+✔ Facturación anterior a recepción y cantidades acumuladas excedidas (213.6519ms)
+✔ Varias recepciones y facturas parciales completan cantidades sin discrepancia de precio (84.8483ms)
+✔ Referencia de proveedor distinto rechazada sin crear pedido (7.1449ms)
+✔ Código de referencia único normalizado por proveedor (7.3546ms)
+✔ Líneas ajenas y proveedor ajeno rechazados en ambos documentos (85.4602ms)
+✔ No repetir líneas en pedido, recepción o factura (45.2359ms)
+✔ Referencias documentales únicas entre pedidos, normalizadas y separadas por tipo (96.6073ms)
+✔ Idempotencia secuencial y simultánea en recepción y factura; contenido diferente en conflicto (98.8185ms)
+✔ Idempotencia de proveedor, referencia, borrador, edición y confirmación (77.9881ms)
+✔ Dos recepciones concurrentes de 7 y 6 contra 10: solo una confirmada (46.6089ms)
+✔ Dos facturas concurrentes de 6 contra 10: solo una confirmada (47.9054ms)
+✔ Documento multilínea inválido: rollback de documento, líneas, evento y recibo (63.9415ms)
+Fallo interno de operación { code: '22012' }
+Fallo interno de operación { code: '22012' }
+✔ Fallo interno después de escribir y antes del commit: ningún efecto parcial (98.3288ms)
+✔ Cada perfil recibe 403 en todas sus escrituras prohibidas y en replay ajeno (97.8885ms)
+✔ Borradores ocultos a Recepción y Administración; escritura solo tras confirmar (38.5667ms)
+✔ Autenticación, caducidad y autorización antes de replay; CSRF y origen (113.8846ms)
+✖ Sesión invalidada mientras espera el bloqueo impide escritura (3242.4805ms)
+✔ Decimales: redondeo por línea, total 3.03 y precio distinto con efecto redondeado cero (95.7916ms)
+Fallo interno de operación { code: 'application' }
+✖ Límites de cantidad y precio, formatos no admitidos y máxima precisión (25.5263ms)
+✔ Fechas sin desplazamiento, máximo 200 líneas, entradas estrictas y límite de cuerpo (54.2994ms)
+✔ Documentos y auditoría inmutables; rol runtime sin TRUNCATE ni administración (324.8589ms)
+✔ Logout revoca sesión y el limitador de acceso devuelve 429 (181.9247ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 23
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6734.9601
+
+✖ failing tests:
+
+test at tests\integration.ts:44:1
+✖ Sesión invalidada mientras espera el bloqueo impide escritura (3242.4805ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:44:595)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:46:1
+✖ Límites de cantidad y precio, formatos no admitidos y máxima precisión (25.5263ms)
+  AssertionError [ERR_ASSERTION]:  1
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:46:307)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

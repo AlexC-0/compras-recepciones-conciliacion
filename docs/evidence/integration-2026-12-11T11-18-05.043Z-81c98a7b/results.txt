@@ -1,0 +1,487 @@
+Base de pruebas verificada: {"db":"compras_test","role":"compras_runtime","owner":"compras_owner","host":"127.0.0.1","port":55473,"marker":"compras-recepciones-conciliacion","purpose":"test"}
+Fallo interno de operación { code: '42501' }
+✖ Recorrido completo: pedido, recepción de 6, factura de 4, diferencia de precio y rechazo sin efectos (418.0334ms)
+✖ Borrador editable, versión obsoleta y edición concurrente protegida (0.9445ms)
+✖ Pedido confirmado inmutable en API y en PostgreSQL (0.0813ms)
+✖ Facturación anterior a recepción y cantidades acumuladas excedidas (0.0646ms)
+✖ Varias recepciones y facturas parciales completan cantidades sin discrepancia de precio (0.1216ms)
+✖ Referencia de proveedor distinto rechazada sin crear pedido (0.0471ms)
+✖ Código de referencia único normalizado por proveedor (0.0485ms)
+✖ Líneas ajenas y proveedor ajeno rechazados en ambos documentos (0.045ms)
+✖ No repetir líneas en pedido, recepción o factura (0.0629ms)
+✖ Referencias documentales únicas entre pedidos, normalizadas y separadas por tipo (0.0805ms)
+✖ Idempotencia secuencial y simultánea en recepción y factura; contenido diferente en conflicto (0.0408ms)
+✖ Idempotencia de proveedor, referencia, borrador, edición y confirmación (0.0583ms)
+✖ Dos recepciones concurrentes de 7 y 6 contra 10: solo una confirmada (0.0326ms)
+✖ Dos facturas concurrentes de 6 contra 10: solo una confirmada (0.0307ms)
+✖ Documento multilínea inválido: rollback de documento, líneas, evento y recibo (0.028ms)
+✖ Fallo interno después de escribir y antes del commit: ningún efecto parcial (0.0364ms)
+✖ Cada perfil recibe 403 en todas sus escrituras prohibidas y en replay ajeno (0.0366ms)
+✖ Borradores ocultos a Recepción y Administración; escritura solo tras confirmar (0.0307ms)
+✖ Autenticación, caducidad y autorización antes de replay; CSRF y origen (0.0357ms)
+✖ Sesión invalidada mientras espera el bloqueo impide escritura (0.0294ms)
+✖ Decimales: redondeo por línea, total 3.03 y precio distinto con efecto redondeado cero (0.0267ms)
+✖ Límites de cantidad y precio, formatos no admitidos y máxima precisión (0.0298ms)
+✖ Fechas sin desplazamiento, máximo 200 líneas, entradas estrictas y límite de cuerpo (0.0272ms)
+✖ Documentos y auditoría inmutables; rol runtime sin TRUNCATE ni administración (0.0286ms)
+✖ Logout revoca sesión y el limitador de acceso devuelve 429 (0.0264ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 0
+ℹ fail 25
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1247.9481
+
+✖ failing tests:
+
+test at tests\integration.ts:25:1
+✖ Recorrido completo: pedido, recepción de 6, factura de 4, diferencia de precio y rechazo sin efectos (418.0334ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:26:1
+✖ Borrador editable, versión obsoleta y edición concurrente protegida (0.9445ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:27:1
+✖ Pedido confirmado inmutable en API y en PostgreSQL (0.0813ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:28:1
+✖ Facturación anterior a recepción y cantidades acumuladas excedidas (0.0646ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:29:1
+✖ Varias recepciones y facturas parciales completan cantidades sin discrepancia de precio (0.1216ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:30:1
+✖ Referencia de proveedor distinto rechazada sin crear pedido (0.0471ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:31:1
+✖ Código de referencia único normalizado por proveedor (0.0485ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:32:1
+✖ Líneas ajenas y proveedor ajeno rechazados en ambos documentos (0.045ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:33:1
+✖ No repetir líneas en pedido, recepción o factura (0.0629ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:34:1
+✖ Referencias documentales únicas entre pedidos, normalizadas y separadas por tipo (0.0805ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:35:1
+✖ Idempotencia secuencial y simultánea en recepción y factura; contenido diferente en conflicto (0.0408ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:36:1
+✖ Idempotencia de proveedor, referencia, borrador, edición y confirmación (0.0583ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:37:1
+✖ Dos recepciones concurrentes de 7 y 6 contra 10: solo una confirmada (0.0326ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:38:1
+✖ Dos facturas concurrentes de 6 contra 10: solo una confirmada (0.0307ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:39:1
+✖ Documento multilínea inválido: rollback de documento, líneas, evento y recibo (0.028ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:40:1
+✖ Fallo interno después de escribir y antes del commit: ningún efecto parcial (0.0364ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:41:1
+✖ Cada perfil recibe 403 en todas sus escrituras prohibidas y en replay ajeno (0.0366ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:42:1
+✖ Borradores ocultos a Recepción y Administración; escritura solo tras confirmar (0.0307ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:43:1
+✖ Autenticación, caducidad y autorización antes de replay; CSRF y origen (0.0357ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:44:1
+✖ Sesión invalidada mientras espera el bloqueo impide escritura (0.0294ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:45:1
+✖ Decimales: redondeo por línea, total 3.03 y precio distinto con efecto redondeado cero (0.0267ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:46:1
+✖ Límites de cantidad y precio, formatos no admitidos y máxima precisión (0.0298ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:47:1
+✖ Fechas sin desplazamiento, máximo 200 líneas, entradas estrictas y límite de cuerpo (0.0272ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:48:1
+✖ Documentos y auditoría inmutables; rol runtime sin TRUNCATE ni administración (0.0286ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\integration.ts:49:1
+✖ Logout revoca sesión y el limitador de acceso devuelve 429 (0.0264ms)
+  AssertionError [ERR_ASSERTION]: {"error":"No se pudo completar la operación. Reintenta con la misma clave."}
+  
+  500 !== 201
+  
+      at created (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:15:105)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (file:///C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/tests/integration.ts:23:456)
+      at async TestHook.run (node:internal/test_runner/test:1113:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,50 @@
+﻿# Alcance y reglas de negocio
+
+Compras, recepciones y conciliación conecta un perfil autenticado con proveedores y referencias, borradores y confirmación de pedidos, recepciones parciales, facturas ficticias y conciliación acumulada. Es una aplicación local de un único repositorio, sin ERP, pagos, impuestos, descuentos, portes, contabilidad ni conversiones de moneda o unidades.
+
+## Documentos y catálogo
+
+Cada referencia pertenece a un proveedor y tiene código único dentro de él, descripción y unidad fija. Los documentos históricos conservan relaciones mediante claves foráneas sin borrados en cascada.
+
+Cada pedido pertenece a un proveedor, utiliza EUR y contiene de una a 200 líneas sin repetir referencia. Compras puede cambiar el proveedor, referencias, cantidades y precios del borrador mediante una versión vigente. La confirmación explícita congela cabecera y líneas, incluidas las descripciones y unidades copiadas del catálogo. La numeración se obtiene mediante una secuencia de identidad de PostgreSQL.
+
+Una recepción corresponde a un único pedido confirmado y tiene referencia documental y líneas positivas de ese pedido. Se admiten parciales; si alguna línea supera lo pendiente se rechaza el documento completo.
+
+Una factura ficticia corresponde al proveedor y a un único pedido confirmado. Tiene referencia y fecha sin zona horaria. Sus cantidades son positivas, precios no negativos y líneas no repetidas. La suma facturada por línea no puede superar lo pedido. Se puede facturar antes de recibir. El precio distinto del acordado se admite y se identifica. Se muestra siempre su carácter ficticio y sin validez fiscal. Recepciones y facturas registradas son inmutables.
+
+## Exactitud y referencias
+
+Cantidades NUMERIC(12,3), precios NUMERIC(14,4) e importes NUMERIC(24,2). JSON transporta cadenas, con punto decimal, sin exponentes, signos, espacios, ceros iniciales no canónicos, NaN o infinitos. Se rechazan rangos y escalas excesivas antes de escribir. Cantidades mayores que cero y precios mayores o iguales a cero.
+
+El subtotal se calcula como cantidad por precio, redondeado a dos decimales con empate alejándose de cero. El total suma subtotales ya redondeados. El servidor calcula los importes persistidos. Los precios se comparan exactamente a cuatro decimales. La diferencia monetaria de factura compara el subtotal facturado con el esperado para esa misma cantidad y el precio acordado, utilizando el mismo redondeo.
+
+La normalización documental es `trim().toUpperCase()` de JavaScript, independiente de la configuración regional. Se conserva el literal recibido. La referencia normalizada es única por proveedor y tipo, incluso entre pedidos. Las futuras anulaciones conservarán esa reserva. El código de producto utiliza el mismo criterio de recorte y mayúsculas.
+
+La clave de idempotencia es un UUID por usuario y ámbito de operación. El mismo contenido devuelve el resultado original; contenido diferente produce 409. Se persiste en PostgreSQL. No sustituye a la referencia documental única. Los reintentos de una pantalla conservan cuerpo y clave; una operación distinta requiere descartar expresamente el intento tras consultar el estado.
+
+## Conciliación
+
+Se calcula por línea de pedido, sin asignar facturas a recepciones concretas:
+
+- Pendiente de recibir = pedida menos recibida.
+- Recibida pendiente de facturar = máximo de recibida menos facturada y cero.
+- Facturada pendiente de recibir = máximo de facturada menos recibida y cero.
+- También se conserva la cantidad pendiente de facturar respecto de la pedida.
+
+Las cantidades y los precios se presentan separados. Una parcialidad no supone discrepancia de precio. Cada precio facturado identifica documento y línea, precio acordado, subtotal, esperado y diferencia. No se compensan diferencias de líneas distintas. Un pedido con cantidades pendientes no se presenta con cantidades completas; no hay acción de cierre ni de resolución manual.
+
+## Permisos y trazabilidad
+
+Compras crea proveedores, referencias y pedidos, edita borradores y confirma. Recepción consulta pedidos confirmados y registra recepciones. Administración consulta pedidos y recepciones y registra facturas ficticias, sin privilegios de superusuario. Los tres consultan documentos, actividad y conciliación. La falta de sesión devuelve 401; una escritura de otro perfil devuelve 403; un borrador ajeno al perfil devuelve 404.
+
+Sesiones de servidor con expiración, cuentas activas, hash scrypt, cookie HttpOnly/SameSite, protección CSRF y origen y limitación de intentos. No hay secretos de sesión en localStorage. La auditoría conserva actor, instante del servidor, acción, entidad, líneas, transición y UUID de operación; no registra credenciales, cookies ni claves de idempotencia. Las fechas documentales son DATE y los eventos TIMESTAMPTZ.
+
+## Integridad y concurrencia
+
+La clave idempotente se bloquea por actor y operación antes de la cabecera. Recepciones, facturas, edición y confirmación bloquean la misma cabecera. Después del bloqueo se releen sesión y acumulados; documento, líneas, evento y resultado se escriben en un único cliente y transacción. Los límites de bloqueo y conflictos transaccionales se traducen a errores comprensibles. Las claves foráneas, unicidad y restricciones de PostgreSQL complementan las validaciones del servicio.
+
+## Evolución pendiente de V1
+
+Resolución justificada de diferencias; anulación íntegra y trazable de recepciones y facturas; sustitutos vinculados al original; recálculo y revisión de resoluciones cuando cambien sus datos; cancelación solo sin documentos activos; cierre únicamente con cantidades completadas y diferencias corregidas o aceptadas; mantenimiento adicional, filtros y navegación de pendientes; respaldo, restauración y aceptación desde instalación limpia.
+
+Las rectificaciones futuras conservarán originales y referencias. No incorporarán pagos, abonos fiscales, contabilidad ni devoluciones físicas. La implementación actual no constituye el cierre de V1.

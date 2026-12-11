@@ -1,0 +1,12 @@
+{
+  "command": "npm run evidence",
+  "testCommand": "node --test --test-concurrency=1 --test-reporter=spec tests/integration.ts",
+  "exitCode": 1,
+  "recordedAt": "2026-12-11T11:19:06.263Z",
+  "database": "compras_test",
+  "host": "127.0.0.1",
+  "port": 55473,
+  "node": "v24.13.0",
+  "platform": "win32",
+  "arch": "x64"
+}

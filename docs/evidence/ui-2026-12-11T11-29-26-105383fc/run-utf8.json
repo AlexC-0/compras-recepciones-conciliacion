@@ -1,0 +1,137 @@
+{
+  "recordedAt": "2026-12-11T11:40:25.264Z",
+  "method": "Automatización Playwright en Chrome conectado mediante extensión",
+  "os": "Windows 10 Home x64 10.0.19045",
+  "browser": "Chrome 158.0.0.0",
+  "origin": "http://127.0.0.1:3194",
+  "database": "compras_test",
+  "order": {
+    "id": "96356afb-fb5e-41ae-bde2-f12c2410d2af",
+    "number": "57",
+    "total": "125.00",
+    "status": "confirmed",
+    "version": 4
+  },
+  "documents": [
+    {
+      "id": "804442c8-3aee-40eb-aa84-ac8226e85914",
+      "kind": "receipt",
+      "reference": "Albarán ficticio de montaje 1796988388067",
+      "document_date": "2026-12-11",
+      "total": "75.00"
+    },
+    {
+      "id": "fbffc205-fa5d-4dce-a7b5-b86b034cdc5a",
+      "kind": "invoice",
+      "reference": "Factura ficticia de montaje 1796988388067",
+      "document_date": "2026-12-11",
+      "total": "50.00"
+    },
+    {
+      "id": "f1231d2d-593e-4763-a924-250fc5b3cdb1",
+      "kind": "invoice",
+      "reference": "Factura ficticia con diferencia 1796988388067",
+      "document_date": "2026-12-11",
+      "total": "26.00"
+    }
+  ],
+  "lines": [
+    {
+      "quantity": "6.000",
+      "price": "12.5000",
+      "subtotal": "75.00",
+      "kind": "receipt",
+      "reference": "Albarán ficticio de montaje 1796988388067"
+    },
+    {
+      "quantity": "4.000",
+      "price": "12.5000",
+      "subtotal": "50.00",
+      "kind": "invoice",
+      "reference": "Factura ficticia de montaje 1796988388067"
+    },
+    {
+      "quantity": "2.000",
+      "price": "13.0000",
+      "subtotal": "26.00",
+      "kind": "invoice",
+      "reference": "Factura ficticia con diferencia 1796988388067"
+    }
+  ],
+  "checks": {
+    "purchaseLogin": true,
+    "supplierAndProductCreated": true,
+    "draftEditedTwice": true,
+    "confirmedEditorAbsent": true,
+    "receivingLogin": true,
+    "received": "6.000",
+    "overreceiptRejected": 409,
+    "administrationLogin": true,
+    "intermediatePendingReceipt": "4.000",
+    "intermediateReceivedUninvoiced": "2.000",
+    "invoiceTotals": [
+      "50.00",
+      "26.00"
+    ],
+    "secondExpected": "25.00",
+    "secondDifference": "1.00",
+    "directUnauthorizedWrite": 403,
+    "fictitiousDocuments": 2,
+    "activityEvents": 7,
+    "viewports": [
+      1440,
+      768,
+      375
+    ],
+    "pageOverflow": false,
+    "lostResponseRetry": {
+      "attempts": 2,
+      "sameKey": true,
+      "visibleSuppliers": 1
+    },
+    "logout": true,
+    "onlyProjectTabClosed": true
+  },
+  "observations": [
+    "Capturas conservadas sin sobrescribir, incluidas variantes con avisos externos del navegador.",
+    "El navegador aplica presentación oscura y muestra un aviso de su gestor de contraseñas; no se modificó su configuración.",
+    "Los estados HTTP 401, 409 y 403 observados corresponden a comprobaciones intencionadas.",
+    "La captura con estilo temporal fue rechazada por CSP; se conservó el intento sin relajar la política.",
+    "Se corrigió un 404 inicial de icono mediante un SVG local; comprobación HTTP posterior 200."
+  ],
+  "screenshots": [
+    {
+      "name": "reconciliation-1440-dismissed.png",
+      "sha256": "8ce68f69746501d68a75a149c0bf5a566bdc0db51d666727694be53e25953c97"
+    },
+    {
+      "name": "reconciliation-1440-final.png",
+      "sha256": "e8f2c9b3e86554720af4890a3cf4a159c20628753519dcc0655e9fae1d4f80a9"
+    },
+    {
+      "name": "reconciliation-1440.png",
+      "sha256": "62052ca26d06847d67d6ce4ab067e5659629b4a6ee4c7e4228140b755faca261"
+    },
+    {
+      "name": "reconciliation-375.png",
+      "sha256": "ce1047705eb56c7563f02eab0911a01d03f9f3393e3010ebde0f8b04cad4680f"
+    },
+    {
+      "name": "reconciliation-768.png",
+      "sha256": "8b824b820d1a4b844ff4312bab896723d62034ec76d6964f1d2c42a345a8c97c"
+    },
+    {
+      "name": "reconciliation-current-1440.png",
+      "sha256": "f3a4494350392abc88727f9b0e9f26eb1f400867586d800d1a9879791957da71"
+    },
+    {
+      "name": "reconciliation-current-375.png",
+      "sha256": "d8e2f6462632655abc707ca718baf311bc7a6577fad2d692b912530bd2ffc5a5"
+    },
+    {
+      "name": "reconciliation-current-768.png",
+      "sha256": "3c3005ad56f02734b48908e2829b16d5034863f2c8c22026129193732c57e4f1"
+    }
+  ],
+  "encoding": "UTF-8; metadatos de texto corregidos en archivo nuevo, original conservado"
+}

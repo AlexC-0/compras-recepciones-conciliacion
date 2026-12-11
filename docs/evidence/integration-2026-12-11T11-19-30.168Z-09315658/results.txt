@@ -1,0 +1,36 @@
+Base de pruebas verificada: {"db":"compras_test","role":"compras_runtime","owner":"compras_owner","host":"127.0.0.1","port":55473,"marker":"compras-recepciones-conciliacion","purpose":"test"}
+✔ Recorrido completo: pedido, recepción de 6, factura de 4, diferencia de precio y rechazo sin efectos (650.128ms)
+✔ Borrador editable, versión obsoleta y edición concurrente protegida (92.8712ms)
+✔ Pedido confirmado inmutable en API y en PostgreSQL (99.9904ms)
+✔ Facturación anterior a recepción y cantidades acumuladas excedidas (106.4782ms)
+✔ Varias recepciones y facturas parciales completan cantidades sin discrepancia de precio (76.9077ms)
+✔ Referencia de proveedor distinto rechazada sin crear pedido (8.9751ms)
+✔ Código de referencia único normalizado por proveedor (9.6202ms)
+✔ Líneas ajenas y proveedor ajeno rechazados en ambos documentos (129.8028ms)
+✔ No repetir líneas en pedido, recepción o factura (49.7854ms)
+✔ Referencias documentales únicas entre pedidos, normalizadas y separadas por tipo (94.6548ms)
+✔ Idempotencia secuencial y simultánea en recepción y factura; contenido diferente en conflicto (93.2699ms)
+✔ Idempotencia de proveedor, referencia, borrador, edición y confirmación (76.3843ms)
+✔ Dos recepciones concurrentes de 7 y 6 contra 10: solo una confirmada (47.6752ms)
+✔ Dos facturas concurrentes de 6 contra 10: solo una confirmada (45.5769ms)
+✔ Documento multilínea inválido: rollback de documento, líneas, evento y recibo (56.397ms)
+Fallo interno de operación { code: '22012' }
+Fallo interno de operación { code: '22012' }
+✔ Fallo interno después de escribir y antes del commit: ningún efecto parcial (99.0753ms)
+✔ Cada perfil recibe 403 en todas sus escrituras prohibidas y en replay ajeno (85.152ms)
+✔ Borradores ocultos a Recepción y Administración; escritura solo tras confirmar (30.6647ms)
+✔ Autenticación, caducidad y autorización antes de replay; CSRF y origen (96.1375ms)
+✔ Sesión invalidada mientras espera el bloqueo impide escritura (268.8853ms)
+✔ Decimales: redondeo por línea, total 3.03 y precio distinto con efecto redondeado cero (98.5336ms)
+✔ Límites de cantidad y precio, formatos no admitidos y máxima precisión (115.7279ms)
+✔ Fechas sin desplazamiento, máximo 200 líneas, entradas estrictas y límite de cuerpo (54.6287ms)
+✔ Documentos y auditoría inmutables; rol runtime sin TRUNCATE ni administración (184.0886ms)
+✔ Logout revoca sesión y el limitador de acceso devuelve 429 (195.0686ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3612.0768
