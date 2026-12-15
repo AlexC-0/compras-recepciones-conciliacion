@@ -27,10 +27,11 @@ export async function call(
     csrf?: boolean;
     origin?: string;
     request?: boolean;
+    method?: string;
   } = {},
 ) {
   const res = await fetch(base + "/api" + path, {
-    method: body === undefined ? "GET" : "POST",
+    method: opts.method ?? (body === undefined ? "GET" : "POST"),
     headers: {
       "Content-Type": "application/json",
       Origin: opts.origin ?? origin,
@@ -227,7 +228,7 @@ export async function originals(id: string) {
 }
 before(async () => {
   console.log(
-    "Identidad de rectificaciones:",
+    "Identidad de pruebas:",
     JSON.stringify(await identity(pool, "test")),
   );
   await identity(owner, "test", true);

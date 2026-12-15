@@ -1,0 +1,438 @@
+{
+  "recordedAt": "2026-12-15T13:40:44.545Z",
+  "data": {
+    "directory": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/docs/evidence/order-lifecycle-ui-2026-12-15T13-13-04.371Z-6c8f3a90",
+    "supplier": "Suministros de justificación 1797340596596",
+    "code": "JUNTA-1797340596596",
+    "zeroCode": "ARANDELA-1797340596596",
+    "number": "1240",
+    "zeroNumber": "1241",
+    "orderId": "366e05ec-9568-4413-87a8-47089d06a50e",
+    "zeroOrderId": "5f01eea0-1ee1-47f0-9656-6f0c11f9a8dd",
+    "firstReference": "Factura ficticia acordada 1797340596596",
+    "differenceReference": "Factura ficticia con diferencia 1797340596596",
+    "zeroReference": "Factura ficticia con efecto cero 1797340596596",
+    "receiptReference": "Albarán ficticio de justificación 1797340596596",
+    "draftId": "f99062b5-3b93-4826-a68c-b1222ab676c1",
+    "draftNumber": "1244",
+    "historyId": "30150647-2a03-4f1e-ab65-366149576ea1",
+    "historyNumber": "1245",
+    "privateCancellation": true,
+    "confirmedCancellation": true
+  },
+  "checks": {
+    "prepare": {
+      "supplier": "Suministros de justificación 1797340596596",
+      "code": "JUNTA-1797340596596",
+      "zeroCode": "ARANDELA-1797340596596",
+      "number": "1240",
+      "zeroNumber": "1241",
+      "orderId": "366e05ec-9568-4413-87a8-47089d06a50e",
+      "zeroOrderId": "5f01eea0-1ee1-47f0-9656-6f0c11f9a8dd",
+      "firstReference": "Factura ficticia acordada 1797340596596",
+      "differenceReference": "Factura ficticia con diferencia 1797340596596",
+      "zeroReference": "Factura ficticia con efecto cero 1797340596596",
+      "receiptReference": "Albarán ficticio de justificación 1797340596596"
+    },
+    "draft-and-empty-cancel": {
+      "draftId": "f99062b5-3b93-4826-a68c-b1222ab676c1",
+      "draftNumber": "1244",
+      "historyId": "30150647-2a03-4f1e-ab65-366149576ea1",
+      "historyNumber": "1245",
+      "privateCancellation": true,
+      "confirmedCancellation": true
+    },
+    "receive": {
+      "received": "6.000",
+      "documents": 1
+    },
+    "history-receipt": {
+      "historyReceipt": true
+    },
+    "accept": {
+      "state": "accepted",
+      "originalsUnchanged": true,
+      "subtotal": "26.00",
+      "expected": "25.00",
+      "difference": "1.00",
+      "pendingReceipt": "4.000"
+    },
+    "history-invoice": {
+      "historyInvoice": true
+    },
+    "blocked-cancel-and-partial-close": {
+      "activeCancellationRejected": true,
+      "partialClosingRejected": true
+    },
+    "annul-receipt-and-complete": {
+      "received": "10.000",
+      "priceState": "review_required"
+    },
+    "annul-invoice-and-complete": {
+      "invoiced": "10.000",
+      "obsoleteAcceptanceBlocks": true
+    },
+    "history-cancel-and-review-block": {
+      "historyRetained": true,
+      "historyDocuments": 2,
+      "obsoleteAcceptanceRejected": true
+    },
+    "review-price": {
+      "ready": true,
+      "activeInvoicedValue": "126.00",
+      "agreedTotal": "125.00"
+    },
+    "prepare-close": {
+      "preparedRevision": "26a0e70ef61eda990f087745602b7ea02619e383a105562e5d91d4acacfae293"
+    },
+    "concurrentDecisions": {
+      "supportRevisionUnchanged": true,
+      "decisionRevisionChanged": true,
+      "readyToClose": true
+    },
+    "stale-and-recover-close": {
+      "state": "closed",
+      "retry": {
+        "attempts": 2,
+        "sameKey": true,
+        "sameBody": true
+      },
+      "closingTransitions": 1,
+      "photoLines": 1,
+      "acceptedPricePreserved": true
+    },
+    "read": {
+      "role": "compras",
+      "privateStatus": 200,
+      "publicStatus": 200,
+      "terminalControlsHidden": true,
+      "historicalDocumentsReadable": true
+    },
+    "pagination": {
+      "secondPageOrder": "Abrir pedido 1219",
+      "filterAndPagePreserved": true,
+      "closedFoundByFilter": true
+    },
+    "visual": {
+      "widths": [
+        1440,
+        768,
+        375
+      ],
+      "pageOverflow": false,
+      "activityComplete": true,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+    },
+    "read_recepcion": {
+      "role": "recepcion",
+      "privateStatus": 404,
+      "publicStatus": 200,
+      "terminalControlsHidden": true,
+      "historicalDocumentsReadable": true
+    },
+    "read_administracion": {
+      "role": "administracion",
+      "privateStatus": 404,
+      "publicStatus": 200,
+      "terminalControlsHidden": true,
+      "historicalDocumentsReadable": true
+    },
+    "transitionCount": 4
+  },
+  "attempts": [
+    {
+      "step": "borrador cancelado",
+      "issue": "El panel se desplazaba al cambiar el estado y dejaba de mostrarse; se mantuvo una instancia estable para conservar también los intentos.",
+      "corrected": true
+    },
+    {
+      "step": "comprobador de navegador",
+      "issue": "Se requerían esperas por pedido, respuesta del listado y finalización del registro. La pestaña oculta suspendía las esperas basadas en animación.",
+      "corrected": true,
+      "method": "Activación DOM de controles nativos, validación de formularios conservada y sondeo de 100 ms."
+    }
+  ],
+  "console": {
+    "anonymous401": 2,
+    "expectedPrivacy404": 2,
+    "expectedConflict409": 4,
+    "applicationExceptions": false
+  },
+  "browser": {
+    "name": "Chrome",
+    "version": "158.0.0.0",
+    "os": "Windows 10",
+    "interaction": "Controles DOM reales y peticiones de la interfaz; sin deshabilitar validación, permisos o CSP.",
+    "keyboard": {
+      "attempted": true,
+      "tabAdvanced": false,
+      "pending": "Recorrido físico de teclado con la ventana visible"
+    }
+  },
+  "cleanup": {
+    "loggedOut": true,
+    "auxiliaryTabsOpened": 1,
+    "auxiliaryTabsClosed": 1,
+    "sharedWindowsClosed": 0,
+    "sharedContextsClosed": 0,
+    "otherTabPreserved": true
+  },
+  "authentication": {
+    "scope": "Solo pestaña propia del origen de pruebas",
+    "credentialsInOutput": false,
+    "privateFixtureRemovedAfterUse": true
+  },
+  "transitions": [
+    {
+      "id": "97375f79-efcf-4b52-a632-9332f670fc93",
+      "order_id": "f99062b5-3b93-4826-a68c-b1222ab676c1",
+      "from_status": "draft",
+      "to_status": "cancelled",
+      "reason": "Necesidad retirada antes de confirmar",
+      "actor_id": "3cbc9ec3-ba18-4751-8efd-3436fadfa554",
+      "occurred_at": "2026-12-15T13:22:58.517Z",
+      "operation_id": "61712941-c02c-4fde-8030-a74e74b035f9",
+      "snapshot": {
+        "to": "cancelled",
+        "from": "draft",
+        "lines": [
+          {
+            "code": "JUNTA-1797340596596",
+            "unit": "unidad",
+            "ordered": "10.000",
+            "invoiced": "0.000",
+            "order_id": "f99062b5-3b93-4826-a68c-b1222ab676c1",
+            "received": "0.000",
+            "order_line_id": "950922be-e7cc-45ed-a5d4-10cc574e3427",
+            "support_revision": "0"
+          }
+        ],
+        "prices": [],
+        "orderId": "f99062b5-3b93-4826-a68c-b1222ab676c1",
+        "revision": "02b4fd197da84d45d23b08261271ecc45479a9f299baaf7c2cbd83eeb4363873",
+        "agreement": {
+          "total": "125.00",
+          "version": 1,
+          "currency": "EUR",
+          "supplierId": "b106e63f-17b9-4875-bc5d-d9e27986579b"
+        },
+        "activeDocuments": [],
+        "requirementsMet": true,
+        "supportRevision": "0",
+        "decisionRevision": "0"
+      },
+      "actor": "Compras de demostración"
+    },
+    {
+      "id": "8d258a8c-fb9e-4bd6-961a-664120ecee0d",
+      "order_id": "5f01eea0-1ee1-47f0-9656-6f0c11f9a8dd",
+      "from_status": "confirmed",
+      "to_status": "cancelled",
+      "reason": "Pedido confirmado sin documentos ya innecesario",
+      "actor_id": "3cbc9ec3-ba18-4751-8efd-3436fadfa554",
+      "occurred_at": "2026-12-15T13:22:59.243Z",
+      "operation_id": "0c2c7162-f208-4c49-8b3f-3b961fad10dc",
+      "snapshot": {
+        "to": "cancelled",
+        "from": "confirmed",
+        "lines": [
+          {
+            "code": "ARANDELA-1797340596596",
+            "unit": "unidad",
+            "ordered": "10.000",
+            "invoiced": "0.000",
+            "order_id": "5f01eea0-1ee1-47f0-9656-6f0c11f9a8dd",
+            "received": "0.000",
+            "order_line_id": "67bc91b2-57b2-44b9-afc1-595e022da9b2",
+            "support_revision": "0"
+          }
+        ],
+        "prices": [],
+        "orderId": "5f01eea0-1ee1-47f0-9656-6f0c11f9a8dd",
+        "revision": "833ae4ca943a76a7ee4cdbaf578652aa57fab502ccdfa7e713ec57163396a49f",
+        "agreement": {
+          "total": "10.00",
+          "version": 2,
+          "currency": "EUR",
+          "supplierId": "b106e63f-17b9-4875-bc5d-d9e27986579b"
+        },
+        "activeDocuments": [],
+        "requirementsMet": true,
+        "supportRevision": "0",
+        "decisionRevision": "0"
+      },
+      "actor": "Compras de demostración"
+    },
+    {
+      "id": "a5f2db25-b2e8-48dd-99fe-e0c0c4c5e0d1",
+      "order_id": "30150647-2a03-4f1e-ab65-366149576ea1",
+      "from_status": "confirmed",
+      "to_status": "cancelled",
+      "reason": "Pedido cancelado con documentos históricos anulados",
+      "actor_id": "3cbc9ec3-ba18-4751-8efd-3436fadfa554",
+      "occurred_at": "2026-12-15T13:32:51.013Z",
+      "operation_id": "1e10b0f0-5b69-47a2-bee1-84ff02bfa16c",
+      "snapshot": {
+        "to": "cancelled",
+        "from": "confirmed",
+        "lines": [
+          {
+            "code": "JUNTA-1797340596596",
+            "unit": "unidad",
+            "ordered": "10.000",
+            "invoiced": "0.000",
+            "order_id": "30150647-2a03-4f1e-ab65-366149576ea1",
+            "received": "0.000",
+            "order_line_id": "1ef628e0-f1ec-4df1-90ef-a4b55275c083",
+            "support_revision": "4"
+          }
+        ],
+        "prices": [],
+        "orderId": "30150647-2a03-4f1e-ab65-366149576ea1",
+        "revision": "3fbd8f7187d8696607004ca81cd1e08353aec7393c1a6ff29352b2213a20d57a",
+        "agreement": {
+          "total": "125.00",
+          "version": 2,
+          "currency": "EUR",
+          "supplierId": "b106e63f-17b9-4875-bc5d-d9e27986579b"
+        },
+        "activeDocuments": [],
+        "requirementsMet": true,
+        "supportRevision": "4",
+        "decisionRevision": "0"
+      },
+      "actor": "Compras de demostración"
+    },
+    {
+      "id": "4e317b96-543a-40ab-88ce-2953a7d7f371",
+      "order_id": "366e05ec-9568-4413-87a8-47089d06a50e",
+      "from_status": "confirmed",
+      "to_status": "closed",
+      "reason": null,
+      "actor_id": "3cbc9ec3-ba18-4751-8efd-3436fadfa554",
+      "occurred_at": "2026-12-15T13:33:58.472Z",
+      "operation_id": "85e0dc6d-4c1f-4944-a261-65f49c24f70c",
+      "snapshot": {
+        "to": "closed",
+        "from": "confirmed",
+        "lines": [
+          {
+            "code": "JUNTA-1797340596596",
+            "unit": "unidad",
+            "ordered": "10.000",
+            "invoiced": "10.000",
+            "order_id": "366e05ec-9568-4413-87a8-47089d06a50e",
+            "received": "10.000",
+            "order_line_id": "b00262d4-b47b-40c2-a200-989211d24f76",
+            "support_revision": "5"
+          }
+        ],
+        "prices": [
+          {
+            "valid": true,
+            "order_id": "366e05ec-9568-4413-87a8-47089d06a50e",
+            "quantity": "4.000",
+            "subtotal": "50.00",
+            "reference": "Factura ficticia acordada 1797340596596 final",
+            "decision_id": null,
+            "document_id": "39dd508f-ea0f-483b-bf84-4afc56a213c7",
+            "agreed_price": "12.5000",
+            "order_line_id": "b00262d4-b47b-40c2-a200-989211d24f76",
+            "invoiced_price": "12.5000",
+            "price_mismatch": false,
+            "decision_action": null,
+            "invoice_line_id": "4d30e5ef-80f7-4278-9d35-e691ff023a3d",
+            "decision_version": null,
+            "support_revision": "5",
+            "decision_support_revision": null
+          },
+          {
+            "valid": true,
+            "order_id": "366e05ec-9568-4413-87a8-47089d06a50e",
+            "quantity": "4.000",
+            "subtotal": "50.00",
+            "reference": "Factura ficticia acordada 1797340596596",
+            "decision_id": null,
+            "document_id": "56e9bef8-4409-4575-b796-b168ac56868f",
+            "agreed_price": "12.5000",
+            "order_line_id": "b00262d4-b47b-40c2-a200-989211d24f76",
+            "invoiced_price": "12.5000",
+            "price_mismatch": false,
+            "decision_action": null,
+            "invoice_line_id": "46f8c245-2b65-46b7-83e9-cd56337e85bb",
+            "decision_version": null,
+            "support_revision": "5",
+            "decision_support_revision": null
+          },
+          {
+            "valid": true,
+            "order_id": "366e05ec-9568-4413-87a8-47089d06a50e",
+            "quantity": "2.000",
+            "subtotal": "26.00",
+            "reference": "Factura ficticia con diferencia 1797340596596",
+            "decision_id": "5e77ffac-5dd9-4357-8db9-5dd381028920",
+            "document_id": "c8dcc8f3-1b05-49ec-89b6-3951e82b7fa7",
+            "agreed_price": "12.5000",
+            "order_line_id": "b00262d4-b47b-40c2-a200-989211d24f76",
+            "invoiced_price": "13.0000",
+            "price_mismatch": true,
+            "decision_action": "accepted",
+            "invoice_line_id": "31f1aa30-b51a-4e7d-ba88-b7ee96281026",
+            "decision_version": 4,
+            "support_revision": "5",
+            "decision_support_revision": "5"
+          }
+        ],
+        "orderId": "366e05ec-9568-4413-87a8-47089d06a50e",
+        "revision": "56cbf4964ea46345a9fff7dd5c0b819330b3bfdbe4a275fd7eb0e506e9bd3f3a",
+        "agreement": {
+          "total": "125.00",
+          "version": 2,
+          "currency": "EUR",
+          "supplierId": "b106e63f-17b9-4875-bc5d-d9e27986579b"
+        },
+        "activeDocuments": [
+          {
+            "id": "275dff39-d6c3-47ec-94d3-92ff870bc35d",
+            "kind": "receipt",
+            "total": "75.00",
+            "reference": "Albarán ficticio de justificación 1797340596596",
+            "document_date": "2026-12-15"
+          },
+          {
+            "id": "56e9bef8-4409-4575-b796-b168ac56868f",
+            "kind": "invoice",
+            "total": "50.00",
+            "reference": "Factura ficticia acordada 1797340596596",
+            "document_date": "2026-12-15"
+          },
+          {
+            "id": "c8dcc8f3-1b05-49ec-89b6-3951e82b7fa7",
+            "kind": "invoice",
+            "total": "26.00",
+            "reference": "Factura ficticia con diferencia 1797340596596",
+            "document_date": "2026-12-15"
+          },
+          {
+            "id": "c937dc5b-76d3-42de-a8ec-a7e354ebc9b6",
+            "kind": "receipt",
+            "total": "50.00",
+            "reference": "Albarán ficticio de justificación 1797340596596 final",
+            "document_date": "2026-12-15"
+          },
+          {
+            "id": "39dd508f-ea0f-483b-bf84-4afc56a213c7",
+            "kind": "invoice",
+            "total": "50.00",
+            "reference": "Factura ficticia acordada 1797340596596 final",
+            "document_date": "2026-12-15"
+          }
+        ],
+        "requirementsMet": true,
+        "supportRevision": "5",
+        "decisionRevision": "4"
+      },
+      "actor": "Compras de demostración"
+    }
+  ]
+}

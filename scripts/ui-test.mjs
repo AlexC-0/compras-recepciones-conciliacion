@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { orderLifecycleStep } from "../tests/order-lifecycle-ui.mjs";
 import { chromium } from "playwright-core";
 import { resolve } from "node:path";
 import { rectificationStep } from "../tests/document-rectifications-ui.mjs";
@@ -220,6 +222,53 @@ try {
     await logout();
   }
   result.documentRectifications = rectificationProof;
+  const lifecycleProof = {};
+  const cycleFolder = folder + "/order-cycle";
+  mkdirSync(cycleFolder, { recursive: true });
+  let cycleData = { directory: resolve(cycleFolder) };
+  for (const [role, steps] of [
+    ["compras", ["prepare", "draft-and-empty-cancel"]],
+    ["recepcion", ["receive", "history-receipt"]],
+    ["administracion", ["accept", "history-invoice"]],
+    ["compras", ["blocked-cancel-and-partial-close"]],
+    ["recepcion", ["annul-receipt-and-complete"]],
+    ["administracion", ["annul-invoice-and-complete"]],
+    ["compras", ["history-cancel-and-review-block"]],
+    ["administracion", ["review-price"]],
+    [
+      "compras",
+      [
+        "prepare-close",
+        "stale-and-recover-close",
+        "read",
+        "pagination",
+        "visual",
+      ],
+    ],
+    ["recepcion", ["read"]],
+    ["administracion", ["read"]],
+  ]) {
+    await login(role);
+    for (const step of steps) {
+      const observed = ["prepare", "receive", "accept"].includes(step)
+        ? await priceDecisionStep(page, step, cycleData)
+        : await orderLifecycleStep(page, step, cycleData);
+      lifecycleProof[role + ":" + step] = observed;
+      if (["prepare", "draft-and-empty-cancel"].includes(step))
+        cycleData = { ...cycleData, ...observed };
+      if (step === "prepare-close") {
+        lifecycleProof.concurrentDecisions = JSON.parse(
+          execFileSync(
+            process.execPath,
+            ["tests/lifecycle-decisions-request.mjs", cycleData.orderId],
+            { encoding: "utf8", windowsHide: true },
+          ),
+        );
+      }
+    }
+    await logout();
+  }
+  result.orderLifecycle = lifecycleProof;
   result.completed = true;
 } catch (error) {
   result.error =

@@ -1,0 +1,7 @@
+{
+  "recordedAt": "2026-12-15T13:07:17.974Z",
+  "command": "node --test --test-concurrency=1 tests/order-lifecycle.ts",
+  "exitCode": 1,
+  "issue": "El generador nuevo intentaba leer borradores con Administración; el 404 era correcto. Se cambia la lectura del generador a Compras.",
+  "earlierTypecheckIssue": "Tipos de tuplas y colección de identificadores en las pruebas; corregidos antes de ejecutarlas."
+}

@@ -13,6 +13,7 @@ const result = spawnSync(
     "tests/price-decisions.ts",
     "tests/migration-fingerprints.ts",
     "tests/document-rectifications.ts",
+    "tests/order-lifecycle.ts",
   ],
   { encoding: "utf8", windowsHide: true },
 );
@@ -26,7 +27,7 @@ writeFileSync(
     {
       command: "npm run evidence",
       testCommand:
-        "node --test --test-concurrency=1 --test-reporter=spec tests/integration.ts tests/price-decisions.ts tests/migration-fingerprints.ts tests/document-rectifications.ts",
+        "node --test --test-concurrency=1 --test-reporter=spec tests/integration.ts tests/price-decisions.ts tests/migration-fingerprints.ts tests/document-rectifications.ts tests/order-lifecycle.ts",
       exitCode: result.status,
       recordedAt: new Date().toISOString(),
       database: "compras_test",

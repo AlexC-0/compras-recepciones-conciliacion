@@ -106,11 +106,13 @@ export function PriceDecisions({
   decisions,
   reload,
   onDocuments,
+  readOnly = false,
 }: {
   user: User;
   decisions: PriceDecision[];
   reload: () => Promise<void>;
   onDocuments: () => void;
+  readOnly?: boolean;
 }) {
   const [selected, setSelected] = useState<string | null>(null),
     [reason, setReason] = useState(""),
@@ -236,7 +238,8 @@ export function PriceDecisions({
               </p>
             </div>
           )}
-          {user.role === "administracion" &&
+          {!readOnly &&
+            user.role === "administracion" &&
             decision.state !== "no_difference" &&
             decision.state !== "annulled" && (
               <>

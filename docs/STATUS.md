@@ -1,63 +1,69 @@
 # Estado técnico
 
-## Estado de Git contrastado
+## Base publicada y cambios locales
 
-Raíz comprobada: `C:/Users/kaosk/source/repos/compras-recepciones-conciliacion`. Rama `main`, HEAD `02f75ccb90e27a57e8d741a447fb18f1635ca03e`, remoto `origin` en https://github.com/AlexC-0/compras-recepciones-conciliacion.git. La consulta de `refs/heads/main` devolvió ese mismo commit el 15 de diciembre de 2026. El árbol estaba limpio al comenzar y no había commits posteriores al candidato indicado.
+Raíz comprobada: `C:/Users/kaosk/source/repos/compras-recepciones-conciliacion`. Rama `main`, HEAD `43e92922fccb1aa46a1cfb63fa4a9b824921d7b7`, remoto `origin` en https://github.com/AlexC-0/compras-recepciones-conciliacion.git. La consulta de main remoto devolvió ese mismo commit el 15 de diciembre de 2026. El árbol estaba limpio al comenzar, sin commits posteriores al candidato indicado.
 
-Las rectificaciones y sus evidencias permanecen como cambios locales sin staging, commit ni push. Se conservan los recibos históricos que documentaban estados anteriores a la publicación y a la incorporación de justificaciones. La comprobación remota actual comprende Git; no constituye una auditoría de opciones administrativas del repositorio.
+Cancelación, cierre y paginación permanecen como cambios locales sin staging, commit ni push. Los recibos históricos de estados anteriores a la publicación y de las ampliaciones previas se conservan. La comprobación remota actual comprende Git; no es una auditoría de opciones administrativas.
 
 ## Implementado
 
-Acceso real, tres perfiles independientes, proveedores y referencias, borradores con versión, confirmación inmutable, recepciones y facturas parciales, conciliación por línea, documentos y actividad. Administración acepta, revisa y reabre diferencias de precio con fotografías e historial inmutable; Compras y Recepción consultan.
+Se conservan acceso real, tres perfiles, catálogo, borradores, confirmación inmutable, documentos parciales, conciliación, decisiones justificadas, anulaciones y sustitutos. Compras añade cancelación justificada de borradores y confirmados sin documentos activos, y cierre explícito de confirmados con cantidades exactas y precios coincidentes o aceptados con sustento vigente.
 
-Recepción anula recepciones y registra sus sustitutos; Administración hace lo mismo exclusivamente con facturas ficticias. Compras consulta. La anulación íntegra conserva todas las filas originales, exige motivo recortado de 1 a 1000 caracteres y registra actor, instante y operación. No se puede deshacer ni reutilizar la referencia.
+Cancelado y Cerrado son terminales. Las nuevas operaciones de edición, confirmación, documentación, rectificación y decisión quedan rechazadas bajo la misma cabecera bloqueada. Los replays autorizados recuperan su resultado original sin repetir efectos. Los documentos e historiales permanecen consultables; un documento anulado de un pedido terminal ya no se presenta como sustitución pendiente ejecutable.
 
-Un sustituto es otro documento del mismo pedido, proveedor y tipo, con nueva referencia y vínculo explícito. Solo puede partir de un documento anulado sin sustituto directo. PostgreSQL protege unicidad, relaciones y ausencia de ciclos. Un sustituto erróneo puede anularse y sustituirse de nuevo, formando una cadena sin bifurcaciones.
+El acuerdo original no cambia: order_transitions añade una actuación terminal inmutable y order_states proyecta el estado funcional. orders conserva estado de acuerdo, versión, proveedor, moneda, líneas e importe. La confirmación previa determina la visibilidad: borradores cancelados privados de Compras; pedidos confirmados alguna vez visibles a los tres perfiles.
 
-Solo los documentos de la vista active_documents contribuyen a saldos y validaciones. Los históricos siguen visibles con sus importes originales. Se conservan EUR, NUMERIC, cadenas decimales y redondeo por línea. Anular no representa una devolución física ni altera automáticamente documentos de otro tipo.
+El servidor calcula criterios y fotografía. La revisión de ciclo incorpora versión/estado, cambios de sustento, actuaciones de precio y transición terminal. Un cambio exclusivamente en decisiones invalida una preparación anterior sin alterar orderRevision. El cierre conserva documentos activos, cantidades por línea, revisiones y decisiones vigentes. No exige igualar el total facturado al acordado si hay diferencias aceptadas, ni inventar un motivo cuando los precios coinciden.
 
-Las rectificaciones comparten cabecera y protocolo transaccional con altas y decisiones de precio. Comparan versión documental y revisión operativa del pedido; una pantalla obsoleta devuelve 409. Negocio, sustento, auditoría y resultado idempotente se confirman juntos. Las anulaciones y sustitutos actualizan una vez el sustento de sus líneas; los replays y rechazos no lo cambian. Las facturas anuladas conservan decisiones históricas sin efecto operativo ni nuevas actuaciones; los sustitutos no las heredan.
+El listado usa filtro de estado y paginación explícita de servidor, con orden estable por número e identificador descendentes. La autorización precede a recuentos y páginas. Volver desde detalle conserva filtro y página; si deja de existir la página, se ajusta al último resultado disponible. Las respuestas tardías de filtros o cuentas anteriores se descartan.
 
 ## Comprobaciones ejecutadas
 
-| Comando o comprobación                            | Resultado                                                                                                                                              |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Herramientas y recursos                           | Windows 10 Home 10.0.19045 x64, Node 24.13.0 y npm 11.6.2; puertos propios 55473, 3193 y 3194 sin escuchas al comenzar                                 |
-| npm run db:start                                  | Clúster propio y datos conservados                                                                                                                     |
-| node scripts/check-migrations.mjs                 | Compatibilidad histórica conservada; SQL alterado rechazado; reejecución y conservación verificadas antes y después de la ampliación                   |
-| node scripts/check-rectifications-migration.mjs   | 005 aplicada a ambas bases; filas de las 14 tablas previas conservadas salvo adición de su recibo de migración; dos reejecuciones verificadas          |
-| npm run evidence                                  | Batería completa final: 85/85, incluidas las 52 anteriores y 33 de rectificaciones                                                                     |
-| npm run build                                     | Tipos y compilación correctos, incluida la protección de preparación durante consulta                                                                  |
-| node --check scripts/ui-test.mjs                  | Sintaxis correcta del ejecutor CDP ampliado                                                                                                            |
-| node --check tests/document-rectifications-ui.mjs | Sintaxis correcta de los pasos reutilizables                                                                                                           |
-| Chrome mediante extensión                         | Recepción anulada y sustituida, sustitución de sustituto, factura anulada y sustituida, saldos, historial, permisos visibles, conflicto y recuperación |
-| Presentación                                      | 1440/768/375 sin desbordamiento global; navegación por teclado y navegación documental con ratón comprobadas                                           |
-| Conservación final                                | Dos reejecuciones sin cambios en las 16 tablas de ambas bases                                                                                          |
+| Comando o comprobación                                    | Resultado                                                                                                                                                                    |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Herramientas y recursos                                   | Node 24.13.0, npm 11.6.2; puertos propios 55473/3193/3194 sin escuchas al comenzar                                                                                           |
+| npm run db:start                                          | Clúster propio, identidades y datos conservados                                                                                                                              |
+| node scripts/check-migrations.mjs                         | Compatibilidad histórica conservada, rechazo de SQL alterado y reejecución sin pérdida                                                                                       |
+| node scripts/check-order-lifecycle-migration.mjs          | 006 aditiva aplicada sobre ambas bases; conservación de las 16 tablas previas salvo nuevo recibo de migración; dos reejecuciones                                             |
+| npm run evidence                                          | Regresión inicial 85/85; batería completa posterior 117/117                                                                                                                  |
+| node --test --test-concurrency=1 tests/order-lifecycle.ts | 32/32 tras corregir el generador de borradores                                                                                                                               |
+| npm run build                                             | Tipos y compilación correctos, incluida la conservación del panel durante el cambio terminal                                                                                 |
+| node --check scripts/ui-test.mjs                          | Ejecutor CDP ampliado, sintaxis correcta; ejecución completa pendiente                                                                                                       |
+| node --check tests/order-lifecycle-ui.mjs                 | Pasos reutilizables correctos sintácticamente y ejecutados mediante extensión                                                                                                |
+| Navegador real                                            | Cancelar borrador y confirmado, rechazar activos, cancelar con historia anulada, cerrar con aceptación vigente, conflicto por decisiones y recuperación de respuesta perdida |
+| Listado y presentación                                    | Página 2, vuelta con filtro/página conservados y localización mediante Cerrado; detalle a 1440/768/375 sin desbordamiento global                                             |
+| Conservación final                                        | Dos reejecuciones sin cambios en las 17 tablas de ambas bases                                                                                                                |
 
-No se reinstalaron dependencias ni se cambiaron versiones. Las pruebas verifican identidades de compras_dev/compras_test, compras_owner/compras_runtime, host, puerto, esquema, marcador y propósito antes de operar. No se vacían bases ni se sustituyen o reactivan cuentas. Los datos nuevos son ficticios y usan referencias independientes.
+No se reinstalaron dependencias ni se cambiaron versiones. Las pruebas verifican compras_dev/compras_test, compras_owner/compras_runtime, host, puerto, esquema, marcador y propósito. No se vacían bases ni se sustituyen o reactivan cuentas. Los datos añadidos son ficticios.
 
-Las 33 pruebas nuevas cubren autorización HTTP cruzada, autenticación antes de replay, sesiones ausentes/expiradas/revocadas, origen y CSRF, motivos, pertenencia, referencia reservada, restricciones SQL, cadenas, saldos activos, exactitud, conservación, idempotencia simultánea y secuencial, versiones obsoletas, fallo antes de commit, revocación durante espera e inmutabilidad frente a UPDATE/DELETE/TRUNCATE. Las carreras de anulaciones y sustitutos producen 201/409; las altas concurrentes respetan cantidades y las decisiones concurrentes quedan en conflicto o pendientes de revisión.
+Las pruebas nuevas cubren estados, motivos, permisos HTTP, privacidad por origen, sesión ausente/expirada/revocada, origen y CSRF, cantidades exactas, precios aceptados y efecto monetario cero, aceptación reabierta/obsoleta, exclusión de facturas anuladas, fotografía, conservación, todas las escrituras terminales, replay, precondiciones y cambios solo de decisiones. Incluyen carreras, fallo antes de commit, revocación durante espera, restricciones SQL, historial inmutable, filtros y conservación.
 
-## Evidencias y ensayos corregidos
+Las carreras de cancelación y cierre duplicados producen 201/409. Cancelación frente a documento no deja cancelado con activos; cierre frente a anulación o reapertura termina coherente o en conflicto. La prueba de paginación crea 205 pedidos ficticios confirmados y comprueba acceso en la página 11, sin depender del volumen anterior. Esto acredita navegación, no capacidad productiva.
 
-- `docs/evidence/migration-compatibility-2026-12-15T12-00-35.717Z-a983e281`: estado previo y huellas históricas.
-- `docs/evidence/rectification-migration-2026-12-15T12-03-29.194Z-14418040`: aplicación aditiva sobre datos existentes y conservación.
-- `docs/evidence/integration-2026-12-15T12-05-17.920Z-de7f56f8`: regresión inicial 52/52.
-- `docs/evidence/rectification-tests-2026-12-15T12-14-49.071Z-8d028be1`: primeros 31 casos nuevos correctos.
-- `docs/evidence/integration-2026-12-15T12-14-57.427Z-c70d11fd`: ejecución parcial de 83 pruebas; un argumento agrupado excluyó las dos pruebas de huellas. Se corrigió el ejecutor sin sobrescribir este resultado.
-- `docs/evidence/integration-2026-12-15T12-15-32.495Z-ec32e81c`: batería completa 85/85 con los cuatro archivos separados.
-- `docs/evidence/rectifications-ui-2026-12-15T12-16-14.205Z-b9e8f213`: primer recorrido y correcciones conservadas.
-- `docs/evidence/rectifications-ui-2026-12-15T12-29-37.428Z-e197a5c2`: repetición con datos nuevos y compilación vigente; ambos recorridos completos.
-- `docs/evidence/rectification-migration-2026-12-15T12-37-41.428Z-e9384d3c` y `docs/evidence/migration-compatibility-2026-12-15T12-37-44.602Z-814eba14`: conservación final y compatibilidad.
+## Evidencias y correcciones
 
-El primer recorrido detectó una lectura prematura del segundo intento en el comprobador y una preparación antes de terminar la consulta vigente. Se añadieron esperas explícitas; la interfaz deshabilita la preparación durante su consulta documental. El servidor rechazó la versión obsoleta sin efectos parciales. La repetición completó las recuperaciones con el mismo cuerpo y clave, una sola actuación y originales conservados.
+- `docs/evidence/migration-compatibility-2026-12-15T12-54-10.632Z-afb775ed`: comprobación previa.
+- `docs/evidence/order-lifecycle-migration-2026-12-15T12-56-30.289Z-22457013`: aplicación conservadora sobre datos existentes.
+- `docs/evidence/integration-2026-12-15T13-00-24.620Z-53e61910`: regresión 85/85.
+- `docs/evidence/order-lifecycle-attempt-2026-12-15T13-07-17.970Z-1ff4877d`: ensayo fallido conservado.
+- `docs/evidence/order-lifecycle-tests-2026-12-15T13-09-03.232Z-2cd190b2`: 32/32 nuevas.
+- `docs/evidence/integration-2026-12-15T13-09-04.421Z-6380e097`: 117/117 completas.
+- `docs/evidence/order-lifecycle-ui-2026-12-15T13-13-04.371Z-6c8f3a90`: recorridos, fotografías, capturas y ensayos corregidos.
+- `docs/evidence/order-lifecycle-migration-2026-12-15T13-40-52.372Z-fcfa1d20` y `docs/evidence/migration-compatibility-2026-12-15T13-40-57.847Z-925fe05b`: conservación final.
 
-Chrome indicó inicialmente visibilidad oculta y los clics automatizados agotaron la espera de estabilidad. Se continuó con teclado; el acceso requirió enfocar el botón después de recargar. Cuando la pestaña volvió a estar visible también se comprobó navegación con ratón. Se conservaron presentación oscura y aviso externo del gestor de contraseñas, sin modificar ajustes. La consola revisada contiene 401 anónimos y 409 de las comprobaciones; no se observaron excepciones de aplicación. Se cerró sesión y únicamente la pestaña auxiliar propia; no se cerraron ventanas o contextos compartidos.
+El generador nuevo intentaba consultar borradores con Administración y recibió correctamente 404. Se ajustó a Compras; no se relajó la privacidad. Antes de ejecutar se corrigieron anotaciones de tipos en las pruebas.
 
-## Revisión editorial y limitaciones
+La primera cancelación de borrador se confirmó, pero su panel cambiaba de ubicación. Se mantuvo una instancia estable, incluida la recuperación de intentos al consultar un estado terminal. También se corrigieron esperas por pedido, respuesta del listado y fin del registro. Los borradores ficticios ya cancelados se conservaron y se usaron datos nuevos.
 
-Revisadas fuentes afectadas, migración nueva, instrucciones, documentación, pruebas, herramientas y nuevas evidencias. Nombres funcionales, sin etiquetas privadas, conversaciones copiadas ni atribuciones automáticas. Se conservan créditos legítimos, autores, migraciones 001–004 y evidencias históricas. Las instantáneas con usuarios/sesiones y la configuración permanecen solo en .local ignorado; las evidencias públicas contienen recuentos y huellas.
+Chrome 158 informó pestaña oculta: algunas activaciones físicas y esperas de animación no progresaban. El recorrido final activó controles DOM nativos, manteniendo validación de formularios, permisos, CSRF y CSP, y utilizó sondeo temporal para las esperas. No se declara completado el recorrido físico de teclado: Tab no avanzó en esa sesión oculta. La comprobación responsive sí se ejecutó sobre el detalle real.
 
-El ejecutor completo CDP de npm run test:ui está ampliado y comprobado sintácticamente, pero no se ejecutó; los pasos de rectificación sí se ejecutaron mediante extensión. No se repitió instalación limpia ni auditoría de dependencias, ni se hizo auditoría exhaustiva de accesibilidad, rendimiento, capacidad productiva o despliegue. Windows x64 sigue siendo la plataforma comprobada. Las migraciones aditivas no tienen reversión destructiva; cualquier corrección requiere otra migración que conserve datos.
+La autenticación de pruebas utilizó configuración local ignorada, sin contraseñas en salidas. Solo se actuó sobre la pestaña auxiliar del origen de pruebas; se cerró sesión y esa pestaña. No se cerraron ventanas o contextos compartidos. La consola conserva 401 anónimos, 404 de privacidad y 409 previstos, sin excepciones de aplicación.
 
-La V1 sigue abierta. Siguiente recorrido: cancelación del pedido cuando no haya documentos activos y cierre cuando cantidades y diferencias cumplan sus criterios. Permanecen mantenimiento y navegación restantes, respaldo, restauración y aceptación final. Los intentos del navegador no sobreviven al cierre de la pantalla; las operaciones y resultados confirmados persisten. El listado mantiene el límite de 200 pedidos y no hay administración de cuentas en pantalla.
+## Revisión editorial y límites
+
+Revisadas fuentes afectadas, migración, instrucciones, documentación, pruebas, herramientas y nuevas evidencias. Nombres funcionales, sin etiquetas privadas, conversaciones copiadas ni atribuciones automáticas. Créditos, autores, migraciones 001–005 y recibos históricos conservados. Configuración, credenciales e instantáneas con usuarios/sesiones permanecen solo en .local ignorado.
+
+El ejecutor completo CDP está ampliado y comprobado sintácticamente, pero no se ejecutó. No se repitió instalación limpia ni auditoría de dependencias, ni se hizo auditoría exhaustiva de accesibilidad, interacción física de teclado, rendimiento, capacidad productiva o despliegue. Los intentos del navegador no sobreviven al cierre de la pantalla; las operaciones y resultados confirmados persisten en PostgreSQL. Las migraciones nuevas son aditivas y no tienen reversión destructiva.
+
+Cerrar un pedido no cierra la V1 del proyecto. Permanecen mantenimiento operativo, navegación restante y comprobaciones de respaldo, restauración, persistencia e instalación limpia. No hay administración de cuentas en pantalla, informes, pagos ni contabilidad.

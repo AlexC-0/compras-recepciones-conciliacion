@@ -31,7 +31,7 @@ Se calcula por línea de pedido, sin asignar facturas a recepciones concretas:
 - Facturada pendiente de recibir = máximo de facturada menos recibida y cero.
 - También se conserva la cantidad pendiente de facturar respecto de la pedida.
 
-Las cantidades y los precios se presentan separados. Una parcialidad no supone discrepancia de precio. Cada precio facturado identifica documento y línea, precio acordado, subtotal, esperado y diferencia. No se compensan diferencias de líneas distintas. Un pedido con cantidades pendientes no se presenta con cantidades completas; no hay acción de cierre; las decisiones justificadas se consultan por línea de factura.
+Las cantidades y los precios se presentan separados. Una parcialidad no supone discrepancia de precio. Cada precio facturado identifica documento y línea, precio acordado, subtotal, esperado y diferencia. No se compensan diferencias de líneas distintas. Un pedido con cantidades pendientes no se presenta con cantidades completas; el cierre exige una acción explícita y los criterios completos; las decisiones justificadas se consultan por línea de factura.
 
 ## Decisiones de precio
 
@@ -39,7 +39,7 @@ La unidad de decisión es una línea concreta de factura ficticia vinculada a su
 
 Administración acepta o reabre con motivo obligatorio, recortado y de máximo 1000 caracteres. Cada actuación añade una versión inmutable con actor autenticado, instante del servidor, motivo y fotografía calculada en servidor: pedido y líneas, factura, cantidad, precios, subtotales, diferencia, cantidades acumuladas y revisión del sustento. Compras y Recepción solo consultan. Reabrir conserva la aceptación anterior y devuelve la diferencia a pendiente.
 
-La fotografía histórica explica los datos evaluados; la consulta actual refleja documentos posteriores. Aceptar no corrige una factura, no compensa otras líneas y no altera importes, cantidades ni referencias. No completa pendientes ni permite cerrar pedidos.
+La fotografía histórica explica los datos evaluados; la consulta actual refleja documentos posteriores. Aceptar no corrige una factura, no compensa otras líneas y no altera importes, cantidades ni referencias. No completa pendientes ni cierra por sí sola el pedido.
 
 La revisión del sustento pertenece a la línea del pedido y cambia al registrar una recepción o factura que la afecte. La versión de decisión pertenece a la línea facturada y cambia al añadir una actuación. Un cambio en otra línea no invalida decisiones ajenas; un replay no modifica ninguna revisión. Una aceptación con sustento antiguo requiere nueva revisión explícita y conserva su fotografía. Las anulaciones y sustitutos utilizan el mismo punto compartido de actualización.
 
@@ -71,8 +71,18 @@ Sesiones de servidor con expiración, cuentas activas, hash scrypt, cookie HttpO
 
 La clave idempotente se bloquea por actor y operación antes de la cabecera. Recepciones, facturas, decisiones de precio, edición y confirmación bloquean la misma cabecera. Después del bloqueo se releen sesión y acumulados; documento, líneas, evento y resultado se escriben en un único cliente y transacción. Los límites de bloqueo y conflictos transaccionales se traducen a errores comprensibles. Las claves foráneas, unicidad y restricciones de PostgreSQL complementan las validaciones del servicio.
 
+## Ciclo operativo y listado
+
+Compras puede cancelar un borrador o confirmado sin documentos activos, con motivo recortado de 1 a 1000 caracteres y confirmación explícita. Los confirmados con documentos históricos todos anulados también pueden cancelarse. La cancelación no borra el acuerdo ni libera referencias. Los borradores cancelados siguen siendo privados de Compras; los pedidos que llegaron a confirmarse siguen visibles a los tres perfiles.
+
+Compras puede cerrar expresamente un confirmado cuando cada línea esté recibida y facturada exactamente y todas las diferencias de facturas activas tengan aceptación vigente. Completar cantidades solo muestra Preparado para cerrar. Una diferencia aceptada conserva el precio facturado; el total puede diferir del acuerdo. El cierre guarda actor, instante, operación, documentos, cantidades y decisiones comprobados.
+
+Cancelado y Cerrado son terminales: permiten consulta y recuperación autorizada de resultados anteriores, pero no nuevas modificaciones, documentos, rectificaciones o decisiones. La revisión de preparación incorpora tanto sustento como actuaciones de precio; orderRevision conserva su significado documental publicado.
+
+El listado filtra en servidor por estado y pagina con orden estable. GET /api/orders devuelve un objeto con items, total, page, pageSize, totalPages y status; admite status=all|draft|confirmed|cancelled|closed, page positivo y pageSize de 1 a 50, por defecto 20. La autorización se aplica antes de contar y paginar. La interfaz muestra páginas y recuento y conserva filtro/página al volver del detalle.
+
 ## Evolución pendiente de V1
 
-Cancelación solo sin documentos activos; cierre únicamente con cantidades completadas y diferencias corregidas o aceptadas; mantenimiento adicional, filtros y navegación de pendientes; respaldo, restauración y aceptación desde instalación limpia.
+Mantenimiento operativo y navegación restantes; respaldo, restauración, persistencia y aceptación desde instalación limpia.
 
 Las rectificaciones conservan originales y referencias. No incorporan pagos, abonos fiscales, contabilidad ni devoluciones físicas. La implementación actual no constituye el cierre de V1.

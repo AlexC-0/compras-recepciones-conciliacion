@@ -29,4 +29,14 @@
 - Comparar versión documental y revisión operativa del pedido bajo la cabecera bloqueada. Anulación/sustituto, cambios de sustento, vínculo, evento y resultado idempotente se confirman juntos. Compartir el identificador de operación.
 - Factura anulada: historial consultable sin efecto operativo ni nuevas aceptaciones/reaperturas. Registrar anulación y sustituto en recordSupportChange solo para sus líneas; replays y rechazos no incrementan revisiones.
 - Conservar inmutables document_annulments y document_substitutions. No modificar migraciones 001–005 aplicadas. Verificar conservación con node scripts/check-rectifications-migration.mjs y compatibilidad con node scripts/check-migrations.mjs.
-- Cancelación y cierre del pedido siguen pendientes, junto a mantenimiento, navegación restante, respaldo, restauración y aceptación final.
+- Cancelación y cierre son transiciones terminales. Mantener la V1 abierta hasta completar los criterios operativos y de aceptación restantes.
+
+- Estados funcionales desde order_states: borrador, confirmado, cancelado y cerrado. orders conserva el acuerdo original; no permitir UPDATE de confirmados para cambiar estados. order_transitions es inmutable y único por pedido.
+- Solo Compras cancela y cierra. Cancelar exige motivo recortado de 1 a 1000 caracteres y ausencia de documentos activos; cerrar exige confirmación explícita, cantidades exactas y precios coincidentes o aceptaciones vigentes por cada factura activa.
+- Cancelado y Cerrado son terminales. Rechazar nuevas ediciones, confirmaciones, altas, anulaciones, sustituciones, aceptaciones, reaperturas y transiciones. Autorizar y resolver replay antes de rechazar una nueva operación terminal.
+- Comparar la revisión de ciclo bajo cabecera; incluye estado/versión, sustento, decisiones y transición. Mantener orderRevision con su significado documental. Actuación, fotografía, auditoría y resultado idempotente se confirman juntos.
+- Conservar privados borradores y cancelaciones desde borrador. Pedidos que llegaron a confirmarse siguen visibles a los tres perfiles. Autorizar en SQL antes de recuentos, filtros y paginación.
+- Listado paginado de servidor con orden estable; conservar filtro/página al volver y descartar respuestas tardías de filtros o cuentas anteriores. No volver al recorte silencioso en 200 ni filtrar solo los registros cargados.
+- Mantener la instancia del panel de ciclo y el intento al consultar un estado terminal para recuperar respuestas perdidas sin reactivar pedidos. Documentos anulados terminales son históricos, sin sustitución ejecutable.
+- Conservar migraciones 001–006 aplicadas. Verificar conservación con node scripts/check-order-lifecycle-migration.mjs y compatibilidad histórica sin ampliar excepciones.
+- La V1 sigue abierta: mantenimiento operativo, navegación restante, respaldo, restauración, persistencia e instalación limpia pendientes.

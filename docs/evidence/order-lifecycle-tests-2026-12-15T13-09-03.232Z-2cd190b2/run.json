@@ -1,0 +1,9 @@
+{
+  "recordedAt": "2026-12-15T13:09:03.237Z",
+  "command": "node --test --test-concurrency=1 tests/order-lifecycle.ts",
+  "tests": 32,
+  "passed": 32,
+  "failed": 0,
+  "exitCode": 0,
+  "database": "compras_test"
+}

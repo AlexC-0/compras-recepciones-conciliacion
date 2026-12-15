@@ -3,8 +3,32 @@
 export async function priceDecisionStep(page, step, data = {}) {
   if (!page.url().startsWith("http://127.0.0.1:3194/"))
     throw Error("Pestaña no autorizada para pruebas");
-  const click = async (name) =>
-    page.getByRole("button", { name, exact: true }).click();
+  const waitFunction = (fn, arg) =>
+    page.waitForFunction(fn, arg, { polling: 100 });
+  const click = async (name) => {
+    await page.bringToFront();
+    const listing =
+      name === "Pedidos y conciliación"
+        ? page.waitForResponse((r) => r.url().includes("/api/orders?"))
+        : null;
+    const mutation =
+      /^(Crear|Confirmar|Registrar|Aceptar|Reabrir|Cerrar pedido|Recuperar resultado)/.test(
+        name,
+      )
+        ? page.waitForResponse(
+            (r) => r.url().includes("/api/") && r.request().method() === "POST",
+          )
+        : null;
+    await page
+      .getByRole("button", { name, exact: true })
+      .evaluate((node) => node.click());
+    if (listing) await listing;
+    if (mutation) {
+      await mutation;
+      await waitFunction(() => !document.querySelector("fieldset[disabled]"));
+    }
+    await page.locator('main[aria-busy="false"]').waitFor();
+  };
   const fill = async (label, value) =>
     page.getByLabel(label, { exact: true }).fill(value);
   const wait = async (name) =>
@@ -13,7 +37,7 @@ export async function priceDecisionStep(page, step, data = {}) {
     await click("Pedidos y conciliación");
     await page
       .getByRole("button", { name: "Abrir pedido " + number, exact: true })
-      .click();
+      .evaluate((node) => node.click());
     await wait("Conciliación de cantidades");
   };
   const inspect = async (reference) => {
@@ -95,7 +119,7 @@ export async function priceDecisionStep(page, step, data = {}) {
     }
     const list = await page.evaluate(async () => {
       const r = await fetch("/api/orders");
-      return r.json();
+      return (await r.json()).items;
     });
     return {
       ...data,

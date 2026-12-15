@@ -1,51 +1,54 @@
-# Demostración de rectificaciones documentales
+# Demostración del ciclo del pedido
 
-Arrancar con npm run db:start, npm run db:migrate, npm run build y npm start; abrir http://127.0.0.1:3193. Consultar las credenciales locales de .local/config.json sin copiarlas a archivos versionados. Usar proveedor, referencias y documentos ficticios nuevos en cada repetición.
+Arrancar con npm run db:start, npm run db:migrate, npm run build y npm start; abrir http://127.0.0.1:3193. Consultar las credenciales de .local/config.json sin copiarlas a documentación. Usar proveedor, referencias y documentos ficticios nuevos.
 
-## Preparación
+## Cancelación
 
-1. Con Compras, crear proveedor y referencia con unidad unidad. Confirmar un pedido de 10 unidades a 12.5000 EUR: total 125,00 EUR. El acuerdo queda inmutable.
-2. Con Recepción, registrar una recepción de 6 unidades, con referencia y fecha nuevas.
-3. Con Administración, registrar una factura ficticia de 4 unidades a 12.5000 y otra de 2 a 13.0000. La segunda tiene subtotal 26,00 EUR, esperado 25,00 y diferencia 1,00.
-4. Inspeccionar esa diferencia y aceptarla con un motivo. La aceptación conserva originales y pendientes. Compras y Recepción pueden consultar el historial.
+1. Con Compras, crear proveedor y referencia con unidad unidad. Crear un borrador de 10 unidades a 12.5000 EUR, total 125,00 EUR.
+2. En Ciclo del pedido, preparar cancelación, introducir motivo y marcar la confirmación terminal. Confirmar. Se conservan acuerdo y líneas. Solo Compras puede consultar este borrador cancelado.
+3. Crear y confirmar otro pedido sin documentos. Cancelarlo de la misma forma. Los tres perfiles pueden consultar su estado e historial porque llegó a confirmarse.
+4. Confirmar otro pedido, registrar recepción de una unidad con Recepción y factura ficticia de una unidad con Administración.
+5. Con Compras, intentar cancelar: se rechaza por documentos activos sin alterar nada.
+6. Con cada perfil correspondiente, anular íntegramente sus documentos con motivo. Compras puede ahora cancelar el pedido. Los documentos, referencias y actuaciones permanecen históricos; los anulados sin sustituto ya no muestran una tarea ejecutable.
 
-## Recepción anulada y sustituta
+Cancelar termina el pedido. Anular rectifica un documento y cambia sus saldos. Ninguna operación representa una devolución física ni libera referencias.
 
-1. Con Recepción, abrir Documentos e inspeccionar la recepción. Comprobar estado Activo y sus seis unidades originales.
-2. Pulsar Preparar anulación con datos vigentes. Leer el efecto, introducir motivo y marcar la confirmación explícita de anulación íntegra. Confirmar.
-3. Consultar recibido neto 0, pendiente de recibir 10 y facturado pendiente de recibir 6. Las facturas permanecen registradas. La aceptación requiere revisión y conserva su fotografía de seis recibidas.
-4. Volver a Documentos: el original figura Anulado · sustituto pendiente. Consultar motivo, actor, fecha y operación. Sus seis unidades y valoración histórica de 75,00 EUR siguen visibles.
-5. Preparar sustituto desde ese original. Introducir nueva referencia y cinco unidades. Registrar. El original sigue anulado y el nuevo documento está activo: recibido neto 5 y facturado pendiente de recibir 1.
-6. Navegar mediante Ver documento siguiente y Ver documento anterior. Consultar vínculo y operación de sustitución.
-7. Para probar una cadena, anular ese sustituto con motivo y registrar desde él otro de siete unidades y otra referencia. La cadena contiene dos históricos y un activo; recibido neto 7. El primer original no admite otra rama.
+## Cierre explícito
 
-La anulación es documental, sin devolución física ni cantidades negativas. No se puede deshacer. Si falla el sustituto, el original permanece anulado sin documento parcial. Las referencias anuladas continúan reservadas para impedir duplicados y conservar trazabilidad.
+1. Confirmar otro pedido de 10 unidades a 12.5000 EUR.
+2. Recibir 6 unidades. Registrar factura ficticia de 4 al precio acordado y otra de 2 a 13.0000. Aceptar justificadamente la diferencia de 1,00 EUR desde Administración.
+3. Con Compras, consultar Ciclo del pedido e intentar cerrar: faltan cantidades. El servidor rechaza la operación.
+4. Recibir las 4 restantes y registrar factura ficticia de 4 al precio acordado. Hay 10 recibidas y 10 facturadas, pero la aceptación anterior requiere revisión por el nuevo sustento.
+5. Intentar cerrar otra vez: se rechaza por aceptación no vigente.
+6. Con Administración, revisar los documentos y aceptar de nuevo con motivo. El pedido muestra Preparado para cerrar; continúa Confirmado.
+7. Con Compras, preparar cierre, revisar cantidades y diferencias y marcar la confirmación explícita. Cerrar.
+8. Consultar Cerrado, actor, fecha, operación y fotografía. Las cantidades son exactas; los documentos activos y decisiones vigentes que respaldaron el cierre quedan identificados.
+9. El total facturado es 126,00 EUR frente a 125,00 acordados. El cierre admite esa diferencia válidamente aceptada y conserva el precio facturado de 13.0000; no lo presenta como corregido.
+10. Consultarlo desde los tres perfiles. No deben aparecer nuevas recepciones, facturas, rectificaciones ni decisiones de precio. La API también las rechaza.
+11. Volver al listado, filtrar Cerrado y localizarlo. En Confirmado, avanzar a otra página, abrir un pedido y volver: se conservan filtro y página.
 
-## Factura anulada y sustituta
+Una diferencia exacta con efecto monetario 0,00 EUR también necesita aceptación si el precio unitario difiere. Las facturas anuladas no bloquean la conciliación activa. No hay cierre automático ni se exige inventar un motivo de discrepancia cuando los precios coinciden.
 
-1. Con Administración, revisar la aceptación afectada y aceptar de nuevo con otro motivo tras consultar el sustento.
-2. En Documentos, inspeccionar la factura de dos unidades a 13.0000 y anularla íntegramente con motivo y confirmación.
-3. Consultar facturado neto 4, recibido pendiente de facturar 3 y total facturado activo 50,00 EUR. La factura anulada mantiene subtotal 26,00 EUR y sus dos aceptaciones históricas, sin efecto operativo. No admite nuevas aceptaciones ni reaperturas.
-4. Preparar sustituto de dos unidades al precio acordado 12.5000. Intentar primero la referencia anterior: debe recibirse conflicto sin crear nada y el original seguirá anulado.
-5. Consultar documentos vigentes y preparar conscientemente otro intento con referencia nueva. Registrar: el sustituto tiene subtotal 25,00 EUR, sin diferencia y sin decisiones heredadas. Facturado neto 6, recibido neto 7 y total facturado activo 75,00 EUR.
-6. Consultar la cadena y Actividad. Compras lee todo sin controles de rectificación. Recepción solo tiene controles sobre recepciones; Administración solo sobre facturas ficticias.
+## Cambio de decisiones y respuesta perdida
 
-Un sustituto no hereda aceptaciones porque es otra factura con cantidades y precios propios. La fotografía anterior explica una decisión sobre el original y permanece inmutable.
+Preparar el cierre sin enviarlo. En otra sesión autorizada de Administración, reabrir y aceptar de nuevo la diferencia. Los documentos y orderRevision no cambian, pero la revisión del ciclo sí. La preparación anterior devuelve 409 incluso si el pedido vuelve a estar listo. Consultar el ciclo conserva el intento; preparar una nueva operación es explícito.
 
-## Versiones, conflictos y respuesta perdida
+tests/lifecycle-decisions-request.mjs permite reproducir esa actuación sobre un pedido ficticio concreto de compras_test ya preparado para cerrar. Usa una sesión HTTP propia, verifica la identidad, no imprime credenciales y cierra su sesión al terminar.
 
-Las rectificaciones se preparan con la versión del documento y la revisión operativa del pedido mostradas. Registrar otro documento antes de confirmar provoca 409. El borrador y la clave se conservan; consultar el estado no cambia automáticamente sus versiones. Esperar a que termine la consulta y preparar otra decisión es explícito. La preparación se deshabilita durante la consulta documental.
+El recorrido de navegador interrumpió deliberadamente la respuesta después de confirmar el cierre. Tras consultar el estado terminal se recuperó el intento con la misma clave y cuerpo: un solo cierre, evento y fotografía. Un replay recupera la operación original; no reactiva el pedido ni sustituye la consulta actual.
 
-En el recorrido automatizado se añadió una factura acordada de una unidad mientras estaba preparada la anulación de la factura discrepante. Por eso sus saldos finales incluyen esa unidad adicional: facturado neto 7 y total activo 87,50 EUR. El documento concurrente usa una referencia nueva y queda identificado en su evidencia.
+## Listado paginado
 
-La pérdida deliberada de una respuesta ya confirmada se prueba en anulación y sustitución de recepción. Reenviar cuerpo y clave idénticos recupera la operación original sin duplicar registros, eventos ni revisiones. Después se consulta el estado vigente; un replay de la creación original tampoco reactiva un documento anulado. Los intentos del navegador no sobreviven al cierre de la pantalla.
+El filtro se aplica en servidor a todos los registros autorizados. Cada página indica número, total de páginas y recuento. Página anterior, Página siguiente e Ir a página permiten navegar; no hay recorte silencioso en 200.
 
-## Comprobación reproducible
+GET /api/orders acepta status=all|draft|confirmed|cancelled|closed, page positivo y pageSize entre 1 y 50, por defecto 20. Devuelve items, total, page, pageSize, totalPages y status. Los borradores y cancelaciones desde borrador se excluyen antes de contar para Recepción y Administración. El orden es número e identificador descendentes.
 
-npm run evidence ejecuta 85 pruebas contra compras_test real, incluidas las 52 anteriores. node scripts/check-rectifications-migration.mjs verifica identidades, conserva una instantánea privada, aplica migraciones y comprueba dos reejecuciones. No se borran datos.
+## Comprobaciones reproducibles y límites
 
-Para interfaz, node scripts/ui-server.mjs sirve la compilación en http://127.0.0.1:3194 contra compras_test. Identificar primero la pestaña autorizada del Chrome existente. tests/document-rectifications-ui.mjs contiene pasos con teclado, sin abrir ni cerrar navegadores o contextos. La preparación utiliza los pasos existentes de tests/price-decisions-ui.mjs; la comprobación mediante extensión adaptó sus activaciones a teclado cuando Chrome indicó pestaña oculta.
+npm run evidence ejecuta 117 pruebas contra PostgreSQL real, incluidas las 85 anteriores. node scripts/check-order-lifecycle-migration.mjs comprueba conservación y dos reejecuciones sin crear transiciones retroactivas. No se borran datos.
 
-La repetición conservada completó ambos recorridos, pérdida de respuesta, conflicto, referencia reservada, navegación de cadena y actividad. Se comprobaron anchos 1440/768/375 sin desbordamiento global y controles según perfil. La navegación con ratón se comprobó al volver a estar visible la pestaña. Se conservan los ensayos corregidos, el aviso externo del gestor de contraseñas y las capturas reales.
+node scripts/ui-server.mjs sirve la compilación en http://127.0.0.1:3194 contra compras_test. Identificar la pestaña propia del Chrome existente antes de actuar. tests/order-lifecycle-ui.mjs contiene los pasos funcionales, y tests/price-decisions-ui.mjs la preparación y aceptación reutilizadas.
 
-Como alternativa, configurar COMPRAS_CDP_URL del Chrome autorizado, mantener una única pestaña propia en el origen de pruebas y ejecutar npm run test:ui. Este ejecutor incorpora los pasos de rectificación y crea rutas independientes dentro de la ejecución. Su variante CDP completa no se ejecutó. No abre otro navegador ni cierra el compartido; termina únicamente su proceso para desconectar.
+El recorrido mediante extensión completó cancelaciones, bloqueos, cierre, historial, privacidad, filtro, segunda página y retorno. Chrome mantuvo la pestaña oculta; se activaron controles DOM nativos y se conservaron validaciones. El detalle se comprobó a 1440/768/375 sin desbordamiento. El recorrido físico de teclado y una auditoría exhaustiva de accesibilidad siguen pendientes.
+
+La variante completa npm run test:ui exige COMPRAS_CDP_URL del Chrome autorizado. Está ampliada y comprobada sintácticamente, pero no se ejecutó. No abre un navegador alternativo ni cierra el compartido. Al terminar el recorrido mediante extensión se cerró sesión y únicamente la pestaña auxiliar propia.

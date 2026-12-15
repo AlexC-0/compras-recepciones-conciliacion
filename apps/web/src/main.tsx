@@ -15,6 +15,8 @@ import { PriceDecisions } from "./PriceDecisions.tsx";
 import type { PriceDecision } from "./PriceDecisions.tsx";
 import { Documents } from "./Documents.tsx";
 import type { DocumentRecord } from "./Documents.tsx";
+import { Lifecycle, orderStatusLabels } from "./Lifecycle.tsx";
+import type { OrderLifecycle } from "./Lifecycle.tsx";
 type Supplier = { id: string; name: string };
 type Product = {
   id: string;
@@ -64,7 +66,15 @@ type Balance = {
   agreedPrice: string;
   prices: Price[];
 };
+type OrderPage = {
+  items: Summary[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+};
 type Detail = Summary & {
+  lifecycle: OrderLifecycle;
   supplier_id: string;
   lines: Line[];
   documents: DocumentRecord[];
@@ -502,6 +512,7 @@ function OrderDetail({
   onBack: () => void;
 }) {
   const [tab, setTab] = useState("balances");
+  const terminal = ["cancelled", "closed"].includes(order.status);
   const quantitiesComplete = order.reconciliation.every(
     (l) => l.pendingReceipt === "0.000" && l.pendingInvoice === "0.000",
   );
@@ -522,7 +533,7 @@ function OrderDetail({
         <span
           className={`badge ${order.status === "confirmed" ? "green" : ""}`}
         >
-          {order.status === "confirmed" ? "Confirmado" : "Borrador"}
+          {orderStatusLabels[order.status]}
         </span>
       </div>
       <div className="metrics">
@@ -548,6 +559,27 @@ function OrderDetail({
           Consultar estado vigente
         </button>
       </div>
+      <div
+        hidden={order.status !== "draft" && tab !== "lifecycle" && !terminal}
+      >
+        <Lifecycle
+          orderId={order.id}
+          data={order.lifecycle}
+          user={user}
+          reload={reload}
+        />
+      </div>
+      {terminal && (
+        <p className="notice">
+          Pedido {orderStatusLabels[order.status].toLowerCase()}: solo consulta.
+          Puedes revisar documentos, justificaciones y el ciclo del pedido.
+        </p>
+      )}
+      {order.status === "confirmed" && order.lifecycle.readyToClose && (
+        <p className="notice">
+          Preparado para cerrar. Hace falta el cierre explícito de Compras.
+        </p>
+      )}
       {order.status === "draft" && user.role === "compras" ? (
         <>
           <OrderEditor
@@ -580,10 +612,11 @@ function OrderDetail({
               ["balances", "Conciliación"],
               ["documents", "Documentos"],
               ["history", "Actividad"],
-              ...(user.role === "recepcion"
+              ["lifecycle", "Ciclo del pedido"],
+              ...(order.status === "confirmed" && user.role === "recepcion"
                 ? [["receipt", "Nueva recepción"]]
                 : []),
-              ...(user.role === "administracion"
+              ...(order.status === "confirmed" && user.role === "administracion"
                 ? [["invoice", "Nueva factura"]]
                 : []),
             ].map(([value, label]) => (
@@ -597,6 +630,7 @@ function OrderDetail({
               </button>
             ))}
           </nav>
+
           {tab === "balances" && (
             <>
               <section>
@@ -729,6 +763,7 @@ function OrderDetail({
               <PriceDecisions
                 user={user}
                 decisions={order.priceDecisions}
+                readOnly={terminal}
                 reload={reload}
                 onDocuments={() => setTab("documents")}
               />
@@ -754,6 +789,8 @@ function OrderDetail({
                           "order.create": "Pedido creado",
                           "order.edit": "Borrador actualizado",
                           "order.confirm": "Pedido confirmado",
+                          "order.cancel": "Pedido cancelado",
+                          "order.close": "Pedido cerrado",
                           "receipt.create": "Recepción registrada",
                           "invoice.create": "Factura ficticia registrada",
                           "receipt.annul": "Recepción anulada",
@@ -777,22 +814,26 @@ function OrderDetail({
               </ol>
             </section>
           )}
-          {tab === "receipt" && user.role === "recepcion" && (
-            <DocumentEditor
-              user={user}
-              order={order}
-              kind="receipt"
-              onDone={reload}
-            />
-          )}
-          {tab === "invoice" && user.role === "administracion" && (
-            <DocumentEditor
-              user={user}
-              order={order}
-              kind="invoice"
-              onDone={reload}
-            />
-          )}
+          {tab === "receipt" &&
+            order.status === "confirmed" &&
+            user.role === "recepcion" && (
+              <DocumentEditor
+                user={user}
+                order={order}
+                kind="receipt"
+                onDone={reload}
+              />
+            )}
+          {tab === "invoice" &&
+            order.status === "confirmed" &&
+            user.role === "administracion" && (
+              <DocumentEditor
+                user={user}
+                order={order}
+                kind="invoice"
+                onDone={reload}
+              />
+            )}
         </>
       )}
     </>
@@ -813,13 +854,19 @@ function Workspace({
     [detail, setDetail] = useState<Detail | null>(null),
     [error, setError] = useState<unknown>(null),
     [loading, setLoading] = useState(false);
+  const [statusFilter, setStatusFilter] = useState("all"),
+    [page, setPage] = useState(1),
+    [pageInput, setPageInput] = useState("1");
+  const [pageInfo, setPageInfo] = useState({ total: 0, totalPages: 1 });
   const generation = useRef(0);
   async function refresh() {
     const revision = ++generation.current;
     setLoading(true);
     try {
       const [o, s, p] = await Promise.all([
-        api<Summary[]>("/orders"),
+        api<OrderPage>(
+          `/orders?status=${statusFilter}&page=${page}&pageSize=20`,
+        ),
         user.role === "compras"
           ? api<Supplier[]>("/suppliers")
           : Promise.resolve([]),
@@ -828,7 +875,12 @@ function Workspace({
           : Promise.resolve([]),
       ]);
       if (revision === generation.current) {
-        setOrders(o);
+        if (page > o.totalPages) {
+          setPage(o.totalPages);
+          return;
+        }
+        setOrders(o.items);
+        setPageInfo({ total: o.total, totalPages: o.totalPages });
         setSuppliers(s);
         setProducts(p);
         setError(null);
@@ -861,7 +913,8 @@ function Workspace({
     return () => {
       generation.current++;
     };
-  }, []);
+  }, [statusFilter, page]);
+  useEffect(() => setPageInput(String(page)), [page]);
   return (
     <div className="app-shell">
       <aside>
@@ -966,13 +1019,83 @@ function Workspace({
               </div>
               <section>
                 <div className="section-title">
-                  <h2>Pedidos recientes</h2>
+                  <h2>Listado de pedidos</h2>
                   <button
                     className="text-button"
                     onClick={() => void refresh()}
                   >
                     Actualizar
                   </button>
+                </div>
+                <div className="order-list-controls">
+                  <label>
+                    Estado del pedido
+                    <select
+                      aria-label="Estado del pedido"
+                      value={statusFilter}
+                      onChange={(e) => {
+                        setStatusFilter(e.target.value);
+                        setPage(1);
+                        setPageInput("1");
+                      }}
+                    >
+                      <option value="all">Todos</option>
+                      {Object.entries(orderStatusLabels).map(([v, label]) => (
+                        <option key={v} value={v}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <nav className="pagination" aria-label="Páginas de pedidos">
+                    <button
+                      className="secondary"
+                      disabled={loading || page <= 1}
+                      onClick={() => setPage((p) => p - 1)}
+                    >
+                      Página anterior
+                    </button>
+                    <span aria-live="polite">
+                      Página {page} de {pageInfo.totalPages} · {pageInfo.total}{" "}
+                      pedidos
+                    </span>
+                    <button
+                      className="secondary"
+                      disabled={loading || page >= pageInfo.totalPages}
+                      onClick={() => setPage((p) => p + 1)}
+                    >
+                      Página siguiente
+                    </button>
+                  </nav>
+                  <form
+                    className="pagination-jump"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const n = Number(pageInput);
+                      if (
+                        Number.isInteger(n) &&
+                        n >= 1 &&
+                        n <= pageInfo.totalPages
+                      )
+                        setPage(n);
+                    }}
+                  >
+                    <label>
+                      Ir a página
+                      <input
+                        aria-label="Ir a página"
+                        type="number"
+                        min="1"
+                        max={pageInfo.totalPages}
+                        required
+                        value={pageInput}
+                        onChange={(e) => setPageInput(e.target.value)}
+                      />
+                    </label>
+                    <button className="secondary" disabled={loading}>
+                      Ir a página
+                    </button>
+                  </form>
                 </div>
                 {orders.length === 0 ? (
                   <div className="empty">
@@ -1004,9 +1127,7 @@ function Workspace({
                               <span
                                 className={`badge ${o.status === "confirmed" ? "green" : ""}`}
                               >
-                                {o.status === "confirmed"
-                                  ? "Confirmado"
-                                  : "Borrador"}
+                                {orderStatusLabels[o.status]}
                               </span>
                             </td>
                             <td>{money(o.total)}</td>

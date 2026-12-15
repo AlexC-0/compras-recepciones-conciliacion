@@ -39,6 +39,14 @@ import {
   substitutionSchema,
   orderRevision,
 } from "./documents.ts";
+import {
+  lifecycle,
+  transitionOrder,
+  assertOperational,
+  listingSchema,
+  cancellationSchema,
+  closingSchema,
+} from "./order-lifecycle.ts";
 type Auth = {
   id: string;
   username: string;
@@ -171,6 +179,7 @@ export function createApp(pool: Pool, options: Options) {
         req.res?.setHeader("Idempotency-Replayed", "true");
         return saved.result;
       }
+      if (orderId) await assertOperational(c, orderId, current.role);
       const operation = randomUUID();
       const result = await work(c, current, operation);
       await c.query(
@@ -382,16 +391,62 @@ export function createApp(pool: Pool, options: Options) {
     return { lines: out, total: total(out) };
   }
   app.get("/api/orders", async (req, res) => {
-    const a = await auth(pool, req);
-    res.json(
-      (
-        await pool.query(
-          "SELECT id,number,supplier_name,status,version,total,currency FROM orders WHERE ($1='compras' OR status='confirmed') ORDER BY number DESC LIMIT 200",
-          [a.role],
-        )
-      ).rows,
-    );
+    const actor = await auth(pool, req),
+      query = parse(listingSchema, req.query);
+    const result = await transaction(pool, async (c) => {
+      await c.query(
+        "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY",
+      );
+      const where =
+        "($1='compras' OR ever_confirmed) AND ($2='all' OR status=$2)";
+      const {
+        rows: [count],
+      } = await c.query(
+        "SELECT count(*)::int total FROM order_states WHERE " + where,
+        [actor.role, query.status],
+      );
+      const { rows: items } = await c.query(
+        "SELECT id,number,supplier_name,status,version,total,currency,ever_confirmed FROM order_states WHERE " +
+          where +
+          " ORDER BY number DESC,id DESC LIMIT $3 OFFSET $4",
+        [
+          actor.role,
+          query.status,
+          query.pageSize,
+          (query.page - 1) * query.pageSize,
+        ],
+      );
+      return {
+        items,
+        total: count.total,
+        page: query.page,
+        pageSize: query.pageSize,
+        totalPages: Math.max(1, Math.ceil(count.total / query.pageSize)),
+        status: query.status,
+      };
+    });
+    res.json(result);
   });
+  for (const action of ["cancel", "close"] as const) {
+    app.post(`/api/orders/:id/${action}`, async (req, res) => {
+      await auth(pool, req, roles.purchase);
+      const orderId = parse(id, req.params.id);
+      const body =
+        action === "cancel"
+          ? parse(cancellationSchema, req.body)
+          : parse(closingSchema, req.body);
+      const result = await mutate(
+        req,
+        roles.purchase,
+        `order.${action}:${orderId}`,
+        body,
+        orderId,
+        (c, actor, operation) =>
+          transitionOrder(c, actor.id, operation, orderId, action, body),
+      );
+      res.status(201).json(result);
+    });
+  }
   app.post("/api/orders", async (req, res) => {
     await auth(pool, req, roles.purchase);
     const b = parse(orderSchema, req.body);
@@ -599,7 +654,7 @@ export function createApp(pool: Pool, options: Options) {
       const {
         rows: [o],
       } = await c.query(
-        "SELECT * FROM orders WHERE id=$1 AND ($2='compras' OR status='confirmed')",
+        "SELECT * FROM order_states WHERE id=$1 AND ($2='compras' OR ever_confirmed)",
         [key, a.role],
       );
       if (!o) throw new Fault(404, "Pedido no encontrado.");
@@ -676,6 +731,7 @@ export function createApp(pool: Pool, options: Options) {
         reconciliation,
         events,
         priceDecisions: decisions,
+        lifecycle: await lifecycle(c, key),
         orderRevision: await orderRevision(c, key),
         operationalTotals: {
           receivedValue: total(

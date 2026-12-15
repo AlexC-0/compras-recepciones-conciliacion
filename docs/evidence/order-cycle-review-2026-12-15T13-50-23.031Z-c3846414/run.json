@@ -1,0 +1,578 @@
+{
+  "recordedAt": "2026-12-15T13:50:23.035Z",
+  "git": {
+    "root": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion",
+    "branch": "main",
+    "head": "43e92922fccb1aa46a1cfb63fa4a9b824921d7b7",
+    "origin": "https://github.com/AlexC-0/compras-recepciones-conciliacion.git",
+    "remoteMain": "43e92922fccb1aa46a1cfb63fa4a9b824921d7b7",
+    "stagedFiles": [],
+    "commitsOrPushesPerformed": false
+  },
+  "executed": [
+    {
+      "command": "npm run evidence",
+      "exitCode": 0,
+      "tests": 117,
+      "passed": 117,
+      "failed": 0,
+      "previousTests": 85,
+      "newTests": 32,
+      "evidence": "docs/evidence/integration-2026-12-15T13-09-04.421Z-6380e097"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "typecheckIncluded": true
+    },
+    {
+      "command": "node --check scripts/ui-test.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check tests/order-lifecycle-ui.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check tests/lifecycle-decisions-request.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/check-order-lifecycle-migration.mjs",
+      "exitCode": 0,
+      "existingRowsPreserved": true
+    },
+    {
+      "command": "node scripts/check-migrations.mjs",
+      "exitCode": 0,
+      "databases": 2,
+      "tablesPerDatabase": 17,
+      "unchangedAfterTwoRuns": true
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "command": "Chrome mediante extensión",
+      "passed": true,
+      "evidence": "docs/evidence/order-lifecycle-ui-2026-12-15T13-13-04.371Z-6c8f3a90",
+      "interaction": "Controles DOM nativos; validación y CSP conservados",
+      "keyboardPhysicalCompleted": false
+    },
+    {
+      "command": "npm run db:stop",
+      "exitCode": 0
+    }
+  ],
+  "migration": {
+    "name": "db/migrations/006_order_lifecycle.sql",
+    "sha256": "c756498b164b725874aa5236a63babfa3bc1b7fe16c186f77a576f53d5a90b3a",
+    "lfWithoutBom": true,
+    "gitHashStable": true,
+    "previousSqlFilesUnchanged": true,
+    "historicalCompatibilityUnchanged": true
+  },
+  "editorial": {
+    "affectedTextFiles": 43,
+    "forbiddenTermsFound": 0,
+    "remoteScope": "Git; sin auditoría de configuración administrativa"
+  },
+  "pending": [
+    "Ejecutor alternativo CDP completo",
+    "Recorrido físico de teclado con Chrome visible",
+    "Auditoría exhaustiva de accesibilidad y rendimiento",
+    "Instalación limpia y comprobaciones de respaldo/restauración/persistencia",
+    "Mantenimiento operativo restante",
+    "Cierre de V1"
+  ],
+  "cleanup": {
+    "ownUiProcess": 4808,
+    "executableAndCommandVerified": true,
+    "ownUiStopped": true,
+    "ownPostgresStopped": true,
+    "ownPortsWithoutListeners": true,
+    "dataDirectoryPreserved": true,
+    "privateAuthenticationFixtureRemoved": true,
+    "auxiliaryTabsOpened": 1,
+    "auxiliaryTabsClosed": 1,
+    "sharedWindowsClosed": 0
+  },
+  "afterBrowser": {
+    "change": "Aclaración de la tabla de cancelación para mostrar su fotografía y saldos históricos; contenido equivalente por estado terminal inmutable",
+    "buildPassed": true
+  },
+  "inventory": [
+    {
+      "name": "AGENTS.md",
+      "bytes": 7639,
+      "sha256": "a7cc25ea6e78ea3062d5d4bc4e13b73cea6de804b5c150b9809c0b9eba237450"
+    },
+    {
+      "name": "README.md",
+      "bytes": 11084,
+      "sha256": "5d92beb2bff8d8107c79b85c10a8a8ad1b3dea97dd0b62485a424e4eea7c040c"
+    },
+    {
+      "name": "apps/api/src/app.ts",
+      "bytes": 24185,
+      "sha256": "1128f372bf27d411b1374df1c89a8745a6d6b2a5d0782d12fb109a4cd16e2342"
+    },
+    {
+      "name": "apps/api/src/order-lifecycle.ts",
+      "bytes": 5802,
+      "sha256": "347a904784052eae029618e2156bc27970374dc825b145011a6115da72e3609d"
+    },
+    {
+      "name": "apps/web/src/Documents.tsx",
+      "bytes": 15728,
+      "sha256": "7c8498a3210b1ba2d01802f7d9518ffbc835a9c952d8d8f31348ef73eb96df06"
+    },
+    {
+      "name": "apps/web/src/Lifecycle.tsx",
+      "bytes": 10075,
+      "sha256": "10877d97559d84756fd2da4bf817cca7e5e3066edc7a1ad2336c1160eba33a8d"
+    },
+    {
+      "name": "apps/web/src/PriceDecisions.tsx",
+      "bytes": 12975,
+      "sha256": "741bb1f9e2b4e8c5aae815948036bed167b1ac43c5c0b797706841b63f2e3418"
+    },
+    {
+      "name": "apps/web/src/main.tsx",
+      "bytes": 39087,
+      "sha256": "d19c52d27a5c5b16132c5b27fb22841d7a307d783c4c728ec77dedd6a73a15b7"
+    },
+    {
+      "name": "apps/web/src/style.css",
+      "bytes": 12131,
+      "sha256": "98d971e120be21fce04b9caecbf1c797d805762e8a067b04ec3777f8e4dace35"
+    },
+    {
+      "name": "db/migrations/006_order_lifecycle.sql",
+      "bytes": 6433,
+      "sha256": "c756498b164b725874aa5236a63babfa3bc1b7fe16c186f77a576f53d5a90b3a"
+    },
+    {
+      "name": "docs/DECISIONS.md",
+      "bytes": 11320,
+      "sha256": "c094c5328e8e512d1dd82462d8c282059c5c3aaab11872200d0badc481b08c61"
+    },
+    {
+      "name": "docs/DEMO.md",
+      "bytes": 6133,
+      "sha256": "af337993efccf81d5478699acbe0a62844929f4c77f268b0a3833b894fd71f8a"
+    },
+    {
+      "name": "docs/PROJECT_BRIEF.md",
+      "bytes": 12056,
+      "sha256": "883c5ee5fd74a03e16166f2445e0c08ce06cf0e77a0cef479ae19433618ea1f7"
+    },
+    {
+      "name": "docs/STATUS.md",
+      "bytes": 10827,
+      "sha256": "e6ed982f68df26990068fedbd96ae984450d7f387788858c0ea40a39b60730b1"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T13-00-24.620Z-53e61910/results.txt",
+      "bytes": 9749,
+      "sha256": "787fa87cfa3952823f223fc6783f49a6e224cf3175b59d58be5cd00b2578bf12"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T13-00-24.620Z-53e61910/run.json",
+      "bytes": 413,
+      "sha256": "cb2f1b587553f26a49872e45429993b469ac4a982828e0fe4cadff706e494d68"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T13-09-04.421Z-6380e097/results.txt",
+      "bytes": 13597,
+      "sha256": "5dda71608406f5f313e7a6176e5e5f11eec0ea2f152a9b83b3b2c0fbc9722636"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T13-09-04.421Z-6380e097/run.json",
+      "bytes": 438,
+      "sha256": "9786d8fcd152e1892b85cdb520b590d3a1d729a94d86bad146aeaf8ebd29955e"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-15T12-54-10.632Z-afb775ed/run.json",
+      "bytes": 7076,
+      "sha256": "c7253b0a5be35a9dbb816f3bfe061db98ce88b28d728006896882e8c20335b9a"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-15T13-40-57.847Z-925fe05b/run.json",
+      "bytes": 7384,
+      "sha256": "28426b81b8b34b9242aa28b253d076ffc236766f3380f2225afa5c7990d68d72"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-attempt-2026-12-15T13-07-17.970Z-1ff4877d/results.txt",
+      "bytes": 77842,
+      "sha256": "0c6ccda27b5da7222428958788a8c294be1bdc987c7b5cf5ff4985e23b27da57"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-attempt-2026-12-15T13-07-17.970Z-1ff4877d/run.json",
+      "bytes": 412,
+      "sha256": "cab62d3559ae5c02b57c9c71905f503f97f472f50854a9b55c0f9762e02161f4"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-migration-2026-12-15T12-56-30.289Z-22457013/run.json",
+      "bytes": 6034,
+      "sha256": "105004069d592ab646e277c717fc571d5b908b0c3d3bacf3597392ba81ed2707"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-migration-2026-12-15T13-06-19.497Z-21ac4152/run.json",
+      "bytes": 6336,
+      "sha256": "00ede1d1246b578557b9105f5053a39d09af4b0c728482096ad6301570a5a223"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-migration-2026-12-15T13-07-37.669Z-5558c378/run.json",
+      "bytes": 6337,
+      "sha256": "f727ed01c3e8ea4116f09ef8ac16b7ec1e1571aa3780e18f549956a69bd7e9b2"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-migration-2026-12-15T13-09-43.087Z-5f5114e5/run.json",
+      "bytes": 6340,
+      "sha256": "0af89d9317dcd894e33d4ef611863d07100d2adfb0a07d53e939c77f4a3f0ea3"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-migration-2026-12-15T13-40-52.372Z-fcfa1d20/run.json",
+      "bytes": 6340,
+      "sha256": "4f93bf16ecf5c6deadfb8ead9ce4bf37d6db95bdd7a305e4500a95132423f0a3"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-tests-2026-12-15T13-09-03.232Z-2cd190b2/results.txt",
+      "bytes": 7792,
+      "sha256": "a9be353233eab8603a85a20557dca26374734a3b821e3204d3f8b5643055c145"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-tests-2026-12-15T13-09-03.232Z-2cd190b2/run.json",
+      "bytes": 214,
+      "sha256": "c3f5e3f730915cb065976edd40592cf96d0d275fed41fdfe34f582ce63e6ded9"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-ui-2026-12-15T13-13-04.371Z-6c8f3a90/closed-order.jpg",
+      "bytes": 64258,
+      "sha256": "fc33c2c7a68a14a3dbbb010fbeda247b1183434804e068c36f7e58fd9c3af212"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-ui-2026-12-15T13-13-04.371Z-6c8f3a90/orders-page-two.jpg",
+      "bytes": 137577,
+      "sha256": "505e2165a4d6b7ab2960e3b05eec72325942070939701aa485e6d3b4d4049c33"
+    },
+    {
+      "name": "docs/evidence/order-lifecycle-ui-2026-12-15T13-13-04.371Z-6c8f3a90/run.json",
+      "bytes": 15322,
+      "sha256": "da82dd54bd753c02dcf643d63d6efbb3535d7ef2fe9e41c695e592c79c65200b"
+    },
+    {
+      "name": "docs/evidence/rectification-migration-2026-12-15T13-00-36.878Z-04000fec/run.json",
+      "bytes": 6333,
+      "sha256": "209b4d0f613c5441f16ada21e21af224fe14709583dca85d8fa0a5550f150f0c"
+    },
+    {
+      "name": "docs/evidence/rectification-migration-2026-12-15T13-09-15.124Z-be0d1067/run.json",
+      "bytes": 6335,
+      "sha256": "fbae91eaf41477ca6abba93e09368254b68e5e7e4f042392328708ea97647b44"
+    },
+    {
+      "name": "package.json",
+      "bytes": 1454,
+      "sha256": "272fc734153af5fbba3c9225e3c468308515ac913e836a6e07c53a5b8384c0be"
+    },
+    {
+      "name": "scripts/check-order-lifecycle-migration.mjs",
+      "bytes": 4096,
+      "sha256": "f19c71bf2f5ce6af34b8346818d852ef22b9fb9babb4e035a8158fb61db6f930"
+    },
+    {
+      "name": "scripts/evidence.mjs",
+      "bytes": 1464,
+      "sha256": "79850e31bb6f482c7719440efdfa20593f778f1359d9ad3383e5394550577194"
+    },
+    {
+      "name": "scripts/ui-test.mjs",
+      "bytes": 9851,
+      "sha256": "b2aa542754187849335101c9e6c6153fe967781da36b8837297c4a1502e75791"
+    },
+    {
+      "name": "tests/lifecycle-decisions-request.mjs",
+      "bytes": 2621,
+      "sha256": "6af981a2aaabf546c714f3e64b2b83cdafa7ca2d8ec5b6e9470b62f7a7b92ff1"
+    },
+    {
+      "name": "tests/lifecycle-support.ts",
+      "bytes": 3610,
+      "sha256": "e2f2445ee325b21e08dfade62331ddc9d399872bf6614bf41f6d1d696c695fdb"
+    },
+    {
+      "name": "tests/migration-fingerprints.ts",
+      "bytes": 2174,
+      "sha256": "925f6679408b8797fc352960ac27dc352e4fc2fc05e1448cb0c334844a8735aa"
+    },
+    {
+      "name": "tests/order-lifecycle-ui.mjs",
+      "bytes": 18457,
+      "sha256": "b949121e864f6c75c1a0b9fcf19094b698cf350ba7fbbcd887a432aec4096f1e"
+    },
+    {
+      "name": "tests/order-lifecycle.ts",
+      "bytes": 32637,
+      "sha256": "08f749914193419193c7928c75ad9851cce099fae274f17b1594ca42cd42d3b3"
+    },
+    {
+      "name": "tests/price-decisions-ui.mjs",
+      "bytes": 16974,
+      "sha256": "e70f1b3aba1d72b03f4dd13833d3a923883103209531c5ce1774e5e5e98dbd7c"
+    },
+    {
+      "name": "tests/rectification-support.ts",
+      "bytes": 8279,
+      "sha256": "ae04c62e66c14882bc3e96673b0d121b491c8503580cb4cd7422f617bb35fa1c"
+    }
+  ],
+  "historicalEvidence": [
+    {
+      "name": "docs/evidence/ATTEMPTS.md",
+      "sha256": "283bd05cb44bb4e087ff01c0deda8b9f3d078d8233da93e5bc5deaac22d5ef6c"
+    },
+    {
+      "name": "docs/evidence/final-check-2026-12-11T11-41-25.649Z-be554338/run-utf8.json",
+      "sha256": "e2a5f2f27aa44f9fc94ccc3e48265b7db65430e4486ce8e835cf3bc51d5c206c"
+    },
+    {
+      "name": "docs/evidence/final-check-2026-12-11T11-41-25.649Z-be554338/run.json",
+      "sha256": "b7010400d74a49d9e166d8205f1924cdd764e7f5e03b85880a9c6e393eef4562"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T11-18-05.043Z-81c98a7b/results.txt",
+      "sha256": "7a6fd4fd043ab22dda30af6fc015ff0db525b05c9cfae786a1e36a3e00464734"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T11-18-05.043Z-81c98a7b/run.json",
+      "sha256": "64e452176d0babc516fceafe808574589df70e4d0ebc80ddbbae138b3cd5cd6a"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T11-18-59.433Z-aa457bc4/results.txt",
+      "sha256": "fbbb3ec40e6afbc5848fa141d8524db41fff4a9165758263495b84cb744f8145"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T11-18-59.433Z-aa457bc4/run.json",
+      "sha256": "227f5654432312402e648a7a62801fa4a581c083cd3d82e001528979e568441f"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T11-19-30.168Z-09315658/results.txt",
+      "sha256": "44d6955b1bbbd0a8c1ba064956617b5b5d1a181bdc93f40377c6107ac2d74d0e"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T11-19-30.168Z-09315658/run.json",
+      "sha256": "a629458655401f27bd07138b949d894255e4f67cd1ca425d7cc95c49f28a9acb"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T11-32-58.090Z-a685247f/results.txt",
+      "sha256": "9ca6c8b1981785b0b91d4e2acec7a4e9dc2fe3414d5caa8e33da3b696de2d0d5"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T11-32-58.090Z-a685247f/run.json",
+      "sha256": "3a48b6755242da32833df1fdbe601fc2f7ec64f19d469b8925ed7b456f2b9d7c"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T12-14-28.553Z-8c0e4952/results.txt",
+      "sha256": "0eb2b09a398d6128f276248c35ad8f1d639ddbb271d7be4d88ef6494e2ec7698"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T12-14-28.553Z-8c0e4952/run.json",
+      "sha256": "7536e08f5b02996c4ab787d0a065310dabcec51cd57ca5ee4b4557f819cdf913"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T12-32-50.231Z-d8d05918/results.txt",
+      "sha256": "601b8f707c00ae13c4153aac4e3ad5287891b1ec0a0033769d90be41f2da655b"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-11T12-32-50.231Z-d8d05918/run.json",
+      "sha256": "cf42980183bfa1155b057b0de69339410f24d5184195c483b4ac02e4e1714e6d"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T12-05-17.920Z-de7f56f8/results.txt",
+      "sha256": "fb15c9fa01279d1045111e7a368103135e3fcaf693fc37537ee81ae3c70733cd"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T12-05-17.920Z-de7f56f8/run.json",
+      "sha256": "35fc79bd8ffb7c7a05aaa9f4605abb17418d08ed3c0a4d07a4577c6d6dc37110"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T12-14-57.427Z-c70d11fd/results.txt",
+      "sha256": "435ef5d4f59aa1a57f4dd0030b497be6573865f932a5cbb705d027601deadfeb"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T12-14-57.427Z-c70d11fd/run.json",
+      "sha256": "7592996f07dac2cb9161d0cd79bdb5993effeb76a9f544ada1c0da8df9524797"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T12-15-32.495Z-ec32e81c/results.txt",
+      "sha256": "84c29152220d23cba25dd946a9cdd6dd374751c84d9390cc36781ee329e84c94"
+    },
+    {
+      "name": "docs/evidence/integration-2026-12-15T12-15-32.495Z-ec32e81c/run.json",
+      "sha256": "e5219362695a6ab76e87094904d9b7d6b5a5f87037042933a041d2d06082445e"
+    },
+    {
+      "name": "docs/evidence/local-check-2026-12-11T11-39-10.671Z-d809652b/run.json",
+      "sha256": "38cf50dad97ee067fadcbcaabdc47e926287a23ef5facbfca6c5e52e0e158cfe"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-11T12-05-24.687Z-1d503399/run.json",
+      "sha256": "47e3d93cf91ccacada19f392eedbb76042e8da2957bf65b7dd3832cee72474d7"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-11T12-27-50.310Z-e9e6cbb6/run.json",
+      "sha256": "1ee0da2d052b0767ebd1f4d379d983a6c6c3c81b886818677e12f7ec92e8ab3b"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-11T12-30-29.216Z-7ad047c6/run.json",
+      "sha256": "6b27b97964cc0b0f5bdd8e3d0744effdce68e42706f550f9a507c88b507c760e"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-11T12-36-32.527Z-368be246/run.json",
+      "sha256": "089547a9eaad727a44ed215919610d7bb186691cc3aa92ea5a5bca8b5692802e"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-15T12-00-35.717Z-a983e281/run.json",
+      "sha256": "15682f4f12fd3ced39339eeb585f342061787577aef8c0822eff36382d423613"
+    },
+    {
+      "name": "docs/evidence/migration-compatibility-2026-12-15T12-37-44.602Z-814eba14/run.json",
+      "sha256": "0a5e4c1043f4fc9c5ad607cc0541e8f6a0196e22548763a7b98a082686434d5b"
+    },
+    {
+      "name": "docs/evidence/price-decisions-checks-2026-12-11T12-41-18.654Z-f2528817/run.json",
+      "sha256": "86b7bb6129c95b94d5c43ffb3f01105aa9b762f6f5c22175e2863dea37da7948"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/accepted.png",
+      "sha256": "fde742f6e9d25a54999973bf6223588d2c96143c8e9a512a81ed67dd1ffadf0e"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/decision-1440.png",
+      "sha256": "6b115974547cea2158e058fc37115fbba29dd2dc0033e7ee4c469d772bf4cf78"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/decision-375.png",
+      "sha256": "bb80fb5980d697eb374a88489f699decbe17ace9f879c8124e943a5394761622"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/decision-768.png",
+      "sha256": "1ad0a4103b3a78e40230d15b58deaa8e2c4ab966a45b3b46a43df83fe2bde043"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/recovery-label-attempt.png",
+      "sha256": "a551a8f3c23f672b22f8b7bf32ecf35e0725670fb917b4395ef6c4e9c96a7818"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/reopened.png",
+      "sha256": "ec7872702f0c674d44d66db5b751b1e9941b78ead8ef6e6935c824f6c117bf9b"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/requires-review.png",
+      "sha256": "189b35d1ab6e580455de3dc542de6f8d1ab3133518ada978d0ca67810e48ce66"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/retry-recovered.png",
+      "sha256": "297084cb43cb0b4c0f84911bca016304f90159a35c1c6f899ae3b868665ce681"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/run.json",
+      "sha256": "4b1cc292f7f9233e134bc753fd645289a03cbea98b0a904e4a76dde5ea9dc007"
+    },
+    {
+      "name": "docs/evidence/price-decisions-ui-2026-12-11T12-17-18-d0a636d0/zero-effect.png",
+      "sha256": "72e4f2e420052769536398efca5faddb2d01d3f975a4c8493104e5a2e5f183d5"
+    },
+    {
+      "name": "docs/evidence/rectification-migration-2026-12-15T12-03-29.194Z-14418040/run.json",
+      "sha256": "40ca3aeccfa140bc0e1cacdef49f4f7e454f7f5f88d6beba0c28de698153c0e0"
+    },
+    {
+      "name": "docs/evidence/rectification-migration-2026-12-15T12-13-18.665Z-7f3a621b/run.json",
+      "sha256": "0aec499aa55ab88c669cf6820818af879d2a76f964c266991d96dbc85154cba0"
+    },
+    {
+      "name": "docs/evidence/rectification-migration-2026-12-15T12-15-06.851Z-47a0426f/run.json",
+      "sha256": "e5cf81583eede35019c7fe8dbbbb68337b519bc497d58c771ac3b77c5ff02f10"
+    },
+    {
+      "name": "docs/evidence/rectification-migration-2026-12-15T12-15-41.960Z-c8b2bc58/run.json",
+      "sha256": "ae21a6c5e6a286680cec325dfcd07872f38d994a595cd5271c7822e615d9302e"
+    },
+    {
+      "name": "docs/evidence/rectification-migration-2026-12-15T12-37-41.428Z-e9384d3c/run.json",
+      "sha256": "39ce98be9a209d86270af405532c08a36ee42adb64557ed22cc102d6f5c48b65"
+    },
+    {
+      "name": "docs/evidence/rectification-review-2026-12-15T12-43-38.917Z-865caaec/run.json",
+      "sha256": "252f3c581b66bc5a598e466d928a1e7da428bcb162a455b354729de51ff6721a"
+    },
+    {
+      "name": "docs/evidence/rectification-tests-2026-12-15T12-14-49.071Z-8d028be1/results.txt",
+      "sha256": "20768a10271f9cafdefdff705ab47e21e30d014300c656f2491b5d0a424aab88"
+    },
+    {
+      "name": "docs/evidence/rectification-tests-2026-12-15T12-14-49.071Z-8d028be1/run.json",
+      "sha256": "520820edac1b344d8244cc1ba557764ba713dffe77b92dd49849ba4d29f95cfd"
+    },
+    {
+      "name": "docs/evidence/rectifications-ui-2026-12-15T12-16-14.205Z-b9e8f213/annulled-receipt.jpg",
+      "sha256": "32a40e67f7bb352f528f0d2afe30d98e91e0405fcc645901896d380d929cd717"
+    },
+    {
+      "name": "docs/evidence/rectifications-ui-2026-12-15T12-16-14.205Z-b9e8f213/run.json",
+      "sha256": "57e5a75b143bd1bf09df3536d2ada1455385b5498832643ed18f0698f37b6c6e"
+    },
+    {
+      "name": "docs/evidence/rectifications-ui-2026-12-15T12-29-37.428Z-e197a5c2/invoice-history.jpg",
+      "sha256": "4cea012e74391cd6d512dd3d5ad88c6e7893fbab0879fcff30a57be012f8ef71"
+    },
+    {
+      "name": "docs/evidence/rectifications-ui-2026-12-15T12-29-37.428Z-e197a5c2/run.json",
+      "sha256": "7aaaf1dbe05a820cc87a9c7af24f65b9d916fc86317f391b91afe34207379cc6"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-1440-dismissed.png",
+      "sha256": "8ce68f69746501d68a75a149c0bf5a566bdc0db51d666727694be53e25953c97"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-1440-final.png",
+      "sha256": "e8f2c9b3e86554720af4890a3cf4a159c20628753519dcc0655e9fae1d4f80a9"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-1440.png",
+      "sha256": "62052ca26d06847d67d6ce4ab067e5659629b4a6ee4c7e4228140b755faca261"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-375.png",
+      "sha256": "ce1047705eb56c7563f02eab0911a01d03f9f3393e3010ebde0f8b04cad4680f"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-768.png",
+      "sha256": "8b824b820d1a4b844ff4312bab896723d62034ec76d6964f1d2c42a345a8c97c"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-current-1440.png",
+      "sha256": "f3a4494350392abc88727f9b0e9f26eb1f400867586d800d1a9879791957da71"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-current-375.png",
+      "sha256": "d8e2f6462632655abc707ca718baf311bc7a6577fad2d692b912530bd2ffc5a5"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/reconciliation-current-768.png",
+      "sha256": "3c3005ad56f02734b48908e2829b16d5034863f2c8c22026129193732c57e4f1"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/run-utf8.json",
+      "sha256": "12281e3d86fa61d102eeddd7edcd866e49a43542d8edb4e6f1c6bfc7d8fd95eb"
+    },
+    {
+      "name": "docs/evidence/ui-2026-12-11T11-29-26-105383fc/run.json",
+      "sha256": "44545b3452e530cf4aaaee5eb589a5fca3aef9f37d94190208cb7d1c75b2897f"
+    }
+  ]
+}

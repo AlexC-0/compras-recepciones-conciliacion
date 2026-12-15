@@ -1,10 +1,10 @@
 # Compras, recepciones y conciliación
 
-Aplicación local para preparar pedidos, registrar recepciones parciales y facturas ficticias, conciliar cada línea, justificar diferencias de precio y rectificar documentos mediante anulación y sustituto. React y TypeScript, API Express y PostgreSQL real. Moneda única EUR; las facturas no tienen validez fiscal.
+Aplicación local para preparar pedidos, registrar recepciones parciales y facturas ficticias, conciliar cada línea, justificar diferencias de precio, rectificar documentos mediante anulación y sustituto y completar el ciclo operativo con cancelación y cierre. React y TypeScript, API Express y PostgreSQL real. Moneda única EUR; las facturas no tienen validez fiscal.
 
 ## Requisitos comprobados
 
-Windows 10 Home x64 (10.0.19045), Node.js 24.13.0, npm 11.6.2 y Git 2.56.1. El archivo de bloqueo conserva las versiones instaladas. No se modificaron dependencias para incorporar las justificaciones y rectificaciones.
+Windows 10 Home x64 (10.0.19045), Node.js 24.13.0, npm 11.6.2 y Git 2.56.1. El archivo de bloqueo conserva las versiones instaladas. No se modificaron dependencias para incorporar justificaciones, rectificaciones y ciclo operativo.
 
 La preparación incluida instala binarios PostgreSQL 18.7 para Windows x64 mediante `embedded-postgres@18.7.0-beta.19`. El sufijo beta corresponde al empaquetador; el servidor comprobado informa PostgreSQL 18.7. Docker no es necesario. Otras plataformas requieren adaptar el localizador de binarios de `scripts/local-db.mjs` y comprobarlas; no se declaran verificadas.
 
@@ -62,6 +62,16 @@ Cada anulación cambia una vez el sustento de sus líneas; cada sustituto regist
 
 Una factura anulada conserva todas sus diferencias y fotografías históricas sin decisiones operativas y sin nuevas aceptaciones o reaperturas. Su sustituto comienza con diferencias propias y sin aceptaciones heredadas. Se conserva el acuerdo original y la separación de cantidades, precios y decisiones.
 
+## Ciclo operativo y listado
+
+Compras puede cancelar un borrador o confirmado sin documentos activos, con motivo recortado de 1 a 1000 caracteres y confirmación explícita. Los confirmados con documentos históricos todos anulados también pueden cancelarse. La cancelación no borra el acuerdo ni libera referencias. Los borradores cancelados siguen siendo privados de Compras; los pedidos que llegaron a confirmarse siguen visibles a los tres perfiles.
+
+Compras puede cerrar expresamente un confirmado cuando cada línea esté recibida y facturada exactamente y todas las diferencias de facturas activas tengan aceptación vigente. Completar cantidades solo muestra Preparado para cerrar. Una diferencia aceptada conserva el precio facturado; el total puede diferir del acuerdo. El cierre guarda actor, instante, operación, documentos, cantidades y decisiones comprobados.
+
+Cancelado y Cerrado son terminales: permiten consulta y recuperación autorizada de resultados anteriores, pero no nuevas modificaciones, documentos, rectificaciones o decisiones. La revisión de preparación incorpora tanto sustento como actuaciones de precio; orderRevision conserva su significado documental publicado.
+
+El listado filtra en servidor por estado y pagina con orden estable. GET /api/orders devuelve un objeto con items, total, page, pageSize, totalPages y status; admite status=all|draft|confirmed|cancelled|closed, page positivo y pageSize de 1 a 50, por defecto 20. La autorización se aplica antes de contar y paginar. La interfaz muestra páginas y recuento y conserva filtro/página al volver del detalle.
+
 ## Comprobaciones
 
 ```powershell
@@ -69,16 +79,17 @@ npm run build
 npm run evidence
 node scripts/check-migrations.mjs
 node scripts/check-rectifications-migration.mjs
+node scripts/check-order-lifecycle-migration.mjs
 ```
 
-`build` incluye tipos. `evidence` ejecuta 85 pruebas con PostgreSQL real, incluidas las 52 anteriores, y crea una ruta nueva en `docs/evidence`. `npm run test:integration` ejecuta la misma batería sin guardar su salida. Antes de probar se verifican nombre de base, propietario, rol, servidor, puerto, marcador y propósito. No se vacían bases; los ejemplos usan referencias ficticias únicas. `check-migrations` contrasta las representaciones históricas, reejecuta migraciones dos veces y conserva recuentos y SHA-256 públicos; las instantáneas con datos permanecen solo en `.local` ignorado.
+`build` incluye tipos. `evidence` ejecuta 117 pruebas con PostgreSQL real, incluidas las 85 anteriores, y crea una ruta nueva en `docs/evidence`. `npm run test:integration` ejecuta la misma batería sin guardar su salida. Antes de probar se verifican nombre de base, propietario, rol, servidor, puerto, marcador y propósito. No se vacían bases; los ejemplos usan referencias ficticias únicas. `check-migrations` contrasta las representaciones históricas, reejecuta migraciones dos veces y conserva recuentos y SHA-256 públicos; las instantáneas con datos permanecen solo en `.local` ignorado.
 
 La interfaz se comprobó en Chrome 158 conectado mediante extensión, con los tres perfiles y anchos 1440, 768 y 375. `docs/DEMO.md` describe el recorrido. Existe además `npm run test:ui`, que exige `COMPRAS_CDP_URL` de un Chrome ya autorizado y una única pestaña en http://127.0.0.1:3194, con `node scripts/ui-server.mjs` ejecutándose. Reutiliza los pasos de justificaciones y de rectificaciones de `tests/price-decisions-ui.mjs` y `tests/document-rectifications-ui.mjs`; no abre otro navegador ni cierra el compartido. Esta variante CDP no se ejecutó: el recorrido real utilizó la conexión mediante extensión.
 
 ## Acceso y límites
 
-Compras mantiene proveedores, referencias y borradores y confirma pedidos. Recepción registra y rectifica recepciones. Administración registra y rectifica facturas ficticias y gestiona decisiones de precio. Los tres consultan pedidos confirmados, documentos, actividad y conciliación. Los borradores solo son visibles a Compras. La API verifica permisos en cada operación y antes del replay idempotente.
+Compras mantiene proveedores, referencias y borradores y confirma, cancela o cierra pedidos según sus requisitos. Recepción registra y rectifica recepciones. Administración registra y rectifica facturas ficticias y gestiona decisiones de precio. Los tres consultan pedidos confirmados, documentos, actividad y conciliación. Los borradores solo son visibles a Compras. La API verifica permisos en cada operación y antes del replay idempotente.
 
 Sesiones persistidas en PostgreSQL, cookies HttpOnly y SameSite=Strict, vencimiento de ocho horas, hash scrypt, límite de intentos y comprobación de origen/cabecera y token CSRF. En HTTP local se utiliza `COMPRAS_SECURE_COOKIE=false`. HTTPS o `NODE_ENV=production` exigen cookie Secure. El despliegue externo queda fuera del alcance local.
 
-La V1 sigue abierta: quedan cancelación y cierre de pedidos, mantenimiento adicional, respaldo, restauración y aceptación desde instalación limpia. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
+La V1 sigue abierta: quedan mantenimiento operativo y comprobaciones de respaldo, restauración, persistencia e instalación limpia. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.

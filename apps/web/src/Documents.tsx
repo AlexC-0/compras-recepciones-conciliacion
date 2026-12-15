@@ -22,6 +22,7 @@ export type DocumentRecord = {
 };
 type Order = {
   id: string;
+  status: string;
   supplier_id: string;
   orderRevision: string;
   lines: {
@@ -107,6 +108,11 @@ export function Documents({
       setConsulting(false);
     }
   }
+  const terminal = ["cancelled", "closed"].includes(order.status);
+  const documentLabel = (d: DocumentRecord) =>
+    terminal && !d.is_active && !d.successor_id
+      ? "Anulado · historial del pedido"
+      : labels[d.document_status];
   const document = order.documents.find((d) => d.id === selected);
   function inspect(id: string) {
     setSelected(id);
@@ -141,6 +147,7 @@ export function Documents({
   }
   const writable =
     !!document &&
+    !terminal &&
     user.role ===
       (document.kind === "receipt" ? "recepcion" : "administracion");
   const stale =
@@ -188,7 +195,7 @@ export function Documents({
                 {d.kind === "invoice" ? "Factura ficticia" : "Recepción"} ·{" "}
                 {d.reference}
               </strong>
-              <p>{labels[d.document_status]}</p>
+              <p>{documentLabel(d)}</p>
               <small>
                 {d.is_active ? "Importe activo" : "Importe histórico"}:{" "}
                 {money(d.total)}
@@ -214,7 +221,7 @@ export function Documents({
         >
           <h3>{document.reference}</h3>
           <p>
-            <strong>{labels[document.document_status]}</strong> ·{" "}
+            <strong>{documentLabel(document)}</strong> ·{" "}
             {document.document_date} ·{" "}
             {document.is_active ? "Total activo" : "Total histórico"}:{" "}
             {money(document.total)}
@@ -274,8 +281,9 @@ export function Documents({
                 </p>
               ) : (
                 <p>
-                  El original permanece anulado. Todavía no tiene sustituto; un
-                  fallo al registrarlo no reactiva el original.
+                  {terminal
+                    ? "El pedido es terminal. El documento anulado se conserva como histórico y no admite sustituto."
+                    : "El original permanece anulado. Todavía no tiene sustituto; un fallo al registrarlo no reactiva el original."}
                 </p>
               )}
             </div>
