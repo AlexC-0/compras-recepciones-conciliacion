@@ -12,7 +12,7 @@ export const decisionSchema = z
 type Input = z.infer<typeof decisionSchema>;
 type Actor = { id: string; display_name: string };
 // Todos los llamadores deben bloquear previamente la misma cabecera del pedido.
-// Futuras rectificaciones registrarán aquí su cambio de sustento, en su transacción.
+// Altas documentales, anulaciones y sustitutos comparten este registro transaccional.
 export async function recordSupportChange(
   c: PoolClient,
   orderId: string,
@@ -31,7 +31,7 @@ export async function recordSupportChange(
 }
 export async function priceDecisions(c: PoolClient, orderId: string) {
   const { rows: contexts } = await c.query(
-    `SELECT dl.id AS "invoiceLineId",d.id AS "invoiceId",d.reference AS "invoiceReference",d.document_date::text AS "invoiceDate",o.id AS "orderId",o.number::text AS "orderNumber",ol.id AS "orderLineId",ol.code,ol.description,ol.unit,ol.quantity AS ordered,dl.quantity AS "invoiceQuantity",ol.price AS "agreedPrice",dl.price AS "invoicedPrice",dl.subtotal AS "invoicedSubtotal",coalesce((SELECT max(sc.revision) FROM support_changes sc WHERE sc.order_line_id=ol.id),0)::text AS "supportRevision",coalesce((SELECT sum(x.quantity) FROM document_lines x JOIN documents xd ON xd.id=x.document_id WHERE x.order_line_id=ol.id AND xd.kind='receipt'),0)::numeric(12,3)::text AS received,coalesce((SELECT sum(x.quantity) FROM document_lines x JOIN documents xd ON xd.id=x.document_id WHERE x.order_line_id=ol.id AND xd.kind='invoice'),0)::numeric(12,3)::text AS invoiced FROM document_lines dl JOIN documents d ON d.id=dl.document_id JOIN order_lines ol ON ol.id=dl.order_line_id JOIN orders o ON o.id=dl.order_id WHERE dl.order_id=$1 AND d.kind='invoice' ORDER BY d.created_at,d.id,dl.id`,
+    `SELECT dl.id AS "invoiceLineId",d.id AS "invoiceId",d.reference AS "invoiceReference",d.document_date::text AS "invoiceDate",d.is_active AS "isActive",d.document_status AS "documentStatus",o.id AS "orderId",o.number::text AS "orderNumber",ol.id AS "orderLineId",ol.code,ol.description,ol.unit,ol.quantity AS ordered,dl.quantity AS "invoiceQuantity",ol.price AS "agreedPrice",dl.price AS "invoicedPrice",dl.subtotal AS "invoicedSubtotal",coalesce((SELECT max(sc.revision) FROM support_changes sc WHERE sc.order_line_id=ol.id),0)::text AS "supportRevision",coalesce((SELECT sum(x.quantity) FROM document_lines x JOIN active_documents xd ON xd.id=x.document_id WHERE x.order_line_id=ol.id AND xd.kind='receipt'),0)::numeric(12,3)::text AS received,coalesce((SELECT sum(x.quantity) FROM document_lines x JOIN active_documents xd ON xd.id=x.document_id WHERE x.order_line_id=ol.id AND xd.kind='invoice'),0)::numeric(12,3)::text AS invoiced FROM document_lines dl JOIN document_states d ON d.id=dl.document_id JOIN order_lines ol ON ol.id=dl.order_line_id JOIN orders o ON o.id=dl.order_id WHERE dl.order_id=$1 AND d.kind='invoice' ORDER BY d.created_at,d.id,dl.id`,
     [orderId],
   );
   const { rows: actions } = await c.query(
@@ -63,13 +63,15 @@ export async function priceDecisions(c: PoolClient, orderId: string) {
     );
     const latest = history.at(-1),
       mismatch = !new D(context.invoicedPrice).eq(context.agreedPrice);
-    const state = !mismatch
-      ? "no_difference"
-      : !latest || latest.action === "reopened"
-        ? "pending"
-        : latest.support_revision === context.supportRevision
-          ? "accepted"
-          : "review_required";
+    const state = !context.isActive
+      ? "annulled"
+      : !mismatch
+        ? "no_difference"
+        : !latest || latest.action === "reopened"
+          ? "pending"
+          : latest.support_revision === context.supportRevision
+            ? "accepted"
+            : "review_required";
     const changesSinceAcceptance =
       latest?.action === "accepted"
         ? changes.filter(
@@ -102,6 +104,11 @@ export async function decidePrice(
     decision = decisions.find((d) => d.invoiceLineId === lineId);
   if (!decision)
     throw new Fault(404, "La línea de factura no pertenece al pedido.");
+  if (decision.state === "annulled")
+    throw new Fault(
+      409,
+      "La factura está anulada. Su historial se conserva sin admitir nuevas decisiones.",
+    );
   if (decision.state === "no_difference")
     throw new Fault(400, "La línea no presenta diferencia de precio.");
   if (

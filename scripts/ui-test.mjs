@@ -1,5 +1,6 @@
 import { chromium } from "playwright-core";
 import { resolve } from "node:path";
+import { rectificationStep } from "../tests/document-rectifications-ui.mjs";
 import { priceDecisionStep } from "../tests/price-decisions-ui.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -195,6 +196,30 @@ try {
     await logout();
   }
   result.priceDecisions = decisionProof;
+  const rectificationProof = {};
+  const rectificationFolder = folder + "/rectifications";
+  mkdirSync(rectificationFolder, { recursive: true });
+  let rectificationData = { directory: resolve(rectificationFolder) };
+  for (const [role, steps] of [
+    ["compras", ["prepare"]],
+    ["recepcion", ["receive"]],
+    ["administracion", ["accept"]],
+    ["recepcion", ["annul-receipt", "replace-receipt", "chain"]],
+    ["administracion", ["annul-invoice", "replace-invoice", "read", "visual"]],
+    ["compras", ["read"]],
+    ["recepcion", ["read"]],
+  ]) {
+    await login(role);
+    for (const step of steps) {
+      const observed = ["prepare", "receive", "accept"].includes(step)
+        ? await priceDecisionStep(page, step, rectificationData)
+        : await rectificationStep(page, step, rectificationData);
+      rectificationProof[role + ":" + step] = observed;
+      if (step === "prepare") rectificationData = observed;
+    }
+    await logout();
+  }
+  result.documentRectifications = rectificationProof;
   result.completed = true;
 } catch (error) {
   result.error =

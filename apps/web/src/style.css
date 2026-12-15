@@ -672,3 +672,27 @@ textarea {
     flex-direction: column;
   }
 }
+
+.documents-panel > .decision-list {
+  margin-top: 20px;
+}
+.rectification-detail {
+  border-left: 4px solid var(--accent, #1d7665);
+  padding: 20px;
+}
+.rectification-form {
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #d6ddd9);
+}
+.rectification-detail small {
+  overflow-wrap: anywhere;
+}
+.confirm-annulment {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.confirm-annulment input {
+  width: auto;
+  margin: 4px 0;
+}

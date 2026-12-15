@@ -28,7 +28,11 @@ test("Huellas históricas: originales y publicadas compatibles sin tolerar SQL d
   }
 });
 test("Migraciones nuevas: LF estable con filtros Git y rechazo de modificación real", () => {
-  for (const name of ["003_price_decisions.sql", "004_existing_support.sql"]) {
+  for (const name of [
+    "003_price_decisions.sql",
+    "004_existing_support.sql",
+    "005_document_rectifications.sql",
+  ]) {
     const file = "db/migrations/" + name,
       source = readFileSync(file, "utf8");
     validateNewMigration(name, source);

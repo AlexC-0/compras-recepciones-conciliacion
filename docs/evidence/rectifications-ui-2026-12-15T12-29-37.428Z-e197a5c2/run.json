@@ -1,0 +1,154 @@
+{
+  "correctedRepeat": true,
+  "keyboardInteraction": true,
+  "prepare": {
+    "supplier": "Suministros de justificación 1797337868991",
+    "code": "JUNTA-1797337868991",
+    "zeroCode": "ARANDELA-1797337868991",
+    "number": "495",
+    "zeroNumber": "496",
+    "orderId": "e0a872b6-88aa-41a4-95be-20b3781c0396",
+    "zeroOrderId": "69351f23-af47-468a-ba1a-f6e5ec05f59f",
+    "firstReference": "Factura ficticia acordada 1797337868991",
+    "differenceReference": "Factura ficticia con diferencia 1797337868991",
+    "zeroReference": "Factura ficticia con efecto cero 1797337868991",
+    "receiptReference": "Albarán ficticio de justificación 1797337868991"
+  },
+  "focusAfterReload": true,
+  "receive": {
+    "received": "6.000"
+  },
+  "accept": {
+    "state": "accepted",
+    "originalsUnchanged": true,
+    "subtotal": "26.00",
+    "expected": "25.00",
+    "difference": "1.00",
+    "pendingReceipt": "4.000"
+  },
+  "annul-receipt": {
+    "state": "annulled",
+    "received": "0.000",
+    "invoiced": "6.000",
+    "pendingReceipt": "10.000",
+    "invoicedUnreceived": "6.000",
+    "priceState": "review_required",
+    "originalsUnchanged": true,
+    "retry": {
+      "attempts": 2,
+      "sameKey": true,
+      "sameBody": true
+    }
+  },
+  "replace-receipt": {
+    "state": "active",
+    "received": "5.000",
+    "invoicedUnreceived": "1.000",
+    "originalsUnchanged": true,
+    "linked": true,
+    "retry": {
+      "attempts": 2,
+      "sameKey": true,
+      "sameBody": true
+    }
+  },
+  "chain": {
+    "chain": [
+      "Albarán ficticio de justificación 1797337868991",
+      "Albarán ficticio de justificación 1797337868991 sustituto",
+      "Albarán ficticio de justificación 1797337868991 sustituto revisado"
+    ],
+    "states": [
+      "replaced",
+      "replaced",
+      "active"
+    ],
+    "received": "7.000",
+    "navigation": true
+  },
+  "annul-invoice": {
+    "state": "annulled",
+    "history": 2,
+    "invoiced": "5.000",
+    "receivedUninvoiced": "2.000",
+    "conflict": 409,
+    "draftPreserved": true,
+    "explicitNewPreparation": true,
+    "concurrentInvoice": "Factura ficticia concurrente 1797337954841",
+    "writeControlsVisible": false
+  },
+  "replace-invoice": {
+    "state": "no_difference",
+    "invoiced": "7.000",
+    "invoicedValue": "87.50",
+    "oldHistory": 2,
+    "newHistory": 0,
+    "referenceReserved": true,
+    "originalsUnchanged": true
+  },
+  "read": {
+    "role": "administracion",
+    "historyReadable": true,
+    "receiptControls": 0,
+    "invoiceControls": 1
+  },
+  "visual": {
+    "widths": [
+      1440,
+      768,
+      375
+    ],
+    "pageOverflow": false,
+    "nextFocusedControl": "Inspeccionar documento Albarán ficticio de justificación 1797337868991",
+    "activityComplete": true,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "visibility": "visible"
+  },
+  "pointerNavigation": {
+    "passed": true,
+    "visibility": "visible"
+  },
+  "data": {
+    "directory": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/docs/evidence/rectifications-ui-2026-12-15T12-29-37.428Z-e197a5c2",
+    "supplier": "Suministros de justificación 1797337868991",
+    "code": "JUNTA-1797337868991",
+    "zeroCode": "ARANDELA-1797337868991",
+    "number": "495",
+    "zeroNumber": "496",
+    "orderId": "e0a872b6-88aa-41a4-95be-20b3781c0396",
+    "zeroOrderId": "69351f23-af47-468a-ba1a-f6e5ec05f59f",
+    "firstReference": "Factura ficticia acordada 1797337868991",
+    "differenceReference": "Factura ficticia con diferencia 1797337868991",
+    "zeroReference": "Factura ficticia con efecto cero 1797337868991",
+    "receiptReference": "Albarán ficticio de justificación 1797337868991"
+  },
+  "recordedAt": "2026-12-15T12:35:35.163Z",
+  "roleChecksFromFirstRun": {
+    "compras": {
+      "role": "compras",
+      "historyReadable": true,
+      "receiptControls": 0,
+      "invoiceControls": 0
+    },
+    "recepcion": {
+      "role": "recepcion",
+      "historyReadable": true,
+      "receiptControls": 1,
+      "invoiceControls": 0
+    }
+  },
+  "cleanup": {
+    "loggedOut": true,
+    "auxiliaryTabsOpened": 1,
+    "auxiliaryTabsClosed": 1,
+    "sharedWindowsClosed": 0,
+    "sharedContextsClosed": 0,
+    "otherTabPreserved": true
+  },
+  "console": {
+    "anonymous401": 3,
+    "deliberateConflicts409": 5,
+    "applicationExceptions": false,
+    "externalCspBlocked": false
+  }
+}

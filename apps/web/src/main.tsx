@@ -13,6 +13,8 @@ import {
 import type { User } from "./operations.tsx";
 import { PriceDecisions } from "./PriceDecisions.tsx";
 import type { PriceDecision } from "./PriceDecisions.tsx";
+import { Documents } from "./Documents.tsx";
+import type { DocumentRecord } from "./Documents.tsx";
 type Supplier = { id: string; name: string };
 type Product = {
   id: string;
@@ -62,17 +64,12 @@ type Balance = {
   agreedPrice: string;
   prices: Price[];
 };
-type Document = {
-  id: string;
-  kind: string;
-  reference: string;
-  document_date: string;
-  total: string;
-};
 type Detail = Summary & {
   supplier_id: string;
   lines: Line[];
-  documents: Document[];
+  documents: DocumentRecord[];
+  orderRevision: string;
+  operationalTotals: { receivedValue: string; invoicedValue: string };
   documentLines: {
     id: string;
     document_id: string;
@@ -538,11 +535,11 @@ function OrderDetail({
           <strong>{quantitiesComplete ? "Completas" : "Pendientes"}</strong>
         </div>
         <div>
-          <small>Precios facturados</small>
+          <small>Precios facturados activos</small>
           <strong>
             {differences.length
               ? `${differences.length} diferencia(s)`
-              : "Sin diferencias registradas"}
+              : "Sin diferencias activas"}
           </strong>
         </div>
       </div>
@@ -605,8 +602,8 @@ function OrderDetail({
               <section>
                 <h2>Conciliación de cantidades</h2>
                 <p className="muted">
-                  Acumulada por línea de pedido. Las facturas no se asignan a
-                  una recepción concreta.
+                  Solo documentos activos, acumulados por línea de pedido. Las
+                  facturas no se asignan a una recepción concreta.
                 </p>
                 <div className="table-wrap">
                   <table>
@@ -659,7 +656,7 @@ function OrderDetail({
                 </div>
               </section>
               <section>
-                <h2>Precios e importes</h2>
+                <h2>Precios e importes activos</h2>
                 {order.lines.map((l) => (
                   <div className="price-line" key={l.id}>
                     <h3>
@@ -672,7 +669,7 @@ function OrderDetail({
                     {!order.reconciliation.find((b) => b.orderLineId === l.id)
                       ?.prices.length ? (
                       <p className="muted">
-                        Sin facturas registradas para esta línea.
+                        Sin facturas activas para esta línea.
                       </p>
                     ) : (
                       <div className="table-wrap">
@@ -738,46 +735,12 @@ function OrderDetail({
             </>
           )}
           {tab === "documents" && (
-            <section>
-              <h2>Documentos relacionados</h2>
-              {order.documents.length === 0 && (
-                <p>No hay documentos registrados.</p>
-              )}
-              {order.documents.map((d) => (
-                <article key={d.id} className="document">
-                  <h3>
-                    {d.kind === "invoice" ? "Factura ficticia" : "Recepción"} ·{" "}
-                    {d.reference}
-                  </h3>
-                  <p>
-                    {d.document_date} · Total{" "}
-                    {d.kind === "invoice"
-                      ? "facturado"
-                      : "valorado al precio acordado"}
-                    : {money(d.total)}
-                  </p>
-                  {d.kind === "invoice" && (
-                    <p className="notice">
-                      Documento ficticio sin validez fiscal.
-                    </p>
-                  )}
-                  <ul>
-                    {order.documentLines
-                      .filter((l) => l.document_id === d.id)
-                      .map((l) => (
-                        <li key={l.id}>
-                          {
-                            order.lines.find((o) => o.id === l.order_line_id)
-                              ?.code
-                          }
-                          : {decimal(l.quantity)} × {money(l.price)} ={" "}
-                          {money(l.subtotal)}
-                        </li>
-                      ))}
-                  </ul>
-                </article>
-              ))}
-            </section>
+            <Documents
+              order={order}
+              user={user}
+              reload={reload}
+              onPrices={() => setTab("balances")}
+            />
           )}
           {tab === "history" && (
             <section>
@@ -793,6 +756,12 @@ function OrderDetail({
                           "order.confirm": "Pedido confirmado",
                           "receipt.create": "Recepción registrada",
                           "invoice.create": "Factura ficticia registrada",
+                          "receipt.annul": "Recepción anulada",
+                          "invoice.annul": "Factura ficticia anulada",
+                          "receipt.substitute":
+                            "Recepción sustituta registrada",
+                          "invoice.substitute":
+                            "Factura ficticia sustituta registrada",
                           "price.accept":
                             "Diferencia aceptada con justificación",
                           "price.reopen": "Aceptación reabierta",

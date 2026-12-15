@@ -1,0 +1,9 @@
+{
+  "command": "node --test --test-concurrency=1 tests/document-rectifications.ts",
+  "tests": 31,
+  "passed": 31,
+  "failed": 0,
+  "recordedAt": "2026-12-15T12:14:49.078Z",
+  "database": "compras_test",
+  "state": "Primera batería de rectificaciones antes de añadir dos casos adicionales."
+}

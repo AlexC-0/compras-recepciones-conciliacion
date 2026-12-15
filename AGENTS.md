@@ -21,3 +21,12 @@
 - Comparar las dos versiones esperadas después de bloquear. Decisión, fotografía del servidor, evento y resultado idempotente se confirman juntos. Distinguir resultado original de consulta vigente; ante 409 conservar intento y pedir nueva decisión explícita.
 - Conservar inmutables support_changes y price_decision_actions. Reapertura y revisión añaden actuaciones, con actor, instante y motivo, sin reescribir fotografías anteriores.
 - Compatibilidad de migraciones históricas limitada a las dos huellas acreditadas de 001 y de 002; conservar los valores persistidos. Rechazar cualquier otro SQL. Nuevas migraciones UTF-8 sin BOM y LF, con eol=lf en Git. No regenerar inventarios ni recibos históricos.
+
+- Documento activo: ausencia de anulación en active_documents. Aplicar esa regla a validaciones, saldos, acumulados económicos y fotografías actuales. Mostrar históricos con sus importes originales sin sumarlos a los activos.
+- Anulación íntegra, única e irreversible, motivo recortado de 1 a 1000 caracteres. Conservar originales y reserva de referencia; sin cantidades negativas ni reactivación.
+- Solo Recepción rectifica recepciones y solo Administración rectifica facturas ficticias. Compras consulta. Autorizar ambas acciones antes de cualquier replay.
+- Sustituto de documento ya anulado, mismo pedido/proveedor/tipo, referencia nueva, máximo un sustituto directo y cadena sin ciclos. No heredar decisiones de precio. Mantener los dos pasos separados y visible el estado intermedio.
+- Comparar versión documental y revisión operativa del pedido bajo la cabecera bloqueada. Anulación/sustituto, cambios de sustento, vínculo, evento y resultado idempotente se confirman juntos. Compartir el identificador de operación.
+- Factura anulada: historial consultable sin efecto operativo ni nuevas aceptaciones/reaperturas. Registrar anulación y sustituto en recordSupportChange solo para sus líneas; replays y rechazos no incrementan revisiones.
+- Conservar inmutables document_annulments y document_substitutions. No modificar migraciones 001–005 aplicadas. Verificar conservación con node scripts/check-rectifications-migration.mjs y compatibilidad con node scripts/check-migrations.mjs.
+- Cancelación y cierre del pedido siguen pendientes, junto a mantenimiento, navegación restante, respaldo, restauración y aceptación final.

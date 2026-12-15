@@ -18,7 +18,7 @@ Cantidades NUMERIC(12,3), precios NUMERIC(14,4) e importes NUMERIC(24,2). JSON t
 
 El subtotal se calcula como cantidad por precio, redondeado a dos decimales con empate alejándose de cero. El total suma subtotales ya redondeados. El servidor calcula los importes persistidos. Los precios se comparan exactamente a cuatro decimales. La diferencia monetaria de factura compara el subtotal facturado con el esperado para esa misma cantidad y el precio acordado, utilizando el mismo redondeo.
 
-La normalización documental es `trim().toUpperCase()` de JavaScript, independiente de la configuración regional. Se conserva el literal recibido. La referencia normalizada es única por proveedor y tipo, incluso entre pedidos. Las futuras anulaciones conservarán esa reserva. El código de producto utiliza el mismo criterio de recorte y mayúsculas.
+La normalización documental es `trim().toUpperCase()` de JavaScript, independiente de la configuración regional. Se conserva el literal recibido. La referencia normalizada es única por proveedor y tipo, incluso entre pedidos. Las anulaciones conservan esa reserva. El código de producto utiliza el mismo criterio de recorte y mayúsculas.
 
 La clave de idempotencia es un UUID por usuario y ámbito de operación. El mismo contenido devuelve el resultado original; contenido diferente produce 409. Se persiste en PostgreSQL. No sustituye a la referencia documental única. Los reintentos de una pantalla conservan cuerpo y clave; una operación distinta requiere descartar expresamente el intento tras consultar el estado.
 
@@ -41,13 +41,29 @@ Administración acepta o reabre con motivo obligatorio, recortado y de máximo 1
 
 La fotografía histórica explica los datos evaluados; la consulta actual refleja documentos posteriores. Aceptar no corrige una factura, no compensa otras líneas y no altera importes, cantidades ni referencias. No completa pendientes ni permite cerrar pedidos.
 
-La revisión del sustento pertenece a la línea del pedido y cambia al registrar una recepción o factura que la afecte. La versión de decisión pertenece a la línea facturada y cambia al añadir una actuación. Un cambio en otra línea no invalida decisiones ajenas; un replay no modifica ninguna revisión. Una aceptación con sustento antiguo requiere nueva revisión explícita y conserva su fotografía. Las futuras rectificaciones utilizarán el mismo punto compartido de actualización, sin implementarse ahora.
+La revisión del sustento pertenece a la línea del pedido y cambia al registrar una recepción o factura que la afecte. La versión de decisión pertenece a la línea facturada y cambia al añadir una actuación. Un cambio en otra línea no invalida decisiones ajenas; un replay no modifica ninguna revisión. Una aceptación con sustento antiguo requiere nueva revisión explícita y conserva su fotografía. Las anulaciones y sustitutos utilizan el mismo punto compartido de actualización.
 
 Las mutaciones esperan ambas versiones. La información obsoleta devuelve 409 sin escrituras parciales; consultar información vigente no reemplaza automáticamente las versiones del intento conservado. La respuesta idempotente identifica la operación original; el estado vigente procede de una consulta posterior.
 
+## Rectificaciones documentales
+
+Recepción anula recepciones y registra sus sustitutos; Administración hace lo mismo exclusivamente con facturas ficticias. Compras consulta documentos, cadenas, saldos e historial, sin controles de rectificación.
+
+La anulación es íntegra, irreversible y única por documento. Exige motivo recortado de 1 a 1000 caracteres y conserva cabecera, líneas, cantidades, precios, importes y referencia. Actor autenticado, instante del servidor e identificador de operación quedan registrados en una estructura inmutable. No es una devolución física ni una compensación con cantidades negativas.
+
+La vista active_documents define un documento activo por ausencia de anulación. Solo los activos contribuyen a recibido y facturado netos, disponibilidad, acumulados económicos, conciliación y fotografías actuales. Los anulados siguen visibles con sus importes históricos. Anular una recepción puede dejar facturas pendientes de recepción; anular una factura libera cantidad facturable sin alterar recepciones.
+
+El sustituto es un nuevo documento del mismo proveedor, pedido y tipo, con referencia nueva y líneas válidas del pedido. Solo parte de un original ya anulado y sin sustituto directo. PostgreSQL protege relaciones, unicidad y ausencia de ciclos. Un sustituto también puede anularse y sustituirse, manteniendo una cadena sin bifurcaciones. La referencia original sigue reservada. Un fallo al registrar sustituto no reactiva el original.
+
+Ambos pasos son explícitos y separados; no hay modalidad combinada. La interfaz muestra el estado intermedio sin sustituto y permite navegar a anterior y siguiente. La versión documental es 0 para activo, 1 para anulado sin sustituto y 2 para sustituido. La revisión operativa es el recuento creciente de cambios de sustento del pedido; ambos valores se comparan bajo cabecera bloqueada antes de actuar. Una consulta obsoleta devuelve 409 y requiere preparación consciente con datos vigentes.
+
+Cada anulación cambia una vez el sustento de sus líneas; cada sustituto registra su propio cambio sobre sus líneas. Un documento rechazado o un replay no lo cambia. Los textos distinguen altas, anulaciones y sustituciones. Las aceptaciones activas de facturas de una línea afectada requieren revisión; otras líneas conservan su revisión.
+
+Una factura anulada conserva todas sus diferencias y fotografías históricas sin decisiones operativas y sin nuevas aceptaciones o reaperturas. Su sustituto comienza con diferencias propias y sin aceptaciones heredadas. Se conserva el acuerdo original y la separación de cantidades, precios y decisiones.
+
 ## Permisos y trazabilidad
 
-Compras crea proveedores, referencias y pedidos, edita borradores y confirma. Recepción consulta pedidos confirmados y registra recepciones. Administración consulta pedidos y recepciones y registra facturas ficticias y decisiones justificadas de precio, sin privilegios de superusuario. Los tres consultan documentos, actividad y conciliación. La falta de sesión devuelve 401; una escritura de otro perfil devuelve 403; un borrador ajeno al perfil devuelve 404.
+Compras crea proveedores, referencias y pedidos, edita borradores y confirma. Recepción consulta pedidos confirmados y registra y rectifica recepciones. Administración consulta pedidos y recepciones y registra y rectifica facturas ficticias y gestiona decisiones justificadas de precio, sin privilegios de superusuario. Los tres consultan documentos, actividad y conciliación. La falta de sesión devuelve 401; una escritura de otro perfil devuelve 403; un borrador ajeno al perfil devuelve 404.
 
 Sesiones de servidor con expiración, cuentas activas, hash scrypt, cookie HttpOnly/SameSite, protección CSRF y origen y limitación de intentos. No hay secretos de sesión en localStorage. La auditoría conserva actor, instante del servidor, acción, entidad, líneas, transición y UUID de operación; no registra credenciales, cookies ni claves de idempotencia. Las fechas documentales son DATE y los eventos TIMESTAMPTZ.
 
@@ -57,6 +73,6 @@ La clave idempotente se bloquea por actor y operación antes de la cabecera. Rec
 
 ## Evolución pendiente de V1
 
-Anulación íntegra y trazable de recepciones y facturas; sustitutos vinculados al original; revisión del sustento ante futuras rectificaciones; cancelación solo sin documentos activos; cierre únicamente con cantidades completadas y diferencias corregidas o aceptadas; mantenimiento adicional, filtros y navegación de pendientes; respaldo, restauración y aceptación desde instalación limpia.
+Cancelación solo sin documentos activos; cierre únicamente con cantidades completadas y diferencias corregidas o aceptadas; mantenimiento adicional, filtros y navegación de pendientes; respaldo, restauración y aceptación desde instalación limpia.
 
-Las rectificaciones futuras conservarán originales y referencias. No incorporarán pagos, abonos fiscales, contabilidad ni devoluciones físicas. La implementación actual no constituye el cierre de V1.
+Las rectificaciones conservan originales y referencias. No incorporan pagos, abonos fiscales, contabilidad ni devoluciones físicas. La implementación actual no constituye el cierre de V1.

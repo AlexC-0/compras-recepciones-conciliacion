@@ -1,0 +1,111 @@
+Identidad de rectificaciones: {"db":"compras_test","role":"compras_runtime","owner":"compras_owner","host":"127.0.0.1","port":55473,"marker":"compras-recepciones-conciliacion","purpose":"test"}
+✔ Anular recepción conserva originales, actor, motivo, instante y operación; recalcula saldos y sustento (769.911ms)
+✔ Anular factura mantiene historia sin efecto operativo y libera cantidades; no admite nuevas decisiones (198.0589ms)
+✔ Los tres perfiles leen anulaciones; permisos cruzados de ambas acciones se rechazan por HTTP (197.6107ms)
+✔ Motivo obligatorio recortado y máximo 1000; no se acepta actor del cliente (150.5592ms)
+✔ Sesión ausente, expirada y revocada deniega las dos acciones antes de replay (976.1824ms)
+✔ Origen, cabecera y CSRF protegen las dos rectificaciones (125.1257ms)
+✔ Documento inexistente, de otro pedido y de otro tipo se rechazan sin efectos (210.2719ms)
+✔ Segunda anulación rechazada; original no se reactiva y referencia sigue reservada (140.8369ms)
+✔ Sustituto de recepción: nueva referencia, saldos activos y vínculo auditado; original intacto (122.9594ms)
+✔ Sustituto de factura al precio acordado no hereda aceptaciones y conserva historial anulado (146.9388ms)
+✔ Sustituir documento activo, con proveedor ajeno, tipo ajeno o pedido ajeno se rechaza (194.8268ms)
+✔ Un solo sustituto directo; sustituir un sustituto forma cadena sin bifurcación (204.9793ms)
+✔ Restricciones SQL impiden ciclos, bifurcaciones y vínculos de otro pedido o tipo (549.039ms)
+✔ Sustituto inválido multilínea y exceso no dejan efectos parciales (237.5175ms)
+✔ Límites y exactitud con saldos activos; factura antes de recepción permitida (343.7773ms)
+✔ Anulación íntegra multilínea cambia cada sustento una vez y conserva otra línea (177.5808ms)
+✔ Anular y sustituir otra línea mantiene una aceptación vigente (166.4125ms)
+✔ Sustituto cambia su sustento y la consulta identifica anulación y sustitución (136.0829ms)
+✔ Replays secuenciales y simultáneos de las dos acciones no duplican efectos; otro contenido da conflicto (416.0196ms)
+✔ Replay de creación tras anular y sustituir no reactiva ni añade documentos (177.7917ms)
+Anulaciones concurrentes: 201/409
+✔ Dos anulaciones simultáneas con claves distintas producen una sola efectiva (94.8749ms)
+Sustitutos concurrentes: 409/201
+✔ Dos sustitutos simultáneos con claves distintas producen un solo vínculo (122.6613ms)
+Anulación/receipt: 201 201
+Anulación/invoice: 201 201
+✔ Anulación concurrente con recepción o factura respeta precondiciones y límites activos (197.3922ms)
+✔ Sustituto concurrente con alta ordinaria nunca sobrepasa lo pedido (251.0821ms)
+✔ Decisión concurrente con anulación de recepción queda revisable o en conflicto (102.2702ms)
+✔ Decisión concurrente con anulación de factura nunca queda operativa (107.9575ms)
+✔ Versiones documentales y saldos obsoletos se rechazan sin escritura parcial (145.4085ms)
+Fallo interno de operación { code: '22012' }
+Fallo interno de operación { code: '22012' }
+✔ Fallo antes de commit revierte anulación o sustituto, sustento, evento y recibo (159.4451ms)
+✔ Sesión revocada durante espera de anulación o sustitución deniega el intento (390.4394ms)
+✔ Historial protegido frente a modificación, borrado y truncado; SQL deniega decisiones sobre anulada (778.4069ms)
+✔ Migración aditiva preserva filas existentes y reejecuta sin nuevas rectificaciones (3017.4142ms)
+✔ Factura anulada mantiene referencia reservada incluso para su sustituto (197.9491ms)
+✔ Sustitución concurrente con aceptación sobre otra factura de la misma línea exige revisión o conflicto (215.0588ms)
+Base de pruebas verificada: {"db":"compras_test","role":"compras_runtime","owner":"compras_owner","host":"127.0.0.1","port":55473,"marker":"compras-recepciones-conciliacion","purpose":"test"}
+✔ Recorrido completo: pedido, recepción de 6, factura de 4, diferencia de precio y rechazo sin efectos (710.1454ms)
+✔ Borrador editable, versión obsoleta y edición concurrente protegida (119.4396ms)
+✔ Pedido confirmado inmutable en API y en PostgreSQL (123.8179ms)
+✔ Facturación anterior a recepción y cantidades acumuladas excedidas (129.8394ms)
+✔ Varias recepciones y facturas parciales completan cantidades sin discrepancia de precio (107.1368ms)
+✔ Referencia de proveedor distinto rechazada sin crear pedido (7.1938ms)
+✔ Código de referencia único normalizado por proveedor (7.1349ms)
+✔ Líneas ajenas y proveedor ajeno rechazados en ambos documentos (119.003ms)
+✔ No repetir líneas en pedido, recepción o factura (62.5495ms)
+✔ Referencias documentales únicas entre pedidos, normalizadas y separadas por tipo (158.7252ms)
+✔ Idempotencia secuencial y simultánea en recepción y factura; contenido diferente en conflicto (138.4409ms)
+✔ Idempotencia de proveedor, referencia, borrador, edición y confirmación (87.8689ms)
+✔ Dos recepciones concurrentes de 7 y 6 contra 10: solo una confirmada (70.8758ms)
+✔ Dos facturas concurrentes de 6 contra 10: solo una confirmada (73.0301ms)
+✔ Documento multilínea inválido: rollback de documento, líneas, evento y recibo (78.4647ms)
+Fallo interno de operación { code: '22012' }
+Fallo interno de operación { code: '22012' }
+✔ Fallo interno después de escribir y antes del commit: ningún efecto parcial (117.1018ms)
+✔ Cada perfil recibe 403 en todas sus escrituras prohibidas y en replay ajeno (100.637ms)
+✔ Borradores ocultos a Recepción y Administración; escritura solo tras confirmar (39.3251ms)
+✔ Autenticación, caducidad y autorización antes de replay; CSRF y origen (126.8513ms)
+✔ Sesión invalidada mientras espera el bloqueo impide escritura (337.5543ms)
+✔ Decimales: redondeo por línea, total 3.03 y precio distinto con efecto redondeado cero (336.5966ms)
+✔ Límites de cantidad y precio, formatos no admitidos y máxima precisión (240.1562ms)
+✔ Fechas sin desplazamiento, máximo 200 líneas, entradas estrictas y límite de cuerpo (119.0597ms)
+✔ Documentos y auditoría inmutables; rol runtime sin TRUNCATE ni administración (309.7254ms)
+✔ Logout revoca sesión y el limitador de acceso devuelve 429 (249.8655ms)
+✔ Cambio de proveedor y referencias en borrador, congelado al confirmar (120.3916ms)
+✔ Migraciones conservadas y seed repetible sin sustituir ni reactivar cuentas (3373.8586ms)
+Identidad de resoluciones: {"db":"compras_test","role":"compras_runtime","owner":"compras_owner","host":"127.0.0.1","port":55473,"marker":"compras-recepciones-conciliacion","purpose":"test"}
+Conservación de acuerdo, cantidades e importes: comprobada
+✔ Aceptar guarda actor, motivo, fotografía, auditoría y resultado sin modificar documentos ni pendientes (1043.6417ms)
+✔ Los tres perfiles consultan decisiones y fotografías; Compras y Recepción no escriben ni reabren (214.0187ms)
+✔ Sesión ausente, expirada e invalidada se rechaza incluso antes de replay (346.819ms)
+✔ Origen y CSRF protegen aceptación y reapertura (133.9851ms)
+✔ Motivo vacío o excesivo y fotografía o actor enviados por cliente son rechazados (109.5396ms)
+✔ Línea inexistente, de otro pedido y sin diferencia rechazadas (217.7162ms)
+✔ Precio distinto con efecto monetario cero admite aceptación y conserva comparación a cuatro decimales (119.0109ms)
+✔ Reabrir y volver a aceptar conserva toda la cadena y orden determinista (184.5804ms)
+Invalidación por recepción y dos fotografías históricas: comprobadas
+✔ Recepción nueva invalida solo el sustento; revisar añade aceptación y conserva la fotografía original (152.3632ms)
+✔ Factura nueva invalida aceptaciones de esa línea y no modifica las diferencias anteriores (137.2708ms)
+✔ Recepción y factura que solo afectan a otra línea mantienen la vigencia (143.2161ms)
+Fallo interno de operación { code: '22012' }
+Fallo interno de operación { code: '22012' }
+✔ Documento rechazado y fallo antes de commit no cambian revisiones ni vigencia (199.3061ms)
+✔ Replay documental no aumenta revisiones ni invalida una aceptación revisada (252.9909ms)
+✔ Aceptación y reapertura idempotentes: mismo resultado y ningún evento duplicado; otro contenido es conflicto (413.2115ms)
+✔ Replay representa la operación original aunque el estado actual requiera revisión (133.2833ms)
+Aceptaciones concurrentes: 201/409
+✔ Dos aceptaciones concurrentes sobre la misma versión producen una sola decisión efectiva (115.6588ms)
+✔ Dos reaperturas concurrentes sobre una aceptación producen una sola actuación (148.8877ms)
+Decisión/receipt: 201/201; estado review_required
+Decisión/invoice: 201/201; estado review_required
+✔ Decisión concurrente con recepción o factura: conflicto o aceptación posteriormente invalidada (265.6845ms)
+✔ Versiones obsoletas de decisión o sustento se rechazan sin efectos parciales (147.8938ms)
+Fallo interno de operación { code: '22012' }
+✔ Fallo después de escribir y antes de commit revierte decisión, historia, evento y resultado (117.3638ms)
+✔ Sesión revocada mientras la decisión espera la cabecera se rechaza (276.1463ms)
+✔ Historial y revisiones protegidos frente a modificación, borrado y truncado (345.0965ms)
+Filas históricas preservadas en ambas bases; sustento reconstruido sin aceptaciones.
+✔ Migración inicializa sustento histórico sin aceptaciones retroactivas y conserva filas existentes (1174.5116ms)
+ℹ tests 83
+ℹ suites 0
+ℹ pass 83
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28235.3859

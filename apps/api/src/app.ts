@@ -31,8 +31,14 @@ import {
   priceDecisions,
   decidePrice,
   decisionSchema,
-  recordSupportChange,
 } from "./price-decisions.ts";
+import {
+  createDocument,
+  annulDocument,
+  annulmentSchema,
+  substitutionSchema,
+  orderRevision,
+} from "./documents.ts";
 type Auth = {
   id: string;
   username: string;
@@ -125,6 +131,7 @@ export function createApp(pool: Pool, options: Options) {
     work: (
       c: PoolClient,
       a: Auth,
+      operationId: string,
     ) => Promise<{
       id: string;
       detail: unknown;
@@ -164,8 +171,8 @@ export function createApp(pool: Pool, options: Options) {
         req.res?.setHeader("Idempotency-Replayed", "true");
         return saved.result;
       }
-      const result = await work(c, current);
       const operation = randomUUID();
+      const result = await work(c, current, operation);
       await c.query(
         "INSERT INTO events(id,actor_id,action,entity_id,operation_id,detail) VALUES($1,$2,$3,$4,$5,$6)",
         [
@@ -493,103 +500,70 @@ export function createApp(pool: Pool, options: Options) {
       await auth(pool, req, [...allowed]);
       const key = parse(id, req.params.id),
         b = parse(documentSchema, req.body);
-      if (kind === "invoice" && b.lines.some((l) => l.price === undefined))
-        throw new Fault(400, "Indica el precio de cada línea.");
-      if (kind === "receipt" && b.lines.some((l) => l.price !== undefined))
-        throw new Fault(400, "La recepción utiliza el precio acordado.");
-      res.status(201).json(
-        await mutate(
+      res
+        .status(201)
+        .json(
+          await mutate(
+            req,
+            [...allowed],
+            `${kind}.create:${key}`,
+            b,
+            key,
+            (c) => createDocument(c, key, kind, b),
+          ),
+        );
+    });
+    app.post(
+      `/api/orders/:id/${suffix}/:documentId/annul`,
+      async (req, res) => {
+        await auth(pool, req, [...allowed]);
+        const orderId = parse(id, req.params.id),
+          documentId = parse(id, req.params.documentId),
+          body = parse(annulmentSchema, req.body);
+        const result = await mutate(
           req,
           [...allowed],
-          `${kind}.create:${key}`,
-          b,
-          key,
-          async (c) => {
-            unique(b.lines.map((l) => l.orderLineId));
-            const {
-              rows: [o],
-            } = await c.query("SELECT * FROM orders WHERE id=$1", [key]);
-            if (o.status !== "confirmed")
-              throw new Fault(409, "El pedido debe estar confirmado.");
-            if (o.supplier_id !== b.supplierId)
-              throw new Fault(400, "El proveedor no coincide con el pedido.");
-            const lines = [];
-            for (const l of b.lines) {
-              const {
-                rows: [ol],
-              } = await c.query(
-                "SELECT * FROM order_lines WHERE id=$1 AND order_id=$2",
-                [l.orderLineId, key],
-              );
-              if (!ol) throw new Fault(400, "La línea no pertenece al pedido.");
-              const {
-                rows: [a],
-              } = await c.query(
-                "SELECT coalesce(sum(dl.quantity),0)::text accumulated FROM document_lines dl JOIN documents d ON d.id=dl.document_id WHERE dl.order_line_id=$1 AND d.kind=$2",
-                [l.orderLineId, kind],
-              );
-              if (new D(a.accumulated).plus(l.quantity).gt(ol.quantity))
-                throw new Fault(
-                  409,
-                  "La cantidad supera lo pendiente del pedido.",
-                );
-              const p = kind === "receipt" ? ol.price : l.price!;
-              lines.push({
-                id: randomUUID(),
-                orderLineId: l.orderLineId,
-                quantity: l.quantity,
-                price: p,
-                subtotal: subtotal(l.quantity, p),
-              });
-            }
-            const doc = randomUUID(),
-              sum = total(lines);
-            await c.query(
-              "INSERT INTO documents(id,order_id,supplier_id,kind,reference,normalized_reference,document_date,total) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",
-              [
-                doc,
-                key,
-                b.supplierId,
-                kind,
-                b.reference,
-                normalize(b.reference),
-                b.documentDate,
-                sum,
-              ],
-            );
-            for (const l of lines)
-              await c.query(
-                "INSERT INTO document_lines VALUES($1,$2,$3,$4,$5,$6,$7)",
-                [
-                  l.id,
-                  doc,
-                  key,
-                  l.orderLineId,
-                  l.quantity,
-                  l.price,
-                  l.subtotal,
-                ],
-              );
-            await recordSupportChange(
+          `${kind}.annul:${orderId}:${documentId}`,
+          body,
+          orderId,
+          (c, actor, operation) =>
+            annulDocument(
               c,
-              key,
-              doc,
-              lines.map((l) => l.orderLineId),
+              actor.id,
+              operation,
+              orderId,
+              documentId,
               kind,
-            );
-            return {
-              id: doc,
-              detail: {
-                orderId: key,
-                reference: b.reference,
-                lines,
-                total: sum,
-              },
-            };
-          },
-        ),
-      );
-    });
+              body,
+            ),
+        );
+        res.status(201).json(result);
+      },
+    );
+    app.post(
+      `/api/orders/:id/${suffix}/:documentId/substitute`,
+      async (req, res) => {
+        await auth(pool, req, [...allowed]);
+        const orderId = parse(id, req.params.id),
+          documentId = parse(id, req.params.documentId),
+          body = parse(substitutionSchema, req.body);
+        const result = await mutate(
+          req,
+          [...allowed],
+          `${kind}.substitute:${orderId}:${documentId}`,
+          body,
+          orderId,
+          (c, actor, operation) =>
+            createDocument(c, orderId, kind, body, {
+              originalId: documentId,
+              actorId: actor.id,
+              operationId: operation,
+              expected: body,
+            }),
+        );
+        res.status(201).json(result);
+      },
+    );
   }
   for (const [suffix, action] of [
     ["accept", "accepted"],
@@ -634,7 +608,7 @@ export function createApp(pool: Pool, options: Options) {
         [key],
       );
       const { rows: documents } = await c.query(
-        "SELECT id,kind,reference,document_date::text,total,created_at FROM documents WHERE order_id=$1 ORDER BY created_at,id",
+        "SELECT * ,document_date::text FROM document_states WHERE order_id=$1 ORDER BY created_at,id",
         [key],
       );
       const { rows: documentLines } = await c.query(
@@ -642,7 +616,11 @@ export function createApp(pool: Pool, options: Options) {
         [key],
       );
       const reconciliation = lines.map((l) => {
-        const src = documentLines.filter((dl) => dl.order_line_id === l.id);
+        const src = documentLines.filter(
+          (dl) =>
+            dl.order_line_id === l.id &&
+            documents.some((d) => d.id === dl.document_id && d.is_active),
+        );
         const received = src
           .filter(
             (dl) =>
@@ -698,6 +676,19 @@ export function createApp(pool: Pool, options: Options) {
         reconciliation,
         events,
         priceDecisions: decisions,
+        orderRevision: await orderRevision(c, key),
+        operationalTotals: {
+          receivedValue: total(
+            documents
+              .filter((d) => d.is_active && d.kind === "receipt")
+              .map((d) => ({ subtotal: d.total })),
+          ),
+          invoicedValue: total(
+            documents
+              .filter((d) => d.is_active && d.kind === "invoice")
+              .map((d) => ({ subtotal: d.total })),
+          ),
+        },
       };
     });
     res.json(result);

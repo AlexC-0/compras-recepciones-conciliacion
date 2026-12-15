@@ -38,7 +38,8 @@ type Action = {
 };
 export type PriceDecision = {
   invoiceLineId: string;
-  state: "no_difference" | "pending" | "accepted" | "review_required";
+  state:
+    "no_difference" | "pending" | "accepted" | "review_required" | "annulled";
   decisionVersion: number;
   supportRevision: string;
   current: Snapshot;
@@ -52,7 +53,16 @@ export type PriceDecision = {
     reference: string;
   }[];
 };
+const changeLabels: Record<string, string> = {
+  receipt: "Recepción",
+  invoice: "Factura",
+  annulled_receipt: "Anulación de recepción",
+  annulled_invoice: "Anulación de factura",
+  substituted_receipt: "Recepción sustituta",
+  substituted_invoice: "Factura sustituta",
+};
 const labels = {
+  annulled: "Factura anulada · historial sin efecto operativo",
   no_difference: "Sin diferencia",
   pending: "Diferencia pendiente de justificar",
   accepted: "Diferencia aceptada con justificación",
@@ -181,6 +191,13 @@ export function PriceDecisions({
               Ver documentos de origen
             </button>
           </div>
+          {decision.state === "annulled" && (
+            <p className="notice">
+              La factura original y sus fotografías permanecen consultables. Sus
+              aceptaciones no tienen efecto en la conciliación activa y no se
+              permiten nuevas aceptaciones ni reaperturas.
+            </p>
+          )}
           <h3>Información actual</h3>
           <Photograph value={decision.current} />
           {decision.latest && (
@@ -208,9 +225,8 @@ export function PriceDecisions({
                 {decision.changesSinceAcceptance.map((c) => (
                   <li key={c.revision}>
                     Revisión {c.revision}:{" "}
-                    {c.change_kind === "receipt" ? "recepción" : "factura"}{" "}
-                    {c.reference},{" "}
-                    {new Date(c.occurred_at).toLocaleString("es-ES")}.
+                    {changeLabels[c.change_kind] ?? c.change_kind} {c.reference}
+                    , {new Date(c.occurred_at).toLocaleString("es-ES")}.
                   </li>
                 ))}
               </ul>
@@ -221,7 +237,8 @@ export function PriceDecisions({
             </div>
           )}
           {user.role === "administracion" &&
-            decision.state !== "no_difference" && (
+            decision.state !== "no_difference" &&
+            decision.state !== "annulled" && (
               <>
                 <div className="actions">
                   {decision.state !== "accepted" && (

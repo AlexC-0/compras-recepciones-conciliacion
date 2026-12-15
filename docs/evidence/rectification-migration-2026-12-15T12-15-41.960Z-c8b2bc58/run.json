@@ -1,0 +1,173 @@
+{
+  "recordedAt": "2026-12-15T12:15:44.731Z",
+  "command": "node scripts/check-rectifications-migration.mjs",
+  "databases": [
+    {
+      "identity": {
+        "db": "compras_dev",
+        "role": "compras_owner",
+        "owner": "compras_owner",
+        "host": "127.0.0.1",
+        "port": 55473,
+        "marker": "compras-recepciones-conciliacion",
+        "purpose": "development"
+      },
+      "alreadyApplied": true,
+      "before": {
+        "document_annulments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "document_lines": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "document_substitutions": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "events": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "identity": {
+          "count": 1,
+          "sha256": "75d6e4e9180a47fc08c944befb3ae8491fe26ebcfb9e44413c6023f98ee7e366"
+        },
+        "migrations": {
+          "count": 5,
+          "sha256": "dc12b794219e3ec7f3b6c07c1fbcea18fd35c8f44a086aa7803286193f80cc79"
+        },
+        "order_lines": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "orders": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "price_decision_actions": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "products": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "receipts": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "sessions": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suppliers": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "support_changes": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "users": {
+          "count": 3,
+          "sha256": "854529603d8159f76ff82ddd564ebb4e785e41c4a129aa6e6c4392322c2f48e2"
+        }
+      },
+      "existingRowsPreserved": true,
+      "runsVerified": 2
+    },
+    {
+      "identity": {
+        "db": "compras_test",
+        "role": "compras_owner",
+        "owner": "compras_owner",
+        "host": "127.0.0.1",
+        "port": 55473,
+        "marker": "compras-recepciones-conciliacion",
+        "purpose": "test"
+      },
+      "alreadyApplied": true,
+      "before": {
+        "document_annulments": {
+          "count": 128,
+          "sha256": "9b115ac89b9aff765503dbb1cf7e7ab5d6483aab3273ccbae0ab084ac303f104"
+        },
+        "document_lines": {
+          "count": 822,
+          "sha256": "4f00e8ad837350b9056234e25c0010b3d077912302d9281696c527ba8a3e14f0"
+        },
+        "document_substitutions": {
+          "count": 57,
+          "sha256": "8cba37748b0fa29553780056485cb017c0974155aaa6b615e12472df95096298"
+        },
+        "documents": {
+          "count": 819,
+          "sha256": "f73577e92d457cd73d0b1bd9f554a58ba8839426fb3066a30e240e479a020323"
+        },
+        "events": {
+          "count": 2447,
+          "sha256": "ef7e9c6eda30607707c35366646aa3f3faa31ca5d8528f828548ddf8fccfaae7"
+        },
+        "identity": {
+          "count": 1,
+          "sha256": "b3ffeb169f2dfefce5e53c5310b184ed6b9ed5c9f8225b5cc4df4b6b473d3803"
+        },
+        "migrations": {
+          "count": 5,
+          "sha256": "dc12b794219e3ec7f3b6c07c1fbcea18fd35c8f44a086aa7803286193f80cc79"
+        },
+        "order_lines": {
+          "count": 456,
+          "sha256": "74182d4d23738907a1a9f25ba71cb195e7e11ae08c3db4f30c7f803d79d9bb5a"
+        },
+        "orders": {
+          "count": 422,
+          "sha256": "e7419e01849a627a169d929103c430b9d50068992c6fdc5c7bc6d40d44417cf7"
+        },
+        "price_decision_actions": {
+          "count": 131,
+          "sha256": "1dbb2e7d333db81a9515b7cc15cae9b2915963f738d1373264de719e7601a758"
+        },
+        "products": {
+          "count": 285,
+          "sha256": "e9d214d42b28aed18dc6a1ea78111f2b03d62cb74671f3e2b89871acec2751cd"
+        },
+        "receipts": {
+          "count": 2447,
+          "sha256": "9a6553cc497591bd1014cda0a2d87673ba3ec225cd91574f3a78afa38377aa0c"
+        },
+        "sessions": {
+          "count": 93,
+          "sha256": "f09e9a5c91b057722ae00bc1c459739ead434ffd1680a2916fc155100fe344cb"
+        },
+        "suppliers": {
+          "count": 252,
+          "sha256": "9c2330ddbf920a9211b4b4ff2986370a7e2f1316d9941afff24210fc3586d0db"
+        },
+        "support_changes": {
+          "count": 953,
+          "sha256": "96407342a341061533c62dc35f2bb4c92f1d55ee79a6ca2b14e7140d5a7312df"
+        },
+        "users": {
+          "count": 3,
+          "sha256": "5da86ce9b79bb70ab750f539cb391c0bff4db88648bc1a36d8088468470000c5"
+        }
+      },
+      "existingRowsPreserved": true,
+      "runsVerified": 2
+    }
+  ],
+  "outputs": [
+    "Migración e identidad comprobadas: compras_dev\nMigración e identidad comprobadas: compras_test\n",
+    "Migración e identidad comprobadas: compras_dev\nMigración e identidad comprobadas: compras_test\n"
+  ],
+  "privatePath": ".local/rectification-preservation-2026-12-15T12-15-41.960Z-c8b2bc58.json",
+  "sqlSha256": "6ecd981b33c2e4ab8fcee946b33209ff24fcb890d77e15dcf2c35f6642af4547",
+  "newSqlLfWithoutBom": true
+}

@@ -1,10 +1,10 @@
 # Compras, recepciones y conciliación
 
-Aplicación local para preparar pedidos, registrar recepciones parciales y facturas ficticias, conciliar cada línea y justificar diferencias de precio. React y TypeScript, API Express y PostgreSQL real. Moneda única EUR; las facturas no tienen validez fiscal.
+Aplicación local para preparar pedidos, registrar recepciones parciales y facturas ficticias, conciliar cada línea, justificar diferencias de precio y rectificar documentos mediante anulación y sustituto. React y TypeScript, API Express y PostgreSQL real. Moneda única EUR; las facturas no tienen validez fiscal.
 
 ## Requisitos comprobados
 
-Windows 10 Home x64 (10.0.19045), Node.js 24.13.0, npm 11.6.2 y Git 2.56.1. El archivo de bloqueo conserva las versiones instaladas. No se modificaron dependencias para incorporar las justificaciones.
+Windows 10 Home x64 (10.0.19045), Node.js 24.13.0, npm 11.6.2 y Git 2.56.1. El archivo de bloqueo conserva las versiones instaladas. No se modificaron dependencias para incorporar las justificaciones y rectificaciones.
 
 La preparación incluida instala binarios PostgreSQL 18.7 para Windows x64 mediante `embedded-postgres@18.7.0-beta.19`. El sufijo beta corresponde al empaquetador; el servidor comprobado informa PostgreSQL 18.7. Docker no es necesario. Otras plataformas requieren adaptar el localizador de binarios de `scripts/local-db.mjs` y comprobarlas; no se declaran verificadas.
 
@@ -46,22 +46,39 @@ Los estados distinguen sin diferencia, pendiente, aceptada y aceptación que req
 
 Una recepción o factura nueva cambia el sustento solo de las líneas que afecta. Las aceptaciones anteriores de esas líneas requieren revisión; su fotografía se conserva. La versión de decisión aumenta con cada actuación y la revisión del sustento con cada cambio documental: son controles independientes. Un replay conserva el resultado original y no añade actuaciones; la pantalla consulta después el estado actual. Ante un conflicto conserva el intento y exige preparar conscientemente una decisión con la información vigente.
 
+## Rectificaciones documentales
+
+Recepción anula recepciones y registra sus sustitutos; Administración hace lo mismo exclusivamente con facturas ficticias. Compras consulta documentos, cadenas, saldos e historial, sin controles de rectificación.
+
+La anulación es íntegra, irreversible y única por documento. Exige motivo recortado de 1 a 1000 caracteres y conserva cabecera, líneas, cantidades, precios, importes y referencia. Actor autenticado, instante del servidor e identificador de operación quedan registrados en una estructura inmutable. No es una devolución física ni una compensación con cantidades negativas.
+
+La vista active_documents define un documento activo por ausencia de anulación. Solo los activos contribuyen a recibido y facturado netos, disponibilidad, acumulados económicos, conciliación y fotografías actuales. Los anulados siguen visibles con sus importes históricos. Anular una recepción puede dejar facturas pendientes de recepción; anular una factura libera cantidad facturable sin alterar recepciones.
+
+El sustituto es un nuevo documento del mismo proveedor, pedido y tipo, con referencia nueva y líneas válidas del pedido. Solo parte de un original ya anulado y sin sustituto directo. PostgreSQL protege relaciones, unicidad y ausencia de ciclos. Un sustituto también puede anularse y sustituirse, manteniendo una cadena sin bifurcaciones. La referencia original sigue reservada. Un fallo al registrar sustituto no reactiva el original.
+
+Ambos pasos son explícitos y separados; no hay modalidad combinada. La interfaz muestra el estado intermedio sin sustituto y permite navegar a anterior y siguiente. La versión documental es 0 para activo, 1 para anulado sin sustituto y 2 para sustituido. La revisión operativa es el recuento creciente de cambios de sustento del pedido; ambos valores se comparan bajo cabecera bloqueada antes de actuar. Una consulta obsoleta devuelve 409 y requiere preparación consciente con datos vigentes.
+
+Cada anulación cambia una vez el sustento de sus líneas; cada sustituto registra su propio cambio sobre sus líneas. Un documento rechazado o un replay no lo cambia. Los textos distinguen altas, anulaciones y sustituciones. Las aceptaciones activas de facturas de una línea afectada requieren revisión; otras líneas conservan su revisión.
+
+Una factura anulada conserva todas sus diferencias y fotografías históricas sin decisiones operativas y sin nuevas aceptaciones o reaperturas. Su sustituto comienza con diferencias propias y sin aceptaciones heredadas. Se conserva el acuerdo original y la separación de cantidades, precios y decisiones.
+
 ## Comprobaciones
 
 ```powershell
 npm run build
 npm run evidence
 node scripts/check-migrations.mjs
+node scripts/check-rectifications-migration.mjs
 ```
 
-`build` incluye tipos. `evidence` ejecuta 52 pruebas con PostgreSQL real, incluidas las 27 anteriores, y crea una ruta nueva en `docs/evidence`. `npm run test:integration` ejecuta la misma batería sin guardar su salida. Antes de probar se verifican nombre de base, propietario, rol, servidor, puerto, marcador y propósito. No se vacían bases; los ejemplos usan referencias ficticias únicas. `check-migrations` contrasta las representaciones históricas, reejecuta migraciones dos veces y conserva recuentos y SHA-256 públicos; las instantáneas con datos permanecen solo en `.local` ignorado.
+`build` incluye tipos. `evidence` ejecuta 85 pruebas con PostgreSQL real, incluidas las 52 anteriores, y crea una ruta nueva en `docs/evidence`. `npm run test:integration` ejecuta la misma batería sin guardar su salida. Antes de probar se verifican nombre de base, propietario, rol, servidor, puerto, marcador y propósito. No se vacían bases; los ejemplos usan referencias ficticias únicas. `check-migrations` contrasta las representaciones históricas, reejecuta migraciones dos veces y conserva recuentos y SHA-256 públicos; las instantáneas con datos permanecen solo en `.local` ignorado.
 
-La interfaz se comprobó en Chrome 158 conectado mediante extensión, con los tres perfiles y anchos 1440, 768 y 375. `docs/DEMO.md` describe el recorrido. Existe además `npm run test:ui`, que exige `COMPRAS_CDP_URL` de un Chrome ya autorizado y una única pestaña en http://127.0.0.1:3194, con `node scripts/ui-server.mjs` ejecutándose. Reutiliza los pasos de justificaciones de `tests/price-decisions-ui.mjs`; no abre otro navegador ni cierra el compartido. Esta variante CDP no se ejecutó: el recorrido real utilizó la conexión mediante extensión.
+La interfaz se comprobó en Chrome 158 conectado mediante extensión, con los tres perfiles y anchos 1440, 768 y 375. `docs/DEMO.md` describe el recorrido. Existe además `npm run test:ui`, que exige `COMPRAS_CDP_URL` de un Chrome ya autorizado y una única pestaña en http://127.0.0.1:3194, con `node scripts/ui-server.mjs` ejecutándose. Reutiliza los pasos de justificaciones y de rectificaciones de `tests/price-decisions-ui.mjs` y `tests/document-rectifications-ui.mjs`; no abre otro navegador ni cierra el compartido. Esta variante CDP no se ejecutó: el recorrido real utilizó la conexión mediante extensión.
 
 ## Acceso y límites
 
-Compras mantiene proveedores, referencias y borradores y confirma pedidos. Recepción registra recepciones. Administración registra facturas ficticias y decisiones de precio. Los tres consultan pedidos confirmados, documentos, actividad y conciliación. Los borradores solo son visibles a Compras. La API verifica permisos en cada operación y antes del replay idempotente.
+Compras mantiene proveedores, referencias y borradores y confirma pedidos. Recepción registra y rectifica recepciones. Administración registra y rectifica facturas ficticias y gestiona decisiones de precio. Los tres consultan pedidos confirmados, documentos, actividad y conciliación. Los borradores solo son visibles a Compras. La API verifica permisos en cada operación y antes del replay idempotente.
 
 Sesiones persistidas en PostgreSQL, cookies HttpOnly y SameSite=Strict, vencimiento de ocho horas, hash scrypt, límite de intentos y comprobación de origen/cabecera y token CSRF. En HTTP local se utiliza `COMPRAS_SECURE_COOKIE=false`. HTTPS o `NODE_ENV=production` exigen cookie Secure. El despliegue externo queda fuera del alcance local.
 
-La V1 sigue abierta: quedan anulaciones y sustitutos trazables, cancelación y cierre de pedidos, mantenimiento adicional, respaldo, restauración y aceptación desde instalación limpia. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
+La V1 sigue abierta: quedan cancelación y cierre de pedidos, mantenimiento adicional, respaldo, restauración y aceptación desde instalación limpia. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
