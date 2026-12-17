@@ -1,3 +1,4 @@
+import { CatalogueMaintenance } from "./CatalogueMaintenance.tsx";
 import React, { useEffect, useRef, useState } from "react";
 import type { ReactNode, FormEvent } from "react";
 import { createRoot } from "react-dom/client";
@@ -17,10 +18,13 @@ import { Documents } from "./Documents.tsx";
 import type { DocumentRecord } from "./Documents.tsx";
 import { Lifecycle, orderStatusLabels } from "./Lifecycle.tsx";
 import type { OrderLifecycle } from "./Lifecycle.tsx";
-type Supplier = { id: string; name: string };
+type Supplier = { id: string; name: string; active: boolean; version: number };
 type Product = {
   id: string;
   supplier_id: string;
+  active: boolean;
+  version: number;
+  available: boolean;
   code: string;
   description: string;
   unit: string;
@@ -67,6 +71,7 @@ type Balance = {
   prices: Price[];
 };
 type OrderPage = {
+  suppliers: { id: string; name: string }[];
   items: Summary[];
   total: number;
   page: number;
@@ -74,6 +79,12 @@ type OrderPage = {
   totalPages: number;
 };
 type Detail = Summary & {
+  catalogue: null | {
+    stale: boolean;
+    available: boolean;
+    saved: { supplier: number; products: Record<string, number> };
+    versions: { supplier: number; products: Record<string, number> };
+  };
   lifecycle: OrderLifecycle;
   supplier_id: string;
   lines: Line[];
@@ -198,6 +209,11 @@ function Catalog({
         </div>
         <span className="badge">Compras</span>
       </div>
+      <CatalogueMaintenance
+        user={user}
+        suppliers={suppliers}
+        onChange={refresh}
+      />
       <div className="split">
         <section>
           <h2>Nuevo proveedor</h2>
@@ -217,12 +233,6 @@ function Catalog({
               onChange={setName}
             />
           </Operation>
-          <h2>Proveedores disponibles</h2>
-          <ul className="catalog-list">
-            {suppliers.map((s) => (
-              <li key={s.id}>{s.name}</li>
-            ))}
-          </ul>
         </section>
         <section>
           <h2>Nueva referencia</h2>
@@ -263,18 +273,6 @@ function Catalog({
               onChange={setDescription}
             />
           </Operation>
-          <h2>Referencias disponibles</h2>
-          <ul className="catalog-list">
-            {products.map((p) => (
-              <li key={p.id}>
-                <strong>{p.code}</strong> {p.description}{" "}
-                <small>
-                  {p.unit} ·{" "}
-                  {suppliers.find((s) => s.id === p.supplier_id)?.name}
-                </small>
-              </li>
-            ))}
-          </ul>
         </section>
       </div>
     </>
@@ -304,29 +302,114 @@ function OrderEditor({
           }))
         : [{ productId: "", quantity: "", price: "" }],
     );
+  const [catalogSuppliers, setCatalogSuppliers] = useState(suppliers),
+    [catalogProducts, setCatalogProducts] = useState(products),
+    [baseVersion, setBaseVersion] = useState(order?.version),
+    [consultError, setConsultError] = useState<unknown>(null);
+  async function consultCatalogue() {
+    try {
+      const [s, p] = await Promise.all([
+        api<Supplier[]>("/suppliers"),
+        api<Product[]>("/products"),
+      ]);
+      setCatalogSuppliers(s);
+      setCatalogProducts(p);
+      setConsultError(null);
+    } catch (e) {
+      setConsultError(e);
+    }
+  }
   const data = {
     supplierId: supplier,
     lines,
-    ...(order ? { version: order.version } : {}),
+    catalogue: {
+      supplier: catalogSuppliers.find((s) => s.id === supplier)?.version ?? 0,
+      products: Object.fromEntries(
+        lines
+          .filter((l) => l.productId)
+          .map((l) => [
+            l.productId,
+            catalogProducts.find((p) => p.id === l.productId)?.version ?? 0,
+          ]),
+      ),
+    },
+    ...(order ? { version: baseVersion } : {}),
   };
-  const available = products.filter((p) => p.supplier_id === supplier);
+  const available = catalogProducts.filter(
+    (p) =>
+      p.supplier_id === supplier &&
+      (p.available || lines.some((l) => l.productId === p.id)),
+  );
   function change(i: number, key: keyof DraftLine, value: string) {
     setLines((ls) => ls.map((l, n) => (n === i ? { ...l, [key]: value } : l)));
   }
   return (
     <section>
       <h2>{order ? "Editar borrador" : "Nuevo pedido"}</h2>
+      {order && (
+        <div>
+          <p>
+            Fotografía guardada: {order.supplier_name} · versión {order.version}
+            . Versión de edición preparada: {baseVersion}.
+          </p>
+          <ul>
+            {order.lines.map((l) => (
+              <li key={l.id}>
+                {l.code} · {l.description} ({l.unit}) · cantidad {l.quantity} ·
+                precio {l.price} EUR
+              </li>
+            ))}
+          </ul>
+          {order.version !== baseVersion && (
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => {
+                setBaseVersion(order.version);
+                setSupplier(order.supplier_id);
+                setLines(
+                  order.lines.map((l) => ({
+                    productId: l.product_id,
+                    quantity: l.quantity,
+                    price: l.price,
+                  })),
+                );
+              }}
+            >
+              Preparar nueva edición desde el borrador consultado
+            </button>
+          )}
+        </div>
+      )}
       <p className="muted">
         EUR · Cantidades con hasta 3 decimales · Precios con hasta 4 decimales.
         Usa punto decimal.
       </p>
+      {order?.catalogue?.stale && (
+        <p role="alert">
+          El catálogo cambió desde el guardado. Consulta los valores actuales,
+          compara con el acuerdo mostrado y guarda expresamente el borrador
+          antes de confirmar.
+        </p>
+      )}
+      <ErrorView error={consultError} />
+      <button
+        type="button"
+        className="secondary"
+        onClick={() => void consultCatalogue()}
+      >
+        Consultar valores actuales del catálogo
+      </button>
       <Operation
         label={order ? "Guardar borrador" : "Crear borrador"}
         path={order ? `/orders/${order.id}` : "/orders"}
         method={order ? "PUT" : "POST"}
         data={data}
         user={user}
-        onDone={onDone}
+        onDone={async (r) => {
+          if (baseVersion !== undefined) setBaseVersion(baseVersion + 1);
+          await onDone(r);
+        }}
       >
         <label>
           Proveedor
@@ -341,8 +424,9 @@ function OrderEditor({
           >
             <option value="">Selecciona proveedor</option>
             {suppliers.map((s) => (
-              <option key={s.id} value={s.id}>
+              <option key={s.id} value={s.id} disabled={!s.active}>
                 {s.name}
+                {!s.active ? " · Inactivo" : ""}
               </option>
             ))}
           </select>
@@ -359,8 +443,9 @@ function OrderEditor({
               >
                 <option value="">Selecciona referencia</option>
                 {available.map((p) => (
-                  <option key={p.id} value={p.id}>
+                  <option key={p.id} value={p.id} disabled={!p.available}>
                     {p.code} · {p.description} ({p.unit})
+                    {!p.available ? " · No disponible" : ""}
                   </option>
                 ))}
               </select>
@@ -583,7 +668,6 @@ function OrderDetail({
       {order.status === "draft" && user.role === "compras" ? (
         <>
           <OrderEditor
-            key={order.version}
             user={user}
             suppliers={suppliers}
             products={products}
@@ -854,6 +938,12 @@ function Workspace({
     [detail, setDetail] = useState<Detail | null>(null),
     [error, setError] = useState<unknown>(null),
     [loading, setLoading] = useState(false);
+  const [supplierFilter, setSupplierFilter] = useState(""),
+    [search, setSearch] = useState(""),
+    [situation, setSituation] = useState("all"),
+    [supplierOptions, setSupplierOptions] = useState<
+      { id: string; name: string }[]
+    >([]);
   const [statusFilter, setStatusFilter] = useState("all"),
     [page, setPage] = useState(1),
     [pageInput, setPageInput] = useState("1");
@@ -865,7 +955,15 @@ function Workspace({
     try {
       const [o, s, p] = await Promise.all([
         api<OrderPage>(
-          `/orders?status=${statusFilter}&page=${page}&pageSize=20`,
+          "/orders?" +
+            new URLSearchParams({
+              status: statusFilter,
+              page: String(page),
+              pageSize: "20",
+              q: search,
+              situation,
+              ...(supplierFilter ? { supplierId: supplierFilter } : {}),
+            }),
         ),
         user.role === "compras"
           ? api<Supplier[]>("/suppliers")
@@ -880,6 +978,7 @@ function Workspace({
           return;
         }
         setOrders(o.items);
+        setSupplierOptions(o.suppliers);
         setPageInfo({ total: o.total, totalPages: o.totalPages });
         setSuppliers(s);
         setProducts(p);
@@ -913,7 +1012,7 @@ function Workspace({
     return () => {
       generation.current++;
     };
-  }, [statusFilter, page]);
+  }, [statusFilter, page, supplierFilter, search, situation]);
   useEffect(() => setPageInput(String(page)), [page]);
   return (
     <div className="app-shell">
@@ -1029,6 +1128,65 @@ function Workspace({
                 </div>
                 <div className="order-list-controls">
                   <label>
+                    Buscar pedido o proveedor
+                    <input
+                      value={search}
+                      maxLength={160}
+                      onChange={(e) => {
+                        setSearch(e.target.value);
+                        setPage(1);
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Proveedor del pedido
+                    <select
+                      aria-label="Proveedor del pedido"
+                      value={supplierFilter}
+                      onChange={(e) => {
+                        setSupplierFilter(e.target.value);
+                        setPage(1);
+                      }}
+                    >
+                      <option value="">
+                        Todos los proveedores autorizados
+                      </option>
+                      {supplierOptions.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Situación operativa
+                    <select
+                      aria-label="Situación operativa"
+                      value={situation}
+                      onChange={(e) => {
+                        setSituation(e.target.value);
+                        setPage(1);
+                      }}
+                    >
+                      <option value="all">Todas</option>
+                      <option value="pending_receipt">
+                        Pendiente de recibir
+                      </option>
+                      <option value="pending_invoice">
+                        Pendiente de facturar
+                      </option>
+                      <option value="invoiced_unreceived">
+                        Facturado pendiente de recepción
+                      </option>
+                      <option value="pending_price">
+                        Diferencias pendientes de justificar o revisar
+                      </option>
+                      <option value="ready_to_close">
+                        Preparado para cerrar
+                      </option>
+                    </select>
+                  </label>
+                  <label>
                     Estado del pedido
                     <select
                       aria-label="Estado del pedido"
@@ -1099,11 +1257,11 @@ function Workspace({
                 </div>
                 {orders.length === 0 ? (
                   <div className="empty">
-                    <h3>Todavía no hay pedidos visibles</h3>
+                    <h3>No hay pedidos con estos filtros</h3>
                     <p>
                       {user.role === "compras"
-                        ? "Crea un proveedor y una referencia para preparar el primer pedido."
-                        : "Los pedidos estarán disponibles después de su confirmación por Compras."}
+                        ? "Revisa proveedor, búsqueda, estado y situación. Si aún no hay pedidos, crea un proveedor y una referencia para prepararlos."
+                        : "Revisa los filtros. Solo se muestran pedidos que llegaron a confirmarse por Compras."}
                     </p>
                   </div>
                 ) : (

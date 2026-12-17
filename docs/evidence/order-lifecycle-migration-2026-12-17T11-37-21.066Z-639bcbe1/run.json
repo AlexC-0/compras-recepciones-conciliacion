@@ -1,0 +1,197 @@
+{
+  "recordedAt": "2026-12-17T11:37:25.134Z",
+  "command": "node scripts/check-order-lifecycle-migration.mjs",
+  "databases": [
+    {
+      "identity": {
+        "db": "compras_dev",
+        "role": "compras_owner",
+        "owner": "compras_owner",
+        "host": "127.0.0.1",
+        "port": 55473,
+        "marker": "compras-recepciones-conciliacion",
+        "purpose": "development"
+      },
+      "alreadyApplied": true,
+      "before": {
+        "catalogue_changes": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "document_annulments": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "document_lines": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "document_substitutions": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "documents": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "draft_catalogue": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "events": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "identity": {
+          "count": 1,
+          "sha256": "75d6e4e9180a47fc08c944befb3ae8491fe26ebcfb9e44413c6023f98ee7e366"
+        },
+        "migrations": {
+          "count": 8,
+          "sha256": "1d76d042eba17807fb53ffcf03205d6efdb33559cfd970e5d0562b64aa3cef9e"
+        },
+        "order_lines": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "order_transitions": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "orders": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "price_decision_actions": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "products": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "receipts": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "sessions": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "suppliers": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "support_changes": {
+          "count": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "users": {
+          "count": 3,
+          "sha256": "854529603d8159f76ff82ddd564ebb4e785e41c4a129aa6e6c4392322c2f48e2"
+        }
+      },
+      "existingRowsPreserved": true,
+      "runsVerified": 2
+    },
+    {
+      "identity": {
+        "db": "compras_test",
+        "role": "compras_owner",
+        "owner": "compras_owner",
+        "host": "127.0.0.1",
+        "port": 55473,
+        "marker": "compras-recepciones-conciliacion",
+        "purpose": "test"
+      },
+      "alreadyApplied": true,
+      "before": {
+        "catalogue_changes": {
+          "count": 120,
+          "sha256": "60f412ac2914c9ffb2df0f0f31cb98c7421c4f78c5698a43d077cc8c9f8c77b7"
+        },
+        "document_annulments": {
+          "count": 356,
+          "sha256": "d0286133c46dde5e7d8d48ba63001e85c99caa63e63e95a00d13ece531bb66db"
+        },
+        "document_lines": {
+          "count": 2126,
+          "sha256": "bc038beb8b3e1dffe6f136844856ffefb8906c4ec8304fdc98450886a068d24e"
+        },
+        "document_substitutions": {
+          "count": 154,
+          "sha256": "c23ce7df06a5d7b57069cb2978d78898308ecb760ecc948c7d245762f9e28826"
+        },
+        "documents": {
+          "count": 2119,
+          "sha256": "2a547462ab7fffea3fb9f140f116a820bac342d74a7044b3c01f642236305508"
+        },
+        "draft_catalogue": {
+          "count": 900,
+          "sha256": "cd4f4c2fbfdd48f955f8a29b41e3cd1c36ad2584f9eca1e29f24ab50c748e87b"
+        },
+        "events": {
+          "count": 8794,
+          "sha256": "fb76585b52220e20c10da8be0fb290c9681ccaaf9a2a307de7ce9d73a8bcf088"
+        },
+        "identity": {
+          "count": 1,
+          "sha256": "b3ffeb169f2dfefce5e53c5310b184ed6b9ed5c9f8225b5cc4df4b6b473d3803"
+        },
+        "migrations": {
+          "count": 8,
+          "sha256": "1d76d042eba17807fb53ffcf03205d6efdb33559cfd970e5d0562b64aa3cef9e"
+        },
+        "order_lines": {
+          "count": 2078,
+          "sha256": "dcffab2765caa53876a64264c1454f313e5302c9e7b337901ccf49adc63fbb55"
+        },
+        "order_transitions": {
+          "count": 156,
+          "sha256": "affd7fbd7a97bdbde52873c86357d529c54f462be710ec69e60d9fc2d88e74d2"
+        },
+        "orders": {
+          "count": 2013,
+          "sha256": "d9a83efcb36cd0a2a26356875e08e3089176fd6506c555e3aec079116561e84f"
+        },
+        "price_decision_actions": {
+          "count": 341,
+          "sha256": "6fce25ff99bd3c5dd59845651bf9c3742d7f505bb2789975f2d9c95ce7094660"
+        },
+        "products": {
+          "count": 961,
+          "sha256": "ef8ed7f8853e87ba2932e8ccb9bbeab9ea931ad302f02a4eab12cf0b27f0aa73"
+        },
+        "receipts": {
+          "count": 8794,
+          "sha256": "b0342b1271e7fd0bf5ca667eeeb3df602b0feb55f0595c18c996ae67bf2ab73e"
+        },
+        "sessions": {
+          "count": 232,
+          "sha256": "c034126ca1e1e774a9c63b8abea069ed169056bb743722ea12ffee1e88047713"
+        },
+        "suppliers": {
+          "count": 888,
+          "sha256": "d28c4da9c9e6f5c8613783f6f2e23ece642e80fb28d052dc49a01775c6b8278b"
+        },
+        "support_changes": {
+          "count": 2489,
+          "sha256": "84976523da90ed259398cff91536fa548d9f67d7110d2a209e01696d1a750272"
+        },
+        "users": {
+          "count": 3,
+          "sha256": "5da86ce9b79bb70ab750f539cb391c0bff4db88648bc1a36d8088468470000c5"
+        }
+      },
+      "existingRowsPreserved": true,
+      "runsVerified": 2
+    }
+  ],
+  "outputs": [
+    "Migración e identidad comprobadas: compras_dev\nMigración e identidad comprobadas: compras_test\n",
+    "Migración e identidad comprobadas: compras_dev\nMigración e identidad comprobadas: compras_test\n"
+  ],
+  "privatePath": ".local/order-lifecycle-preservation-2026-12-17T11-37-21.066Z-639bcbe1.json",
+  "sqlSha256": "c756498b164b725874aa5236a63babfa3bc1b7fe16c186f77a576f53d5a90b3a",
+  "newSqlLfWithoutBom": true
+}

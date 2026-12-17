@@ -15,6 +15,10 @@ let server: Server,
   base = "",
   failBeforeCommit = false;
 export let purchasing: Actor, receiving: Actor, administration: Actor;
+let commitHook: (() => Promise<void>) | null = null;
+export const setCommitHook = (hook: (() => Promise<void>) | null) => {
+  commitHook = hook;
+};
 export const setFailure = (value: boolean) => {
   failBeforeCommit = value;
 };
@@ -244,6 +248,7 @@ before(async () => {
     origin,
     loginLimit: 200,
     beforeCommit: async (c) => {
+      if (commitHook) await commitHook();
       if (failBeforeCommit) await c.query("SELECT 1/0");
     },
   }).listen(0, "127.0.0.1");

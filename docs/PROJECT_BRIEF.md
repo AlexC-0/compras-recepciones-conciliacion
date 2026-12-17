@@ -83,6 +83,24 @@ El listado filtra en servidor por estado y pagina con orden estable. GET /api/or
 
 ## Evolución pendiente de V1
 
-Mantenimiento operativo y navegación restantes; respaldo, restauración, persistencia y aceptación desde instalación limpia.
+Recorrido físico de teclado visible, respaldo, restauración, persistencia tras reinicios e instalación limpia; después, aceptación final. Mantenimiento del catálogo y filtros operativos implementados.
 
 Las rectificaciones conservan originales y referencias. No incorporan pagos, abonos fiscales, contabilidad ni devoluciones físicas. La implementación actual no constituye el cierre de V1.
+
+## Catálogo y consulta operativa
+
+Compras busca y mantiene proveedores y referencias desde Proveedores y referencias. Puede modificar el nombre del proveedor o la descripción y desactivar o reactivar cada identidad. Proveedor de pertenencia, código y unidad permanecen estables; una corrección identificativa requiere otra referencia. No hay eliminación ni precios de catálogo. Los códigos de referencias inactivas siguen reservados.
+
+La actividad propia de cada referencia se conserva al desactivar o reactivar su proveedor. Su disponibilidad efectiva exige ambas marcas activas. La API y los selectores de nuevos pedidos comprueban esa condición. Un pedido confirmado continúa con sus fotografías originales aunque el catálogo esté inactivo; el mantenimiento no altera cantidades, precios, moneda, documentos, sustento, aceptaciones ni cierres.
+
+Cada elemento tiene su versión. Los cambios comparan la versión esperada, incrementan una vez y registran valores anteriores/posteriores, actor, instante del servidor y operación en catalogue_changes inmutable, junto al evento y recibo idempotente. El formulario mantiene cuerpo, destino y clave tras errores o respuesta perdida. Consultar no sustituye el intento: Preparar nueva decisión adopta los valores consultados, y el descarte de un intento pendiente es explícito.
+
+Los borradores conservan las versiones del catálogo en draft_catalogue, independientes de orders.version. Si cambia un nombre, descripción o actividad, la confirmación exige consultar, revisar y guardar expresamente. La pantalla muestra la fotografía guardada y los valores actuales de los selectores. La interfaz envía catalogue con versiones de proveedor y referencias; se conserva como campo opcional para consumidores anteriores. La comprobación de versiones guardadas al confirmar es obligatoria para todos los consumidores.
+
+El listado combina proveedor, búsqueda literal por número/nombre del acuerdo, estado y situación. Las situaciones pendientes usan documentos activos: pendiente de recibir, pendiente de facturar, facturado pendiente de recepción, diferencias sin aceptación vigente y preparado para cerrar. Solo se aplican a confirmados operativos. order_work comparte la preparación del cierre con la validación real y el detalle; se conservan closing_quantities y closing_prices como fuentes de cantidades y precios.
+
+La autorización SQL precede a opciones, recuentos y páginas. Los proveedores del filtro proceden exclusivamente de pedidos autorizados y muestran su nombre acordado más reciente; Recepción y Administración no reciben el catálogo completo. Orden estable por número/identificador descendentes, página ajustada al último resultado disponible, retorno con contexto y descarte de respuestas tardías.
+
+GET /api/orders añade supplierId opcional, q hasta 160 caracteres y situation=all|pending_receipt|pending_invoice|invoiced_unreceived|pending_price|ready_to_close. Conserva status, page y pageSize y añade suppliers al resultado. GET /api/suppliers y /api/products conservan los arrays completos para consumidores existentes; con paged=1 devuelven items/total/page/totalPages/pageSize, admiten q y activity=all|active|inactive|available, y products también supplierId. No existe un corte silencioso. PUT /api/suppliers/:id admite version y name/active; PUT /api/products/:id, version y description/active. GET de cada identidad seguido de /history consulta todo su historial de mantenimiento, solo para Compras.
+
+Migraciones nuevas 007 y 008: actividad/versiones, historial, versiones de borradores y criterio operativo compartido; corrección posterior de la protección de identidad con ramas SQL separadas por tipo. Las migraciones ya aplicadas, incluidas 007 y sus huellas, permanecen intactas. No se modifican 001–006 ni la compatibilidad acotada de 001/002.

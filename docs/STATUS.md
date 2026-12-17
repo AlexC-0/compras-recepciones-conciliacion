@@ -1,69 +1,71 @@
-# Estado técnico
+﻿# Estado técnico
 
 ## Base publicada y cambios locales
 
-Raíz comprobada: `C:/Users/kaosk/source/repos/compras-recepciones-conciliacion`. Rama `main`, HEAD `43e92922fccb1aa46a1cfb63fa4a9b824921d7b7`, remoto `origin` en https://github.com/AlexC-0/compras-recepciones-conciliacion.git. La consulta de main remoto devolvió ese mismo commit el 15 de diciembre de 2026. El árbol estaba limpio al comenzar, sin commits posteriores al candidato indicado.
+Raíz: C:/Users/kaosk/source/repos/compras-recepciones-conciliacion. Rama main. HEAD y main remoto comprobados el 17 de diciembre de 2026: 3417ddcf50ac14bff4f00acabd5af00c92a5c263. Origin: https://github.com/AlexC-0/compras-recepciones-conciliacion.git. Árbol limpio al inicio, sin trabajo pendiente ni commits posteriores a esa base.
 
-Cancelación, cierre y paginación permanecen como cambios locales sin staging, commit ni push. Los recibos históricos de estados anteriores a la publicación y de las ampliaciones previas se conservan. La comprobación remota actual comprende Git; no es una auditoría de opciones administrativas.
+El mantenimiento de catálogo, las versiones de borradores y los filtros operativos son cambios locales sin staging, commit ni push. La base publicada ya incluye cancelación, cierre y paginación. No se crearon remotos, publicaciones ni despliegues. Los recibos históricos conservan su contexto original.
 
-## Implementado
+## Comportamiento implementado
 
-Se conservan acceso real, tres perfiles, catálogo, borradores, confirmación inmutable, documentos parciales, conciliación, decisiones justificadas, anulaciones y sustitutos. Compras añade cancelación justificada de borradores y confirmados sin documentos activos, y cierre explícito de confirmados con cantidades exactas y precios coincidentes o aceptados con sustento vigente.
+Compras consulta, busca, modifica nombre de proveedor o descripción de referencia y desactiva/reactiva con versión esperada e historial. Los listados de mantenimiento tienen búsqueda literal, actividad, proveedor y páginas del servidor. Identidad, código y unidad de referencia son estables; los códigos inactivos siguen reservados. La disponibilidad efectiva exige ambas marcas activas y no propaga cambios a las marcas de las referencias.
 
-Cancelado y Cerrado son terminales. Las nuevas operaciones de edición, confirmación, documentación, rectificación y decisión quedan rechazadas bajo la misma cabecera bloqueada. Los replays autorizados recuperan su resultado original sin repetir efectos. Los documentos e historiales permanecen consultables; un documento anulado de un pedido terminal ya no se presenta como sustitución pendiente ejecutable.
+Cada modificación registra anterior/posterior, actor, instante y operación, junto a evento y recibo idempotente en una transacción. Se autorizan sesión, perfil, origen y CSRF antes de ejecutar o devolver replay. Cambios obsoletos y contenidos distintos para una misma clave producen conflicto. Los formularios conservan cuerpo, destino y clave mientras permanecen abiertos; consultar y adoptar una nueva base son acciones distintas.
 
-El acuerdo original no cambia: order_transitions añade una actuación terminal inmutable y order_states proyecta el estado funcional. orders conserva estado de acuerdo, versión, proveedor, moneda, líneas e importe. La confirmación previa determina la visibilidad: borradores cancelados privados de Compras; pedidos confirmados alguna vez visibles a los tres perfiles.
+Los borradores detectan cambios independientes del catálogo mediante draft_catalogue. No cambia orders.version como efecto del mantenimiento. Consultar valores actuales, revisar y guardar son necesarios antes de confirmar un borrador afectado; la desactivación bloquea nuevos pedidos y confirmaciones. Los confirmados conservan acuerdo, documentos, justificaciones, sustento y fotografías de cierre. Pueden continuar con catálogo inactivo.
 
-El servidor calcula criterios y fotografía. La revisión de ciclo incorpora versión/estado, cambios de sustento, actuaciones de precio y transición terminal. Un cambio exclusivamente en decisiones invalida una preparación anterior sin alterar orderRevision. El cierre conserva documentos activos, cantidades por línea, revisiones y decisiones vigentes. No exige igualar el total facturado al acordado si hay diferencias aceptadas, ni inventar un motivo cuando los precios coinciden.
+Confirmación y mantenimiento coordinan bloqueos PostgreSQL: clave idempotente, cabecera del pedido cuando procede, proveedor y referencias ordenadas. Los escritores de catálogo no bloquean pedidos. Si el catálogo cambia primero, confirmar rechaza; si confirma primero, el acuerdo queda congelado y el mantenimiento posterior no lo altera.
 
-El listado usa filtro de estado y paginación explícita de servidor, con orden estable por número e identificador descendentes. La autorización precede a recuentos y páginas. Volver desde detalle conserva filtro y página; si deja de existir la página, se ajusta al último resultado disponible. Las respuestas tardías de filtros o cuentas anteriores se descartan.
+Los tres perfiles combinan proveedor, número/nombre del acuerdo, estado y situación. Cantidades y diferencias usan documentos activos y aceptaciones vigentes. order_work comparte preparación de cierre con el detalle y el trigger real. Cancelados/cerrados se excluyen del trabajo pendiente. Autorización SQL antes de opciones, recuentos y paginación; las opciones de proveedor proceden solo de acuerdos autorizados. Se conservan contexto de retorno, orden estable, ajuste de página y descarte de respuestas tardías.
 
 ## Comprobaciones ejecutadas
 
-| Comando o comprobación                                    | Resultado                                                                                                                                                                    |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Herramientas y recursos                                   | Node 24.13.0, npm 11.6.2; puertos propios 55473/3193/3194 sin escuchas al comenzar                                                                                           |
-| npm run db:start                                          | Clúster propio, identidades y datos conservados                                                                                                                              |
-| node scripts/check-migrations.mjs                         | Compatibilidad histórica conservada, rechazo de SQL alterado y reejecución sin pérdida                                                                                       |
-| node scripts/check-order-lifecycle-migration.mjs          | 006 aditiva aplicada sobre ambas bases; conservación de las 16 tablas previas salvo nuevo recibo de migración; dos reejecuciones                                             |
-| npm run evidence                                          | Regresión inicial 85/85; batería completa posterior 117/117                                                                                                                  |
-| node --test --test-concurrency=1 tests/order-lifecycle.ts | 32/32 tras corregir el generador de borradores                                                                                                                               |
-| npm run build                                             | Tipos y compilación correctos, incluida la conservación del panel durante el cambio terminal                                                                                 |
-| node --check scripts/ui-test.mjs                          | Ejecutor CDP ampliado, sintaxis correcta; ejecución completa pendiente                                                                                                       |
-| node --check tests/order-lifecycle-ui.mjs                 | Pasos reutilizables correctos sintácticamente y ejecutados mediante extensión                                                                                                |
-| Navegador real                                            | Cancelar borrador y confirmado, rechazar activos, cancelar con historia anulada, cerrar con aceptación vigente, conflicto por decisiones y recuperación de respuesta perdida |
-| Listado y presentación                                    | Página 2, vuelta con filtro/página conservados y localización mediante Cerrado; detalle a 1440/768/375 sin desbordamiento global                                             |
-| Conservación final                                        | Dos reejecuciones sin cambios en las 17 tablas de ambas bases                                                                                                                |
+| Comando o recorrido                                              | Resultado observado                                                                                                                                                    |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Git: raíz, rama, HEAD, status y ls-remote origin refs/heads/main | Base 3417ddc coincidente y árbol inicialmente limpio                                                                                                                   |
+| Node/npm y recursos locales                                      | Node 24.13.0, npm 11.6.2; puertos 55473/3193/3194 libres al inicio                                                                                                     |
+| npm run db:start                                                 | Clúster propio conservado en .local/pgdata                                                                                                                             |
+| node scripts/check-migrations.mjs antes del cambio               | Identidades, huellas históricas y dos reejecuciones sin cambios                                                                                                        |
+| node scripts/check-catalogue-migration.mjs al añadir 007         | Filas/columnas originales conservadas; activos/versión 1, sin historia inventada; dos ejecuciones posteriores correctas                                                |
+| npm run db:migrate tras añadir 008                               | Función corregida en ambas bases sin reescribir 007                                                                                                                    |
+| npm run evidence                                                 | 142/142: las 117 anteriores y 25 nuevas; cero fallos, omisiones o cancelaciones                                                                                        |
+| npm run build                                                    | Tipos y compilación correctos, dependencias conservadas                                                                                                                |
+| node scripts/check-catalogue-migration.mjs final                 | Datos actuales conservados y dos reejecuciones sin efectos adicionales                                                                                                 |
+| node scripts/check-migrations.mjs final                          | Compatibilidad histórica acotada y conservación de todas las tablas de ambas bases                                                                                     |
+| Interfaz en Chrome 158 sobre compras_test                        | Creación, mantenimiento, revisión de borrador, historial, actividad, respuesta perdida, filtros, retorno, página 2 y respuesta tardía correctos mediante controles DOM |
+| Recepción y Administración en interfaz                           | Documentos reales del pedido 1678 con referencia inactiva; recepción 4, factura 6 y precio 13; facturado pendiente de recepción 2 y diferencia pendiente               |
+| Capturas de catálogo y listado                                   | 1440/375 píxeles, sin desbordamiento global; tablas con desplazamiento horizontal en móvil                                                                             |
 
-No se reinstalaron dependencias ni se cambiaron versiones. Las pruebas verifican compras_dev/compras_test, compras_owner/compras_runtime, host, puerto, esquema, marcador y propósito. No se vacían bases ni se sustituyen o reactivan cuentas. Los datos añadidos son ficticios.
+Se verificaron compras_dev/compras_test, compras_owner/compras_runtime, loopback 55473, esquema compras, marcador compras-recepciones-conciliacion y propósitos development/test antes de operar. No se reinstalaron dependencias, borraron bases/tablas ni sustituyeron cuentas. El seed se ejecutó dos veces dentro de las pruebas, sin modificar catálogo mantenido ni cuentas existentes.
 
-Las pruebas nuevas cubren estados, motivos, permisos HTTP, privacidad por origen, sesión ausente/expirada/revocada, origen y CSRF, cantidades exactas, precios aceptados y efecto monetario cero, aceptación reabierta/obsoleta, exclusión de facturas anuladas, fotografía, conservación, todas las escrituras terminales, replay, precondiciones y cambios solo de decisiones. Incluyen carreras, fallo antes de commit, revocación durante espera, restricciones SQL, historial inmutable, filtros y conservación.
+Las pruebas nuevas incluyen permisos cruzados y autenticación antes de replay; campos e identidad; versiones obsoletas; cambios simultáneos; actividad y códigos reservados; revisión explícita; conservación exacta de acuerdos, documentos, aceptaciones y cierres; continuación con inactivos; ocho carreras de confirmación/catálogo; idempotencia simultánea/secuencial; fallo antes de commit; SQL/historial; filtros activos; preparación real del cierre; privacidad de opciones/recuentos/resultados; paginación y caducidad durante espera con reversión completa.
 
-Las carreras de cancelación y cierre duplicados producen 201/409. Cancelación frente a documento no deja cancelado con activos; cierre frente a anulación o reapertura termina coherente o en conflicto. La prueba de paginación crea 205 pedidos ficticios confirmados y comprueba acceso en la página 11, sin depender del volumen anterior. Esto acredita navegación, no capacidad productiva.
+## Evidencias independientes
 
-## Evidencias y correcciones
+- docs/evidence/migration-compatibility-2026-12-17T11-19-03.488Z-84933c88: comprobación inicial.
+- docs/evidence/catalogue-migration-2026-12-17T11-20-03.769Z-4576603a: migración sobre datos existentes y conservación de columnas originales.
+- docs/evidence/catalogue-corrected-attempts-2026-12-17T11-27-44.537Z: ensayos fallidos corregidos.
+- docs/evidence/integration-2026-12-17T11-27-45.630Z-6eae36c1: 141/141 antes de ampliar caducidad durante espera.
+- docs/evidence/integration-2026-12-17T11-36-25.430Z-24254991: 142/142 completas.
+- docs/evidence/catalogue-ui-2026-12-17T11-41-44.913Z: resultados, ensayos de interfaz y capturas.
+- docs/evidence/catalogue-migration-2026-12-17T11-41-08.913Z-783ae94e: conservación final del catálogo.
 
-- `docs/evidence/migration-compatibility-2026-12-15T12-54-10.632Z-afb775ed`: comprobación previa.
-- `docs/evidence/order-lifecycle-migration-2026-12-15T12-56-30.289Z-22457013`: aplicación conservadora sobre datos existentes.
-- `docs/evidence/integration-2026-12-15T13-00-24.620Z-53e61910`: regresión 85/85.
-- `docs/evidence/order-lifecycle-attempt-2026-12-15T13-07-17.970Z-1ff4877d`: ensayo fallido conservado.
-- `docs/evidence/order-lifecycle-tests-2026-12-15T13-09-03.232Z-2cd190b2`: 32/32 nuevas.
-- `docs/evidence/integration-2026-12-15T13-09-04.421Z-6380e097`: 117/117 completas.
-- `docs/evidence/order-lifecycle-ui-2026-12-15T13-13-04.371Z-6c8f3a90`: recorridos, fotografías, capturas y ensayos corregidos.
-- `docs/evidence/order-lifecycle-migration-2026-12-15T13-40-52.372Z-fcfa1d20` y `docs/evidence/migration-compatibility-2026-12-15T13-40-57.847Z-925fe05b`: conservación final.
+Las evidencias generadas por las pruebas anteriores de migración se conservan también. Las instantáneas completas con usuarios/sesiones y la configuración operativa permanecen en .local ignorado; la evidencia pública contiene recuentos y SHA-256. No se reescriben evidencias históricas.
 
-El generador nuevo intentaba consultar borradores con Administración y recibió correctamente 404. Se ajustó a Compras; no se relajó la privacidad. Antes de ejecutar se corrigieron anotaciones de tipos en las pruebas.
+El primer ensayo descubrió una resolución de campos de products al modificar suppliers. 008 corrige la función mediante ramas anidadas; se conserva 007 aplicada. Otro ensayo no observaba wait_event_type de un rol distinto; se corrigió la observación con pg_blocking_pids sin ampliar permisos. Los localizadores accesibles de selectores y las esperas del navegador se corrigieron y se repitieron con datos nuevos; no se relajaron criterios del dominio.
 
-La primera cancelación de borrador se confirmó, pero su panel cambiaba de ubicación. Se mantuvo una instancia estable, incluida la recuperación de intentos al consultar un estado terminal. También se corrigieron esperas por pedido, respuesta del listado y fin del registro. Los borradores ficticios ya cancelados se conservaron y se usaron datos nuevos.
+## Comprobaciones pendientes y límites
 
-Chrome 158 informó pestaña oculta: algunas activaciones físicas y esperas de animación no progresaban. El recorrido final activó controles DOM nativos, manteniendo validación de formularios, permisos, CSRF y CSP, y utilizó sondeo temporal para las esperas. No se declara completado el recorrido físico de teclado: Tab no avanzó en esa sesión oculta. La comprobación responsive sí se ejecutó sobre el detalle real.
+El recorrido físico de teclado visible sigue pendiente: document.visibilityState informó hidden, document.hasFocus fue falso al inicio y verdadero en la consulta final, manteniéndose oculta; la enumeración Windows no identificó una ventana con el título del proyecto. No se activaron ventanas inciertas. Quedan acceso a filtros, apertura/retorno, edición/confirmación, foco/error y panel de cancelación o cierre mediante Tab/Enter. Las capturas y controles DOM no acreditan esa interacción física.
 
-La autenticación de pruebas utilizó configuración local ignorada, sin contraseñas en salidas. Solo se actuó sobre la pestaña auxiliar del origen de pruebas; se cerró sesión y esa pestaña. No se cerraron ventanas o contextos compartidos. La consola conserva 401 anónimos, 404 de privacidad y 409 previstos, sin excepciones de aplicación.
+npm run test:ui y npm run test:catalogue-ui completos por CDP siguen pendientes: falta una conexión CDP del Chrome autorizado en ese formato. Los pasos de catálogo y operaciones equivalentes se ejecutaron por la conexión disponible. Los nuevos ejecutores se comprueban sintácticamente; no abren otro navegador ni cierran el compartido. No se declara una auditoría exhaustiva de accesibilidad ni capacidad productiva.
 
-## Revisión editorial y límites
+El intento del formulario se conserva durante su permanencia en pantalla, no después de cerrar la vista o el navegador. Los efectos y recibos confirmados sí se conservan en PostgreSQL. Las consultas completas del catálogo para consumidores anteriores y selectores no tienen recorte; la navegación de mantenimiento usa paginación explícita. Búsqueda de pedidos y opciones de proveedor usan fotografías del acuerdo, no nombres actuales del catálogo.
 
-Revisadas fuentes afectadas, migración, instrucciones, documentación, pruebas, herramientas y nuevas evidencias. Nombres funcionales, sin etiquetas privadas, conversaciones copiadas ni atribuciones automáticas. Créditos, autores, migraciones 001–005 y recibos históricos conservados. Configuración, credenciales e instantáneas con usuarios/sesiones permanecen solo en .local ignorado.
+La revisión editorial abarca los archivos de texto nuevos/modificados, nombres funcionales y superficies visibles comprobadas; conserva créditos y referencias legítimas. No comprende ajustes administrativos remotos ni ventanas ajenas. Configuración privada y credenciales quedan excluidas de archivos públicos y de la entrega.
 
-El ejecutor completo CDP está ampliado y comprobado sintácticamente, pero no se ejecutó. No se repitió instalación limpia ni auditoría de dependencias, ni se hizo auditoría exhaustiva de accesibilidad, interacción física de teclado, rendimiento, capacidad productiva o despliegue. Los intentos del navegador no sobreviven al cierre de la pantalla; las operaciones y resultados confirmados persisten en PostgreSQL. Las migraciones nuevas son aditivas y no tienen reversión destructiva.
+La V1 continúa abierta. El siguiente recorrido es respaldo, restauración, persistencia tras reinicios e instalación limpia, seguido de aceptación final. No se amplía esta entrega a esos trabajos.
 
-Cerrar un pedido no cierra la V1 del proyecto. Permanecen mantenimiento operativo, navegación restante y comprobaciones de respaldo, restauración, persistencia e instalación limpia. No hay administración de cuentas en pantalla, informes, pagos ni contabilidad.
+El campo testCommand de los dos recibos de integración nuevos omitía el último archivo, aunque argv sí lo ejecutó y los resultados acreditan las pruebas de catálogo. Los recibos permanecen intactos; el generador actual deriva el comando de argv para evitar divergencias. La comprobación final registra el comando completo y las huellas de las salidas originales.
+
+Limpieza final: sesión de pruebas cerrada, pestaña auxiliar identificada por URL/título y cerrada, API propia y clúster propio detenidos. Puertos 3193/3194/55473 sin escucha. Archivo efímero de acceso eliminado; .local/pgdata y configuración conservados. Estado vacío de filtros comprobado sobre la compilación final a 768 píxeles, sin desbordamiento global.

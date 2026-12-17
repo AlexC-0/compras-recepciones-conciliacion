@@ -39,4 +39,12 @@
 - Listado paginado de servidor con orden estable; conservar filtro/página al volver y descartar respuestas tardías de filtros o cuentas anteriores. No volver al recorte silencioso en 200 ni filtrar solo los registros cargados.
 - Mantener la instancia del panel de ciclo y el intento al consultar un estado terminal para recuperar respuestas perdidas sin reactivar pedidos. Documentos anulados terminales son históricos, sin sustitución ejecutable.
 - Conservar migraciones 001–006 aplicadas. Verificar conservación con node scripts/check-order-lifecycle-migration.mjs y compatibilidad histórica sin ampliar excepciones.
-- La V1 sigue abierta: mantenimiento operativo, navegación restante, respaldo, restauración, persistencia e instalación limpia pendientes.
+- La V1 sigue abierta: teclado físico visible, respaldo, restauración, persistencia e instalación limpia pendientes.
+
+- Catálogo: solo Compras cambia nombre de proveedor, descripción o actividad. Pertenencia/código/unidad son estables; no eliminar ni liberar códigos inactivos. Disponibilidad exige proveedor y referencia activos sin propagar marcas propias.
+- Mantenimiento con versión esperada, catálogo/historial/evento/recibo en un cliente y transacción; autorizar antes de replay. Historial inmutable y permisos UPDATE por columnas, sin DELETE/TRUNCATE.
+- Borradores guardan versiones en draft_catalogue independientemente de orders.version. Confirmar exige comparar actividad y versiones actuales bajo bloqueos. Consulta y nueva decisión son explícitas; no modificar acuerdos confirmados ni invalidar su sustento por mantenimiento del catálogo.
+- Bloqueos: clave, cabecera de pedido si procede, proveedor, referencias ordenadas. Mantenimiento no espera cabeceras; referencia toma proveedor antes de su fila. No sustituir PostgreSQL por bloqueos en memoria.
+- order_work comparte preparación del cierre con listado, detalle y trigger. Filtros y opciones parten de pedidos autorizados antes de recuentos y páginas; solo documentos activos y confirmados operativos para trabajo pendiente.
+- Conservar migraciones 001–008 aplicadas. Verificar node scripts/check-catalogue-migration.mjs y compatibilidad histórica. La corrección de 008 no reescribe 007. Seed aditivo sin tocar catálogo mantenido.
+- Mantener las 142 pruebas y evidencias independientes. Distinguir activación DOM, revisión de capturas y teclado físico visible; este último permanece pendiente si no se identifica/restaura la ventana autorizada.

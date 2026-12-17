@@ -92,11 +92,21 @@ export function Operation({
   const [busy, setBusy] = useState(false),
     [error, setError] = useState<unknown>(null),
     [pending, setPending] = useState(false);
-  const attempt = useRef<{ key: string; body: string } | null>(null);
+  const attempt = useRef<{
+    key: string;
+    body: string;
+    path: string;
+    method: string;
+  } | null>(null);
   async function submit(e: FormEvent) {
     e.preventDefault();
     const body = JSON.stringify(data);
-    if (attempt.current && attempt.current.body !== body) {
+    if (
+      attempt.current &&
+      (attempt.current.body !== body ||
+        attempt.current.path !== path ||
+        attempt.current.method !== method)
+    ) {
       setError(
         new Error(
           "Hay un intento pendiente con otros datos. Consulta el estado vigente y descarta ese intento antes de iniciar uno nuevo.",
@@ -104,7 +114,8 @@ export function Operation({
       );
       return;
     }
-    if (!attempt.current) attempt.current = { key: crypto.randomUUID(), body };
+    if (!attempt.current)
+      attempt.current = { key: crypto.randomUUID(), body, path, method };
     setBusy(true);
     setError(null);
     setPending(true);

@@ -47,7 +47,14 @@ export const quantity = decimal(9, 3, true),
   price = decimal(10, 4, false);
 export const lineSchema = z.object({ productId: id, quantity, price }).strict();
 export const orderSchema = z
-  .object({ supplierId: id, lines: z.array(lineSchema).min(1).max(200) })
+  .object({
+    supplierId: id,
+    lines: z.array(lineSchema).min(1).max(200),
+    catalogue: z
+      .object({ supplier: version, products: z.record(id, version) })
+      .strict()
+      .optional(),
+  })
   .strict();
 export const editSchema = orderSchema.extend({ version });
 export const confirmSchema = z.object({ version }).strict();

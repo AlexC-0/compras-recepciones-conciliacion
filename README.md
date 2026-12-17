@@ -4,7 +4,7 @@ Aplicación local para preparar pedidos, registrar recepciones parciales y factu
 
 ## Requisitos comprobados
 
-Windows 10 Home x64 (10.0.19045), Node.js 24.13.0, npm 11.6.2 y Git 2.56.1. El archivo de bloqueo conserva las versiones instaladas. No se modificaron dependencias para incorporar justificaciones, rectificaciones y ciclo operativo.
+Windows 10 Home x64 (10.0.19045), Node.js 24.13.0, npm 11.6.2 y Git 2.56.1. El archivo de bloqueo conserva las versiones instaladas. No se modificaron dependencias para incorporar justificaciones, rectificaciones, ciclo operativo y mantenimiento del catálogo.
 
 La preparación incluida instala binarios PostgreSQL 18.7 para Windows x64 mediante `embedded-postgres@18.7.0-beta.19`. El sufijo beta corresponde al empaquetador; el servidor comprobado informa PostgreSQL 18.7. Docker no es necesario. Otras plataformas requieren adaptar el localizador de binarios de `scripts/local-db.mjs` y comprobarlas; no se declaran verificadas.
 
@@ -82,7 +82,7 @@ node scripts/check-rectifications-migration.mjs
 node scripts/check-order-lifecycle-migration.mjs
 ```
 
-`build` incluye tipos. `evidence` ejecuta 117 pruebas con PostgreSQL real, incluidas las 85 anteriores, y crea una ruta nueva en `docs/evidence`. `npm run test:integration` ejecuta la misma batería sin guardar su salida. Antes de probar se verifican nombre de base, propietario, rol, servidor, puerto, marcador y propósito. No se vacían bases; los ejemplos usan referencias ficticias únicas. `check-migrations` contrasta las representaciones históricas, reejecuta migraciones dos veces y conserva recuentos y SHA-256 públicos; las instantáneas con datos permanecen solo en `.local` ignorado.
+`build` incluye tipos. `evidence` ejecuta 142 pruebas con PostgreSQL real, incluidas las 117 anteriores, y crea una ruta nueva en `docs/evidence`. `npm run test:integration` ejecuta la misma batería sin guardar su salida. Antes de probar se verifican nombre de base, propietario, rol, servidor, puerto, marcador y propósito. No se vacían bases; los ejemplos usan referencias ficticias únicas. `check-migrations` contrasta las representaciones históricas, reejecuta migraciones dos veces y conserva recuentos y SHA-256 públicos; las instantáneas con datos permanecen solo en `.local` ignorado.
 
 La interfaz se comprobó en Chrome 158 conectado mediante extensión, con los tres perfiles y anchos 1440, 768 y 375. `docs/DEMO.md` describe el recorrido. Existe además `npm run test:ui`, que exige `COMPRAS_CDP_URL` de un Chrome ya autorizado y una única pestaña en http://127.0.0.1:3194, con `node scripts/ui-server.mjs` ejecutándose. Reutiliza los pasos de justificaciones y de rectificaciones de `tests/price-decisions-ui.mjs` y `tests/document-rectifications-ui.mjs`; no abre otro navegador ni cierra el compartido. Esta variante CDP no se ejecutó: el recorrido real utilizó la conexión mediante extensión.
 
@@ -92,4 +92,24 @@ Compras mantiene proveedores, referencias y borradores y confirma, cancela o cie
 
 Sesiones persistidas en PostgreSQL, cookies HttpOnly y SameSite=Strict, vencimiento de ocho horas, hash scrypt, límite de intentos y comprobación de origen/cabecera y token CSRF. En HTTP local se utiliza `COMPRAS_SECURE_COOKIE=false`. HTTPS o `NODE_ENV=production` exigen cookie Secure. El despliegue externo queda fuera del alcance local.
 
-La V1 sigue abierta: quedan mantenimiento operativo y comprobaciones de respaldo, restauración, persistencia e instalación limpia. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
+La V1 sigue abierta: quedan teclado físico visible y comprobaciones de respaldo, restauración, persistencia e instalación limpia. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
+
+## Catálogo y consulta operativa
+
+Compras busca y mantiene proveedores y referencias desde Proveedores y referencias. Puede modificar el nombre del proveedor o la descripción y desactivar o reactivar cada identidad. Proveedor de pertenencia, código y unidad permanecen estables; una corrección identificativa requiere otra referencia. No hay eliminación ni precios de catálogo. Los códigos de referencias inactivas siguen reservados.
+
+La actividad propia de cada referencia se conserva al desactivar o reactivar su proveedor. Su disponibilidad efectiva exige ambas marcas activas. La API y los selectores de nuevos pedidos comprueban esa condición. Un pedido confirmado continúa con sus fotografías originales aunque el catálogo esté inactivo; el mantenimiento no altera cantidades, precios, moneda, documentos, sustento, aceptaciones ni cierres.
+
+Cada elemento tiene su versión. Los cambios comparan la versión esperada, incrementan una vez y registran valores anteriores/posteriores, actor, instante del servidor y operación en catalogue_changes inmutable, junto al evento y recibo idempotente. El formulario mantiene cuerpo, destino y clave tras errores o respuesta perdida. Consultar no sustituye el intento: Preparar nueva decisión adopta los valores consultados, y el descarte de un intento pendiente es explícito.
+
+Los borradores conservan las versiones del catálogo en draft_catalogue, independientes de orders.version. Si cambia un nombre, descripción o actividad, la confirmación exige consultar, revisar y guardar expresamente. La pantalla muestra la fotografía guardada y los valores actuales de los selectores. La interfaz envía catalogue con versiones de proveedor y referencias; se conserva como campo opcional para consumidores anteriores. La comprobación de versiones guardadas al confirmar es obligatoria para todos los consumidores.
+
+El listado combina proveedor, búsqueda literal por número/nombre del acuerdo, estado y situación. Las situaciones pendientes usan documentos activos: pendiente de recibir, pendiente de facturar, facturado pendiente de recepción, diferencias sin aceptación vigente y preparado para cerrar. Solo se aplican a confirmados operativos. order_work comparte la preparación del cierre con la validación real y el detalle; se conservan closing_quantities y closing_prices como fuentes de cantidades y precios.
+
+La autorización SQL precede a opciones, recuentos y páginas. Los proveedores del filtro proceden exclusivamente de pedidos autorizados y muestran su nombre acordado más reciente; Recepción y Administración no reciben el catálogo completo. Orden estable por número/identificador descendentes, página ajustada al último resultado disponible, retorno con contexto y descarte de respuestas tardías.
+
+GET /api/orders añade supplierId opcional, q hasta 160 caracteres y situation=all|pending_receipt|pending_invoice|invoiced_unreceived|pending_price|ready_to_close. Conserva status, page y pageSize y añade suppliers al resultado. GET /api/suppliers y /api/products conservan los arrays completos para consumidores existentes; con paged=1 devuelven items/total/page/totalPages/pageSize, admiten q y activity=all|active|inactive|available, y products también supplierId. No existe un corte silencioso. PUT /api/suppliers/:id admite version y name/active; PUT /api/products/:id, version y description/active. GET de cada identidad seguido de /history consulta todo su historial de mantenimiento, solo para Compras.
+
+Migraciones nuevas 007 y 008: actividad/versiones, historial, versiones de borradores y criterio operativo compartido; corrección posterior de la protección de identidad con ramas SQL separadas por tipo. Las migraciones ya aplicadas, incluidas 007 y sus huellas, permanecen intactas. No se modifican 001–006 ni la compatibilidad acotada de 001/002.
+
+Comprobación del 17 de diciembre de 2026: 142/142 pruebas de integración, tipos y compilación correctos. Conservación y reejecución del catálogo: node scripts/check-catalogue-migration.mjs. Recorridos DOM y capturas del catálogo/listado comprobados; teclado físico visible pendiente. Estado y evidencias en docs/STATUS.md. La V1 sigue abierta.

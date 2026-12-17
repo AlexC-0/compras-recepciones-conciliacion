@@ -45,10 +45,29 @@ GET /api/orders acepta status=all|draft|confirmed|cancelled|closed, page positiv
 
 ## Comprobaciones reproducibles y límites
 
-npm run evidence ejecuta 117 pruebas contra PostgreSQL real, incluidas las 85 anteriores. node scripts/check-order-lifecycle-migration.mjs comprueba conservación y dos reejecuciones sin crear transiciones retroactivas. No se borran datos.
+npm run evidence ejecuta 142 pruebas contra PostgreSQL real, incluidas las 117 anteriores. node scripts/check-order-lifecycle-migration.mjs comprueba conservación y dos reejecuciones sin crear transiciones retroactivas. No se borran datos.
 
 node scripts/ui-server.mjs sirve la compilación en http://127.0.0.1:3194 contra compras_test. Identificar la pestaña propia del Chrome existente antes de actuar. tests/order-lifecycle-ui.mjs contiene los pasos funcionales, y tests/price-decisions-ui.mjs la preparación y aceptación reutilizadas.
 
 El recorrido mediante extensión completó cancelaciones, bloqueos, cierre, historial, privacidad, filtro, segunda página y retorno. Chrome mantuvo la pestaña oculta; se activaron controles DOM nativos y se conservaron validaciones. El detalle se comprobó a 1440/768/375 sin desbordamiento. El recorrido físico de teclado y una auditoría exhaustiva de accesibilidad siguen pendientes.
 
 La variante completa npm run test:ui exige COMPRAS_CDP_URL del Chrome autorizado. Está ampliada y comprobada sintácticamente, pero no se ejecutó. No abre un navegador alternativo ni cierra el compartido. Al terminar el recorrido mediante extensión se cerró sesión y únicamente la pestaña auxiliar propia.
+
+## Demostración del catálogo y filtros
+
+1. En Compras, crear Suministros de taller con dos referencias ficticias y preparar dos pedidos de 10 unidades a 12,5000 EUR; confirmar uno.
+2. En Mantenimiento del catálogo, buscar el proveedor, consultar su ficha y cambiar el nombre. Consultar la referencia y cambiar su descripción. Revisar historial con anterior/posterior, actor e instante.
+3. Abrir el confirmado: su nombre, descripción, unidad, cantidad y precio siguen siendo los originales. Abrir el borrador e intentar confirmar: conflicto por catálogo cambiado, aunque la versión del pedido no haya variado.
+4. Comparar la fotografía guardada, Consultar valores actuales del catálogo, revisar y Guardar borrador. Descartar el intento de confirmación obsoleto tras consultar y preparar la confirmación de la nueva versión.
+5. Desactivar una referencia. Comprobar actividad propia y disponibilidad efectiva; el selector de Nuevo pedido la excluye. La batería HTTP comprueba también el rechazo directo de la API y la reserva del código.
+6. Desactivar el proveedor, consultar los bloqueos en borradores y mantener consultables/cancelables los afectados. Con Recepción o Administración continuar documentos del pedido confirmado: la referencia inactiva no impide cumplir el acuerdo.
+7. Reactivar el proveedor mediante una nueva decisión explícita. La referencia desactivada expresamente permanece inactiva y conserva el identificador e historial.
+8. En Pedidos, combinar proveedor, nombre/número, estado y situación. Consultar recepción/facturación parcial, factura anticipada, diferencia pendiente, aceptación reabierta/obsoleta y preparación de cierre. Cancelados/cerrados no aparecen como trabajo pendiente.
+9. Abrir detalle y volver: se conservan filtros y página. Página siguiente e Ir a página permiten localizar otros resultados; una página vaciada se ajusta. Probar también el estado vacío con filtros incompatibles.
+10. Una respuesta perdida mantiene el intento. Consultar estado vigente y reenviar la misma operación recupera el resultado original sin duplicar historia; adoptar otros datos exige una nueva decisión y descartar expresamente el intento anterior.
+
+node scripts/check-catalogue-migration.mjs verifica identidades, conservación y dos reejecuciones. La instantánea completa con usuarios/sesiones queda solo en .local ignorado; la evidencia pública contiene recuentos/huellas. npm run evidence ejecuta las 142 pruebas.
+
+tests/catalogue-ui.mjs contiene pasos reproducibles sobre la pestaña propia ya autenticada; recibe datos de setup para conservar contexto al cambiar de perfil. npm run test:catalogue-ui necesita COMPRAS_CDP_URL del Chrome autorizado y la única pestaña propia en http://127.0.0.1:3194. Usa credenciales ficticias de configuración local en memoria, no abre otro navegador ni cierra el compartido. Este ejecutor CDP completo está comprobado sintácticamente y pendiente de ejecución; los pasos equivalentes sí se ejecutaron mediante la conexión disponible.
+
+Los recorridos del 17 de diciembre utilizaron controles DOM en Chrome 158 y fotografías a 1440/375. Incluyen revisión de borrador, actividad, historial, respuesta perdida, filtros, página 2, respuesta tardía y continuidad de documentos con referencia inactiva para ambos perfiles. La pestaña estaba oculta y Windows no identificó una ventana con el título del proyecto: quedan pendientes Tab/Enter, foco/error y el panel de cancelación/cierre con teclado físico visible. No se atribuye esa comprobación a las activaciones DOM.

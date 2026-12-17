@@ -16,9 +16,10 @@
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
-    "test:integration": "node --test --test-concurrency=1 tests/integration.ts tests/price-decisions.ts tests/migration-fingerprints.ts tests/document-rectifications.ts tests/order-lifecycle.ts",
+    "test:integration": "node --test --test-concurrency=1 tests/integration.ts tests/price-decisions.ts tests/migration-fingerprints.ts tests/document-rectifications.ts tests/order-lifecycle.ts tests/catalogue-operations.ts",
     "test:ui": "node scripts/ui-test.mjs",
-    "evidence": "node scripts/evidence.mjs"
+    "evidence": "node scripts/evidence.mjs",
+    "test:catalogue-ui": "node scripts/catalogue-ui-test.mjs"
   },
   "dependencies": {
     "decimal.js": "10.6.0",

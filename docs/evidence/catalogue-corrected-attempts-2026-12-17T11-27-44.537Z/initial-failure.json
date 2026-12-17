@@ -1,0 +1,7 @@
+{
+  "command": "node --test --test-concurrency=1 tests/catalogue-operations.ts",
+  "result": "Interrumpido al quedar esperando una señal tras errores 42703 en mantenimiento de proveedores",
+  "cause": "guard_catalogue referenciaba campos de products al evaluar un proveedor",
+  "correction": "008_catalogue_identity_guard.sql; se conserva 007 aplicada",
+  "lockObservation": "El propietario no puede leer wait_event_type de sesiones de otro rol; se usa pg_blocking_pids sin ampliar permisos"
+}

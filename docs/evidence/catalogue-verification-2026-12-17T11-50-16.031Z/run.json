@@ -1,0 +1,294 @@
+{
+  "recordedAt": "2026-12-17T11:50:16.034Z",
+  "root": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion",
+  "branch": "main",
+  "head": "3417ddcf50ac14bff4f00acabd5af00c92a5c263",
+  "remote": "https://github.com/AlexC-0/compras-recepciones-conciliacion.git",
+  "remoteHead": "3417ddcf50ac14bff4f00acabd5af00c92a5c263",
+  "stagedFiles": [],
+  "localFiles": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "ca32e90d9d63ae7fd427008eaeb7a768b70c6ad1cd928e795e33ceb8e77ad120"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8102b5a1df4f46a06e860e310b840855f5ef3cb6f4471daf06ba7226117edb16"
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "sha256": "e85f609e51298e8e82e80185553a7126c8fe0416bb021bcc79496b0e18616fe3"
+    },
+    {
+      "path": "apps/api/src/catalogue.ts",
+      "sha256": "1f9ad2a3bafc261e9416a5267f1ff1ce809afede0742e13612e16f9131dd7805"
+    },
+    {
+      "path": "apps/api/src/domain.ts",
+      "sha256": "1dae4124aeb5f5f1537e3bc41a941a2dbf00228e64893957bfd3c6e93edee1d4"
+    },
+    {
+      "path": "apps/api/src/order-lifecycle.ts",
+      "sha256": "547fd71c34f08fa7761bc8cf89b6725a28c32e23a2acb6ec611451c02dfe902d"
+    },
+    {
+      "path": "apps/web/src/CatalogueMaintenance.tsx",
+      "sha256": "ff46c8aa1a4874e0e1883c05e936784d019ef57d63f5bf7479d170a8da88009e"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "856062c2cd0db2b2d9e28388f392752c3d3a06f46acec31863b37913e876072c"
+    },
+    {
+      "path": "apps/web/src/operations.tsx",
+      "sha256": "6428294b90316fb667d68ceab0ad4ebbf4dca0c677ac703934b2e1937bf7c381"
+    },
+    {
+      "path": "db/migrations/007_catalogue_operations.sql",
+      "sha256": "31388678a9f1ce5c50b4cdde96056eafac552819ae5629ff5d764efa011c9b5c"
+    },
+    {
+      "path": "db/migrations/008_catalogue_identity_guard.sql",
+      "sha256": "23f1bf0004d2b21251d3730b0a8280b3eefffba46203f8675e7f5bee62e287c9"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "a18a99f8a8d32c74054fdfd8db76acbc84a8d4f4e1e6616dd07a192376b6ee5b"
+    },
+    {
+      "path": "docs/DEMO.md",
+      "sha256": "3d108cd95554ff71c9f8f4221cefbd8ddaa01e68fd340eb747712e7161cf63b0"
+    },
+    {
+      "path": "docs/PROJECT_BRIEF.md",
+      "sha256": "2f04e083fe63a3cf4fd5063f556388d005aaae993be29da811cf8f5cdda916b5"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "sha256": "13e75425b11ea6a23e4f554038cf23de2d11d9c8cf49aea66802b7d6739eac4b"
+    },
+    {
+      "path": "docs/evidence/catalogue-corrected-attempts-2026-12-17T11-27-44.537Z/initial-failure.json",
+      "sha256": "a16afc7e44b78b1a30f44fbb4c5a18c2ce2f8f9bff9d78a2bef58c7081fcd33d"
+    },
+    {
+      "path": "docs/evidence/catalogue-corrected-attempts-2026-12-17T11-27-44.537Z/lock-observation-failed.txt",
+      "sha256": "dfc2f7f052c8528096a12e5a3d1de5da961a534dbc57c509b80c083a9475fe43"
+    },
+    {
+      "path": "docs/evidence/catalogue-migration-2026-12-17T11-20-03.769Z-4576603a/run.json",
+      "sha256": "2c0f059130066b00ef1cc005350de26de8c045e2c39b4b3c1fbf672df2c9bc39"
+    },
+    {
+      "path": "docs/evidence/catalogue-migration-2026-12-17T11-41-08.913Z-783ae94e/run.json",
+      "sha256": "30b28a54932a57a9e1b48e97d99a49a3b06fba9cc09bdb6e9bf62436499887b7"
+    },
+    {
+      "path": "docs/evidence/catalogue-ui-2026-12-17T11-41-44.913Z/catalogue-1440.jpg",
+      "sha256": "932e3702b444fefbd03fa252e45f983576b2dd0380a2717dd2ae6decbc842cbd"
+    },
+    {
+      "path": "docs/evidence/catalogue-ui-2026-12-17T11-41-44.913Z/catalogue-375.jpg",
+      "sha256": "dc623da236ed67ac4e7ead04cd6a8b4ca8e8418b86b421e45552af212fd61877"
+    },
+    {
+      "path": "docs/evidence/catalogue-ui-2026-12-17T11-41-44.913Z/orders-1440.jpg",
+      "sha256": "78ab39ebb3f4948a2765ec10a4ccf9281c7e216e8417c42eca5fa04c0b4e3ee9"
+    },
+    {
+      "path": "docs/evidence/catalogue-ui-2026-12-17T11-41-44.913Z/orders-375.jpg",
+      "sha256": "df62fe05a40851e9d4951b0da654dba6d6288b408f009daef40273c85aacf6d5"
+    },
+    {
+      "path": "docs/evidence/catalogue-ui-2026-12-17T11-41-44.913Z/run.json",
+      "sha256": "d938ce5883125a6d3bc6acd92be25c90a03afa1ae6d9275530279200c8a9314d"
+    },
+    {
+      "path": "docs/evidence/integration-2026-12-17T11-27-45.630Z-6eae36c1/results.txt",
+      "sha256": "945fff789c84df90a783cd2035e28b50442b8666bee3907a9e12c707f4027eb6"
+    },
+    {
+      "path": "docs/evidence/integration-2026-12-17T11-27-45.630Z-6eae36c1/run.json",
+      "sha256": "ab38796f6128ce8a65ac0915c8cb1705f8acf7bd18202d2456eabe16b6a478b4"
+    },
+    {
+      "path": "docs/evidence/integration-2026-12-17T11-36-25.430Z-24254991/results.txt",
+      "sha256": "d041a62b5d5eb48f246b8ee54599fd23b152614692084ff9917885cb04a3dce5"
+    },
+    {
+      "path": "docs/evidence/integration-2026-12-17T11-36-25.430Z-24254991/run.json",
+      "sha256": "29934d137bad6a1d02327b605f93c95a0e72a6eb950e790c93aebeaeab02ff47"
+    },
+    {
+      "path": "docs/evidence/migration-compatibility-2026-12-17T11-19-03.488Z-84933c88/run.json",
+      "sha256": "07111d6a97279255639d52e736cbbb0f68fe3e0d2f50b3199f5f1f1a28a064f1"
+    },
+    {
+      "path": "docs/evidence/migration-compatibility-2026-12-17T11-41-13.422Z-19776503/run.json",
+      "sha256": "7b1442e14cad66db54300a4631c0b1b72bf06836cdab5ebd7ebc3fc2e9eed24b"
+    },
+    {
+      "path": "docs/evidence/order-lifecycle-migration-2026-12-17T11-28-41.664Z-29c56efb/run.json",
+      "sha256": "41b423f3295a13162deab4db00a420d9fa49735fe5e81afd8c1ed326a04e89aa"
+    },
+    {
+      "path": "docs/evidence/order-lifecycle-migration-2026-12-17T11-37-21.066Z-639bcbe1/run.json",
+      "sha256": "96dc8ce9f5ed7e2d1ae153843e0df6f9c56743cb46cb0225d84eeb3c9af1d725"
+    },
+    {
+      "path": "docs/evidence/rectification-migration-2026-12-17T11-28-07.861Z-7c2e44d5/run.json",
+      "sha256": "c9272bddf5c52ada7b513203db31c764c5a60f68965593a6a526701ecb456154"
+    },
+    {
+      "path": "docs/evidence/rectification-migration-2026-12-17T11-36-47.884Z-7f6bd2d4/run.json",
+      "sha256": "b2234938bf3b17488069d9593eb71f5343d1858ec9265c8ad732df4f341245e1"
+    },
+    {
+      "path": "package.json",
+      "sha256": "19141bad5724f0fb03d4bc5e92f0e51b03a1e6a95d3b30cfbaf73422ed5e1b15"
+    },
+    {
+      "path": "scripts/catalogue-ui-test.mjs",
+      "sha256": "d4aee43b62c5ca204e20d8a7d5c8d23834071a6ff9dcb827ebb8d94a3d42d547"
+    },
+    {
+      "path": "scripts/check-catalogue-migration.mjs",
+      "sha256": "3605dfb39add5674bda50dc550aa4e2f0cf1831291e22fde25ce0fe540ae61e6"
+    },
+    {
+      "path": "scripts/evidence.mjs",
+      "sha256": "e7f3e5a6b42d1d0319df1e838fc8efedca5a71919b41c17ccce3033d8404497b"
+    },
+    {
+      "path": "tests/catalogue-operations.ts",
+      "sha256": "35921a9e39c1684c4d7936f23587dbc5d25b9aedf5d5cf118db83db9271ef8c9"
+    },
+    {
+      "path": "tests/catalogue-ui.mjs",
+      "sha256": "d82c29ae638291d008e04ee499ac242c8a1dc1eebb785123c4e67500dff68c4d"
+    },
+    {
+      "path": "tests/rectification-support.ts",
+      "sha256": "e1cdb41a33817fa6fc0ce9b2a4524371b8536eb4308e352affbaca710c866220"
+    }
+  ],
+  "migrations": [
+    {
+      "path": "db/migrations/001_purchasing.sql",
+      "workingTreeSha256": "595688e3644507b5473b921e6733ba69047ee9748514bf4ad39c979ada2f410a",
+      "contentMatchesBase": true
+    },
+    {
+      "path": "db/migrations/002_session_lock.sql",
+      "workingTreeSha256": "85bb615ce0383c3b063227a6ae6b046df5ade5d7eeaa776c11d674ce46d861d5",
+      "contentMatchesBase": true
+    },
+    {
+      "path": "db/migrations/003_price_decisions.sql",
+      "workingTreeSha256": "29d7dc25eee555d1bd1d7d4fd692d7dba032ae941546aa6140bc3c5d7c2ca3b1",
+      "contentMatchesBase": true
+    },
+    {
+      "path": "db/migrations/004_existing_support.sql",
+      "workingTreeSha256": "ad93ffaf8eb6eeb8e0a89e22c2310fb6301f7059f1f56e54593ae9fe1c3caea7",
+      "contentMatchesBase": true
+    },
+    {
+      "path": "db/migrations/005_document_rectifications.sql",
+      "workingTreeSha256": "6ecd981b33c2e4ab8fcee946b33209ff24fcb890d77e15dcf2c35f6642af4547",
+      "contentMatchesBase": true
+    },
+    {
+      "path": "db/migrations/006_order_lifecycle.sql",
+      "workingTreeSha256": "c756498b164b725874aa5236a63babfa3bc1b7fe16c186f77a576f53d5a90b3a",
+      "contentMatchesBase": true
+    },
+    {
+      "path": "db/migrations/007_catalogue_operations.sql",
+      "workingTreeSha256": "31388678a9f1ce5c50b4cdde96056eafac552819ae5629ff5d764efa011c9b5c",
+      "lfWithoutBom": true
+    },
+    {
+      "path": "db/migrations/008_catalogue_identity_guard.sql",
+      "workingTreeSha256": "23f1bf0004d2b21251d3730b0a8280b3eefffba46203f8675e7f5bee62e287c9",
+      "lfWithoutBom": true
+    }
+  ],
+  "historicalEvidenceModified": false,
+  "editorial": {
+    "files": 37,
+    "findings": [],
+    "scope": "Archivos de texto nuevos/modificados y nombres; capturas de superficies propias"
+  },
+  "checks": [
+    {
+      "command": "npm run evidence",
+      "tests": 142,
+      "pass": 142,
+      "fail": 0,
+      "resultSha256": "d041a62b5d5eb48f246b8ee54599fd23b152614692084ff9917885cb04a3dce5",
+      "receiptSha256": "29934d137bad6a1d02327b605f93c95a0e72a6eb950e790c93aebeaeab02ff47",
+      "folder": "docs/evidence/integration-2026-12-17T11-36-25.430Z-24254991"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "command": "node scripts/check-catalogue-migration.mjs",
+      "exitCode": 0,
+      "folder": "docs/evidence/catalogue-migration-2026-12-17T11-41-08.913Z-783ae94e"
+    },
+    {
+      "command": "node scripts/check-migrations.mjs",
+      "exitCode": 0,
+      "folder": "docs/evidence/migration-compatibility-2026-12-17T11-41-13.422Z-19776503"
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check scripts/catalogue-ui-test.mjs; node --check tests/catalogue-ui.mjs; node --check scripts/evidence.mjs",
+      "exitCode": 0
+    }
+  ],
+  "integrationCommandClarification": {
+    "recordedTestCommandOmittedLastFile": true,
+    "actualArgv": "node --test --test-concurrency=1 --test-reporter=spec tests/integration.ts tests/price-decisions.ts tests/migration-fingerprints.ts tests/document-rectifications.ts tests/order-lifecycle.ts tests/catalogue-operations.ts",
+    "historicalReceiptUnchanged": true,
+    "generatorNowUsesSingleArgv": true,
+    "testsNotRepeatedForMetadataOnlyCorrection": true
+  },
+  "ui": {
+    "folder": "docs/evidence/catalogue-ui-2026-12-17T11-41-44.913Z",
+    "activation": "DOM",
+    "physicalKeyboardPending": true,
+    "finalViewport": 768,
+    "finalScrollWidth": 753,
+    "emptyFilterMessageVerified": true,
+    "finalVisibility": "hidden",
+    "finalDocumentHasFocus": true
+  },
+  "cleanup": {
+    "loggedOut": true,
+    "auxiliaryUrl": "http://127.0.0.1:3194/",
+    "auxiliaryTitle": "Compras, recepciones y conciliación",
+    "auxiliaryClosedAfterIdentityCheck": true,
+    "ownApiStopped": true,
+    "ownPostgresStopped": true,
+    "portsWithoutListeners": [
+      3193,
+      3194,
+      55473
+    ],
+    "privateAccessFileRemoved": true,
+    "pgdataPreserved": true
+  },
+  "pending": [
+    "Teclado físico con pestaña visible: filtros, listado/detalle, edición/confirmación, foco/error y cancelación/cierre",
+    "Ejecutores CDP completos",
+    "Respaldo, restauración, persistencia tras reinicios e instalación limpia; aceptación final posterior"
+  ],
+  "v1Closed": false
+}

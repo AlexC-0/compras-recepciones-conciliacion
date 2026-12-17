@@ -15,6 +15,18 @@ export const listingSchema = z
     status: z
       .enum(["all", "draft", "confirmed", "cancelled", "closed"])
       .default("all"),
+    supplierId: z.uuid().optional(),
+    q: z.string().trim().max(160).default(""),
+    situation: z
+      .enum([
+        "all",
+        "pending_receipt",
+        "pending_invoice",
+        "invoiced_unreceived",
+        "pending_price",
+        "ready_to_close",
+      ])
+      .default("all"),
     page: z.coerce.number().int().min(1).max(1000000).default(1),
     pageSize: z.coerce.number().int().min(1).max(50).default(20),
   })
@@ -79,6 +91,11 @@ export async function lifecycle(c: PoolClient, orderId: string) {
       transition: terminal?.id ?? null,
     }),
   );
+  const work = (
+    await c.query("SELECT ready_to_close FROM order_work WHERE id=$1", [
+      orderId,
+    ])
+  ).rows[0];
   const blockers: string[] = [];
   if (o.status !== "confirmed")
     blockers.push("Solo un pedido confirmado puede cerrarse.");
@@ -116,7 +133,7 @@ export async function lifecycle(c: PoolClient, orderId: string) {
     },
     revision,
     status: o.status,
-    readyToClose: blockers.length === 0,
+    readyToClose: work.ready_to_close,
     canCancel: cancellationBlockers.length === 0,
     blockers,
     cancellationBlockers,

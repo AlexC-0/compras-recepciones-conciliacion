@@ -1,0 +1,111 @@
+﻿{
+  "recordedAt": "2026-12-17T11:41:44.935Z",
+  "origin": "http://127.0.0.1:3194",
+  "database": "compras_test",
+  "browser": "Chrome 158.0.0.0 mediante conexión al navegador existente",
+  "system": "Windows 10 x64",
+  "activation": "Controles DOM nativos; validación y solicitudes reales",
+  "physicalKeyboard": {
+    "completed": false,
+    "documentVisibility": "hidden",
+    "documentHasFocus": false,
+    "matchingWindowsTitle": 0,
+    "pending": [
+      "Acceso a filtros mediante Tab",
+      "Listado y apertura de detalle mediante teclado",
+      "Edición y confirmación de formulario mediante teclado",
+      "Foco visible y mensajes de error con teclado",
+      "Panel de cancelación o cierre mediante teclado"
+    ],
+    "reason": "No se identifica una ventana Windows con el título del proyecto; no se actúa sobre ventanas inciertas"
+  },
+  "steps": {
+    "setup": {
+      "supplier": "1f3b5725-11cd-4533-943a-027f46ae9e63",
+      "product": "c2e4d05c-a31c-40ef-a19f-422ee0d87b04",
+      "name": "Suministros del catálogo 1797507194613",
+      "code": "BISAGRA-1797507194613",
+      "orders": [
+        {
+          "id": "55270a8f-287c-42b3-8d83-aa05e0b1f324",
+          "number": "1678",
+          "status": "confirmed"
+        },
+        {
+          "id": "1eaab5ee-abd8-4d5b-a3ca-bf17e1fc197e",
+          "number": "1679",
+          "status": "draft"
+        }
+      ],
+      "activation": "DOM"
+    },
+    "maintain": {
+      "historicalAgreementPreserved": true,
+      "staleConfirmationRejected": true,
+      "explicitReviewSaved": true,
+      "confirmedDraft": "1eaab5ee-abd8-4d5b-a3ca-bf17e1fc197e"
+    },
+    "availability": {
+      "inactiveReferenceExcluded": true,
+      "supplierReactivated": true,
+      "referenceRemainsInactive": true,
+      "history": 3
+    },
+    "filters": {
+      "combinedFilters": true,
+      "returnPreservesContext": true,
+      "emptyReadyToClose": true
+    },
+    "lost-response": {
+      "lostResponseRecovered": true,
+      "historyCount": 4,
+      "duplicateEffects": false
+    },
+    "receipt": {
+      "registeredReceiptAfterReferenceDeactivated": true,
+      "received": "4.000",
+      "catalogueNavigationVisible": 0
+    },
+    "invoice": {
+      "role": "Administración",
+      "invoiced": "6.000",
+      "invoicedUnreceived": "2.000",
+      "pendingDifference": "pending",
+      "catalogueNavigationVisible": 0
+    },
+    "late": {
+      "lateOrderResponseDiscarded": true,
+      "role": "Administración",
+      "query": "1678"
+    },
+    "pagination": {
+      "pageTwoReturnPreserved": true,
+      "selected": "Abrir pedido 2047",
+      "page": "Página anterior\nPágina 2 de 102 · 2037 pedidos\nPágina siguiente",
+      "queryResetsPage": "Página anterior\nPágina 1 de 102 · 2037 pedidos\nPágina siguiente"
+    }
+  },
+  "visual": {
+    "viewports": [
+      1440,
+      375
+    ],
+    "globalOverflow": false,
+    "tableScrolling": "Horizontal dentro de la tabla en móvil",
+    "physicalVisibility": false
+  },
+  "correctedAttempts": [
+    {
+      "failure": "Localizador exacto Elementos incluía el texto de las opciones",
+      "correction": "Nombres accesibles explícitos en selectores; recorrido nuevo completo"
+    },
+    {
+      "failure": "Vaciado de búsqueda no activó el cambio en la conexión oculta",
+      "correction": "Búsqueda de un espacio, normalizada a vacío por el servidor, y espera de respuesta"
+    },
+    {
+      "failure": "Localizador Nueva factura ficticia no coincidía con el botón",
+      "correction": "Uso del nombre vigente Nueva factura; registro posterior correcto"
+    }
+  ]
+}

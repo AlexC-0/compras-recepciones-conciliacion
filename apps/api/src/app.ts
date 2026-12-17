@@ -1,3 +1,12 @@
+import {
+  catalogueList,
+  catalogueSnapshot,
+  draftCatalogue,
+  sameVersions,
+  maintainCatalogue,
+  supplierChange,
+  productChange,
+} from "./catalogue.ts";
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import helmet from "helmet";
@@ -284,7 +293,12 @@ export function createApp(pool: Pool, options: Options) {
   app.get("/api/suppliers", async (req, res) => {
     await auth(pool, req, roles.purchase);
     res.json(
-      (await pool.query("SELECT id,name FROM suppliers ORDER BY name,id")).rows,
+      await transaction(pool, async (c) => {
+        await c.query(
+          "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY",
+        );
+        return catalogueList(c, "supplier", req.query);
+      }),
     );
   });
   app.post("/api/suppliers", async (req, res) => {
@@ -299,7 +313,10 @@ export function createApp(pool: Pool, options: Options) {
         null,
         async (c) => {
           const key = randomUUID();
-          await c.query("INSERT INTO suppliers VALUES($1,$2)", [key, b.name]);
+          await c.query("INSERT INTO suppliers(id,name) VALUES($1,$2)", [
+            key,
+            b.name,
+          ]);
           return { id: key, detail: b };
         },
       ),
@@ -308,7 +325,12 @@ export function createApp(pool: Pool, options: Options) {
   app.get("/api/products", async (req, res) => {
     await auth(pool, req, roles.purchase);
     res.json(
-      (await pool.query("SELECT * FROM products ORDER BY code,id")).rows,
+      await transaction(pool, async (c) => {
+        await c.query(
+          "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY",
+        );
+        return catalogueList(c, "product", req.query);
+      }),
     );
   });
   app.post("/api/products", async (req, res) => {
@@ -323,24 +345,70 @@ export function createApp(pool: Pool, options: Options) {
         null,
         async (c) => {
           const key = randomUUID();
-          await c.query("INSERT INTO products VALUES($1,$2,$3,$4,$5)", [
-            key,
-            b.supplierId,
-            normalize(b.code),
-            b.description,
-            b.unit,
-          ]);
+          await c.query(
+            "INSERT INTO products(id,supplier_id,code,description,unit) VALUES($1,$2,$3,$4,$5)",
+            [key, b.supplierId, normalize(b.code), b.description, b.unit],
+          );
           return { id: key, detail: b };
         },
       ),
     );
   });
+  for (const [suffix, kind, schema] of [
+    ["suppliers", "supplier", supplierChange],
+    ["products", "product", productChange],
+  ] as const) {
+    app.put("/api/" + suffix + "/:id", async (req, res) => {
+      await auth(pool, req, roles.purchase);
+      const key = parse(id, req.params.id),
+        body = parse(schema, req.body);
+      res.json(
+        await mutate(
+          req,
+          roles.purchase,
+          kind + ".maintain:" + key,
+          body,
+          null,
+          (c, a, operation) =>
+            maintainCatalogue(c, kind, key, body, a.id, operation),
+        ),
+      );
+    });
+    app.get("/api/" + suffix + "/:id/history", async (req, res) => {
+      await auth(pool, req, roles.purchase);
+      const key = parse(id, req.params.id);
+      res.json(
+        (
+          await pool.query(
+            "SELECT h.id,h.version,h.occurred_at,h.operation_id,h.before_value,h.after_value,u.display_name actor FROM catalogue_changes h JOIN users u ON u.id=h.actor_id WHERE h.entity_kind=$1 AND h.entity_id=$2 ORDER BY h.version",
+            [kind, key],
+          )
+        ).rows,
+      );
+    });
+  }
   async function saveLines(
     c: PoolClient,
     orderId: string,
     b: z.infer<typeof orderSchema>,
   ) {
     unique(b.lines.map((l) => l.productId));
+    const current = await catalogueSnapshot(
+      c,
+      b.supplierId,
+      b.lines.map((l) => l.productId),
+      true,
+    );
+    if (!current.available)
+      throw new Fault(
+        409,
+        "El proveedor o una referencia están inactivos. Revisa el borrador.",
+      );
+    if (b.catalogue && !sameVersions(b.catalogue, current.versions))
+      throw new Fault(
+        409,
+        "El catálogo cambió desde su consulta. Consulta los valores actuales y revisa el borrador.",
+      );
     const out = [];
     for (const l of b.lines) {
       const {
@@ -388,6 +456,10 @@ export function createApp(pool: Pool, options: Options) {
           l.subtotal,
         ],
       );
+    await c.query(
+      "INSERT INTO draft_catalogue(order_id,supplier_version,product_versions) VALUES($1,$2,$3) ON CONFLICT(order_id) DO UPDATE SET supplier_version=EXCLUDED.supplier_version,product_versions=EXCLUDED.product_versions",
+      [orderId, current.versions.supplier, current.versions.products],
+    );
     return { lines: out, total: total(out) };
   }
   app.get("/api/orders", async (req, res) => {
@@ -397,32 +469,52 @@ export function createApp(pool: Pool, options: Options) {
       await c.query(
         "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY",
       );
+      const base = "($1='compras' OR o.ever_confirmed)";
+      const args = [
+        actor.role,
+        query.status,
+        query.supplierId ?? null,
+        query.q,
+        query.situation,
+      ];
       const where =
-        "($1='compras' OR ever_confirmed) AND ($2='all' OR status=$2)";
-      const {
-        rows: [count],
-      } = await c.query(
-        "SELECT count(*)::int total FROM order_states WHERE " + where,
-        [actor.role, query.status],
-      );
-      const { rows: items } = await c.query(
-        "SELECT id,number,supplier_name,status,version,total,currency,ever_confirmed FROM order_states WHERE " +
-          where +
-          " ORDER BY number DESC,id DESC LIMIT $3 OFFSET $4",
-        [
-          actor.role,
-          query.status,
-          query.pageSize,
-          (query.page - 1) * query.pageSize,
-        ],
-      );
+        base +
+        " AND ($2='all' OR o.status=$2) AND ($3::uuid IS NULL OR o.supplier_id=$3) AND ($4='' OR strpos(lower(o.number::text||' '||o.supplier_name),lower($4))>0) AND ($5='all' OR CASE $5 WHEN 'pending_receipt' THEN w.pending_receipt WHEN 'pending_invoice' THEN w.pending_invoice WHEN 'invoiced_unreceived' THEN w.invoiced_unreceived WHEN 'pending_price' THEN w.pending_price WHEN 'ready_to_close' THEN w.ready_to_close ELSE false END)";
+      const from = "order_states o JOIN order_work w ON w.id=o.id";
+      const count = (
+        await c.query(
+          "SELECT count(*)::int total FROM " + from + " WHERE " + where,
+          args,
+        )
+      ).rows[0];
+      const totalPages = Math.max(1, Math.ceil(count.total / query.pageSize));
+      const page = Math.min(query.page, totalPages);
+      const items = (
+        await c.query(
+          "SELECT o.id,o.number,o.supplier_id,o.supplier_name,o.status,o.version,o.total,o.currency,o.ever_confirmed FROM " +
+            from +
+            " WHERE " +
+            where +
+            " ORDER BY o.number DESC,o.id DESC LIMIT $6 OFFSET $7",
+          [...args, query.pageSize, (page - 1) * query.pageSize],
+        )
+      ).rows;
+      const suppliers = (
+        await c.query(
+          "SELECT supplier_id id,supplier_name name FROM (SELECT DISTINCT ON(o.supplier_id) o.supplier_id,o.supplier_name,o.number FROM order_states o WHERE " +
+            base +
+            " ORDER BY o.supplier_id,o.number DESC,o.id DESC) authorized ORDER BY supplier_name,supplier_id",
+          [actor.role],
+        )
+      ).rows;
       return {
         items,
         total: count.total,
-        page: query.page,
+        page,
         pageSize: query.pageSize,
-        totalPages: Math.max(1, Math.ceil(count.total / query.pageSize)),
+        totalPages,
         status: query.status,
+        suppliers,
       };
     });
     res.json(result);
@@ -528,6 +620,18 @@ export function createApp(pool: Pool, options: Options) {
             "SELECT * FROM order_lines WHERE order_id=$1",
             [key],
           );
+          const catalogue = await draftCatalogue(
+            c,
+            key,
+            o.supplier_id,
+            lines.map((l) => l.product_id),
+            true,
+          );
+          if (!catalogue.available || catalogue.stale)
+            throw new Fault(
+              409,
+              "El catálogo cambió o está inactivo. Consulta los valores actuales, revisa y guarda expresamente el borrador antes de confirmar.",
+            );
           if (!lines.length || lines.length > 200 || total(lines) !== o.total)
             throw new Fault(400, "El pedido no es válido.");
           await c.query(
@@ -731,6 +835,15 @@ export function createApp(pool: Pool, options: Options) {
         reconciliation,
         events,
         priceDecisions: decisions,
+        catalogue:
+          o.status === "draft"
+            ? await draftCatalogue(
+                c,
+                key,
+                o.supplier_id,
+                lines.map((l) => l.product_id),
+              )
+            : null,
         lifecycle: await lifecycle(c, key),
         orderRevision: await orderRevision(c, key),
         operationalTotals: {
