@@ -30,16 +30,100 @@ test("Recursos nuevos permanecen dentro del directorio propio; origen y rutas ex
     resolve(folder, "propio"),
   );
 });
-test("Variables privadas de base y aplicación no se heredan a instalaciones o procesos hijos", () => {
-  const old = process.env.COMPRAS_DATABASE_URL;
-  process.env.COMPRAS_DATABASE_URL = "valor-no-publico";
+test("Entorno mínimo conserva variables del sistema con sus nombres y valores originales", () => {
+  const system = {
+    Path: "ruta-ficticia-de-herramientas",
+    SystemRoot: "sistema-ficticio",
+    WINDIR: "sistema-ficticio",
+    ComSpec: "interprete-ficticio",
+    PATHEXT: ".EXE;.CMD",
+    TEMP: "temporales-ficticios",
+    TMP: "temporales-ficticios",
+    TMPDIR: "temporales-ficticios",
+    USERPROFILE: "perfil-ficticio",
+    APPDATA: "datos-ficticios",
+    LOCALAPPDATA: "datos-locales-ficticios",
+    HOME: "perfil-ficticio",
+    LANG: "es_ES.UTF-8",
+    TZ: "Europe/Madrid",
+  };
+  assert.deepEqual(cleanEnv(system), system);
+  assert.deepEqual(
+    cleanEnv({ path: "herramientas", systemroot: "sistema", temp: "temporal" }),
+    { path: "herramientas", systemroot: "sistema", temp: "temporal" },
+  );
+});
+
+test("Entorno mínimo descarta configuración privada conocida y variables ajenas no enumeradas", () => {
+  const names = [
+    "COMPRAS_DATABASE_URL",
+    "PGPASSWORD",
+    "PGPASSFILE",
+    "PGSERVICE",
+    "DOCUMENT_ARCHIVE_KEY",
+    "DATABASE_URL",
+    "NODE_OPTIONS",
+    "NODE_PATH",
+    "NODE_ENV",
+    "WAREHOUSE_ACCESS_TOKEN",
+    "SUPPLIER_PRIVATE_SETTING",
+    "UNRELATED_SERVICE_CONFIG",
+    "npm_config_registry",
+    "HTTPS_PROXY",
+  ];
+  const environment = Object.fromEntries(
+    names.map((name) => [name, "valor-ficticio"]),
+  );
+  assert.deepEqual(cleanEnv(environment), {});
+  const before = { ...environment };
+  cleanEnv(environment);
+  assert.deepEqual(environment, before, "No modificar el entorno recibido");
+});
+
+test("Proceso hijo real recibe el entorno mínimo y ejecuta Node, npm y herramientas del sistema", () => {
+  const injected = {
+    COMPRAS_DATABASE_URL: "conexion-ficticia",
+    PGPASSWORD: "clave-ficticia",
+    DOCUMENT_ARCHIVE_KEY: "archivo-ficticio",
+    WAREHOUSE_ACCESS_TOKEN: "token-ficticio",
+    SUPPLIER_PRIVATE_SETTING: "ajuste-ficticio",
+    UNRELATED_SERVICE_CONFIG: "servicio-ficticio",
+    DATABASE_URL: "conexion-ficticia",
+    NODE_OPTIONS: "--opcion-ficticia-no-valida",
+    NODE_PATH: "modulos-ficticios",
+    NODE_ENV: "entorno-ficticio",
+  };
+  const previous = Object.fromEntries(
+    Object.keys(injected).map((name) => [name, process.env[name]]),
+  );
+  const log = resolve(folder, "child-environment.json");
   try {
-    assert.equal(cleanEnv().COMPRAS_DATABASE_URL, undefined);
+    Object.assign(process.env, injected);
+    const code = [
+      "const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');",
+      "const denied=" + JSON.stringify(Object.keys(injected)) + ";",
+      "for(const name of denied)assert.equal(process.env[name],undefined);",
+      "assert.ok(process.env.PATH||process.env.Path);assert.ok(fs.existsSync(process.env.TEMP||process.env.TMP||process.env.TMPDIR));",
+      "cp.execFileSync(process.execPath,['-e','process.exit(0)'],{windowsHide:true,stdio:'ignore'});",
+      "const npm=path.join(path.dirname(process.execPath),'node_modules/npm/bin/npm-cli.js');assert.ok(fs.existsSync(npm));cp.execFileSync(process.execPath,[npm,'--version'],{windowsHide:true,stdio:'ignore'});",
+      "if(process.platform==='win32'){assert.ok(process.env.SystemRoot||process.env.SYSTEMROOT);cp.execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command','exit 0'],{windowsHide:true,stdio:'ignore'});}",
+      "console.log(JSON.stringify({privateVariablesAbsent:true,systemVariablesAvailable:true,nodeExecuted:true,npmExecuted:true,systemToolExecuted:process.platform==='win32'}));",
+    ].join("\n");
+    privateCommand(process.execPath, ["-e", code], log);
+    const result = JSON.parse(readFileSync(log, "utf8"));
+    assert.equal(result.privateVariablesAbsent, true);
+    assert.equal(result.systemVariablesAvailable, true);
+    assert.equal(result.nodeExecuted, true);
+    assert.equal(result.npmExecuted, true);
+    assert.equal(result.systemToolExecuted, process.platform === "win32");
   } finally {
-    if (old === undefined) delete process.env.COMPRAS_DATABASE_URL;
-    else process.env.COMPRAS_DATABASE_URL = old;
+    for (const [name, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    }
   }
 });
+
 test("Respaldo inexistente o sin finalización rechazado antes de herramientas", () => {
   assert.throws(() => validateArchive(entry, folder), /inexistente/);
   assert.throws(

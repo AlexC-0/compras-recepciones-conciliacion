@@ -2,6 +2,8 @@
 
 Aplicación local para preparar pedidos, registrar recepciones parciales y facturas ficticias, conciliar cada línea, justificar diferencias de precio, rectificar documentos mediante anulación y sustituto y completar el ciclo operativo con cancelación y cierre. React y TypeScript, API Express y PostgreSQL real. Moneda única EUR; las facturas no tienen validez fiscal.
 
+La V1 tiene el alcance local completado y aceptado sobre e06c7a8152e034574da28e945de99cc422bff13d. La corrección final del entorno y la consolidación documental permanecen como cambios locales pendientes de publicación manual. No hay despliegue externo.
+
 ## Requisitos comprobados
 
 Windows 10 Home x64 (10.0.19045), Node.js 24.13.0, npm 11.6.2 y Git 2.56.1. El archivo de bloqueo conserva las versiones instaladas. No se modificaron dependencias para incorporar justificaciones, rectificaciones, ciclo operativo y mantenimiento del catálogo.
@@ -92,7 +94,7 @@ Compras mantiene proveedores, referencias y borradores y confirma, cancela o cie
 
 Sesiones persistidas en PostgreSQL, cookies HttpOnly y SameSite=Strict, vencimiento de ocho horas, hash scrypt, límite de intentos y comprobación de origen/cabecera y token CSRF. En HTTP local se utiliza `COMPRAS_SECURE_COOKIE=false`. HTTPS o `NODE_ENV=production` exigen cookie Secure. El despliegue externo queda fuera del alcance local.
 
-La V1 sigue abierta: queda la revisión posterior del candidato y sus evidencias después del commit/push manual. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
+La V1 queda cerrada en su alcance local. La publicación y revisión funcional de la base e06c7a8152e034574da28e945de99cc422bff13d están contrastadas; el cambio final de mantenimiento/documentación sigue sin commit. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
 
 ## Catálogo y consulta operativa
 
@@ -112,7 +114,7 @@ GET /api/orders añade supplierId opcional, q hasta 160 caracteres y situation=a
 
 Migraciones nuevas 007 y 008: actividad/versiones, historial, versiones de borradores y criterio operativo compartido; corrección posterior de la protección de identidad con ramas SQL separadas por tipo. Las migraciones ya aplicadas, incluidas 007 y sus huellas, permanecen intactas. No se modifican 001–006 ni la compatibilidad acotada de 001/002.
 
-Comprobación del 17 de diciembre de 2026: 142/142 pruebas de integración, tipos y compilación correctos. Conservación y reejecución del catálogo: node scripts/check-catalogue-migration.mjs. Recorridos DOM y capturas del catálogo/listado comprobados; teclado físico visible pendiente. Estado y evidencias en docs/STATUS.md. La V1 sigue abierta.
+Comprobación del 17 de diciembre de 2026: 142/142 pruebas de integración, tipos y compilación correctos. Conservación y reejecución del catálogo: node scripts/check-catalogue-migration.mjs. En ese corte quedaron pendientes el teclado visible y la aceptación. Las verificaciones posteriores y el cierre local vigente constan en docs/STATUS.md.
 
 ## Persistencia y recuperación local
 
@@ -131,4 +133,8 @@ La regresión se ejecutó sobre la copia independiente: 142/142 correctas. Doce 
 
 El pendiente de teclado del 17 de diciembre quedó resuelto con Chrome visible y Windows SendInput: filtros, detalle/retorno, error y foco, edición/confirmación y cancelación con motivo/casilla. Las evidencias distinguen preparación DOM, capturas y teclas reales. Los ejecutores alternativos completos mediante CDP siguen sin ejecutarse.
 
-[Guía de recuperación](docs/RECOVERY.md), [matriz de aceptación](docs/ACCEPTANCE.md) y [estado/evidencias](docs/STATUS.md) contienen comandos, recursos y límites. No se declara cerrada la V1: falta revisar el candidato después de su commit/push manual.
+[Guía de recuperación](docs/RECOVERY.md), [matriz de aceptación](docs/ACCEPTANCE.md) y [estado/evidencias](docs/STATUS.md) contienen comandos, recursos y límites. El alcance local de V1 está aceptado; queda publicar manualmente esta corrección final y su documentación. Esa publicación no representa un despliegue.
+
+La limpieza del entorno de recuperación hereda únicamente una lista explícita de variables del sistema, conservando nombres y valores. Descarta por defecto configuración privada o ajena; cada herramienta añade después su configuración local explícita. La corrección final pasó sintaxis y 8/8 unidades, incluido un hijo real que ejecutó Node, npm y PowerShell con ese entorno. Las 142 pruebas de regresión, las 12 de recuperación y los recorridos de navegador son evidencias anteriores contrastadas, no repetidas en este cierre.
+
+[Ficha de evidencia](docs/EVIDENCE_SHEET.md): alcance, tecnologías, decisiones y referencias de pruebas para consulta y reutilización.

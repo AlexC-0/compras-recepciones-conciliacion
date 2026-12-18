@@ -1,12 +1,16 @@
-﻿# Estado técnico
+# Estado técnico
 
-## Candidato y estado Git
+## Cierre local y estado Git
 
-Raíz comprobada: C:/Users/kaosk/source/repos/compras-recepciones-conciliacion. Rama main. HEAD inicial y main remoto: 1efbd170fa500fab4c21815f2974fee61063ae2d. Origin: https://github.com/AlexC-0/compras-recepciones-conciliacion.git. Árbol limpio al comenzar el 18 de diciembre de 2026; no había cambios posteriores que conservar. Las herramientas de recuperación y esta documentación son cambios locales sin staging, commit ni push. No se crearon remotos, publicaciones ni despliegues.
+Raíz comprobada: C:/Users/kaosk/source/repos/compras-recepciones-conciliacion. Rama main. HEAD y main remoto: e06c7a8152e034574da28e945de99cc422bff13d. Origin: https://github.com/AlexC-0/compras-recepciones-conciliacion.git. Árbol limpio al iniciar la consolidación del 18 de diciembre de 2026; no había cambios posteriores que conservar. La aceptación funcional de esta base publicada está contrastada y el alcance local de V1 queda cerrado.
+
+La corrección final de cleanEnv, sus pruebas y la documentación son cambios locales sin staging, commit ni push. Su publicación manual permanece pendiente, sin hash futuro asignado. No se crearon remotos ni se publicaron servicios; no existe despliegue externo.
+
+La correspondencia revisada comprende los 78 archivos del inventario final, considerando ocho diferencias de salto de línea final. El recibo original conserva su candidato y estado históricos. La aceptación de la base publicada y esta corrección posterior se registran por separado en docs/evidence/local-acceptance-2026-12-18T15-25-29.698Z-230b8a56/run.json.
 
 La aplicación mantiene el alcance funcional publicado: acceso con tres perfiles, catálogo/versiones, pedidos, acuerdos congelados, documentos parciales, conciliación, decisiones, rectificaciones, terminales y filtros. Las migraciones 001–008 y la compatibilidad acotada de sus huellas se conservan. No se cambia código de negocio ni dependencias para recuperar datos.
 
-## Recuperación comprobada
+## Recuperación comprobada anteriormente
 
 | Recorrido                                     | Resultado real                                                                                                                                                                          |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,7 +29,7 @@ La aplicación mantiene el alcance funcional publicado: acceso con tres perfiles
 | Regresión independiente                       | 142/142 correctas, cero fallos, omisiones o cancelaciones; testCommand deriva de los argumentos reales                                                                                  |
 | Pruebas de recuperación                       | 12/12 correctas, incluidas comprobaciones reales de identidad, propósito, destino no vacío, archivo alterado/incompleto/no legible y preservación antes/después                         |
 | Interfaz en restauración e instalación limpia | Acceso, documentos, históricos, filtros y retorno, terminales y operación nueva comprobados                                                                                             |
-| Teclado visible pendiente                     | Completado mediante Windows SendInput: filtros, detalle/retorno, error/corrección, guardado/confirmación y cancelación con motivo/casilla; 133 eventos confiables, visibles y enfocados |
+| Teclado visible completado                    | Completado mediante Windows SendInput: filtros, detalle/retorno, error/corrección, guardado/confirmación y cancelación con motivo/casilla; 133 eventos confiables, visibles y enfocados |
 
 Los ocho casos ficticios representan borrador con versiones del catálogo, documentos parciales, aceptación vigente, aceptación que requiere revisión, cadena con dos sustituciones y un documento activo, cancelación desde borrador, cancelación desde confirmado y cierre. Incluyen referencia inactiva, mantenimiento auditado, una cuenta ficticia inactiva y un recibo idempotente conocido. Las referencias y fotografías completas quedan privadas.
 
@@ -46,7 +50,7 @@ Cada clúster conserva compras_dev/compras_test, compras_owner/compras_runtime, 
 
 Al inicio no había API ni PostgreSQL propios escuchando. Al finalizar quedan detenidos APIs y clústeres de ensayo y el origen vuelve a estar detenido. Se conservan PGDATA, configuración, respaldos y sus materiales de acceso. Las dos auxiliares de navegador se identificaron por URL/título, se cerraron después de cerrar sesión y no se cerraron otras pestañas, ventanas o contextos. Los archivos efímeros de autenticación fueron eliminados.
 
-## Comandos ejecutados y evidencias
+## Comandos y evidencias de la recuperación anterior
 
 - powershell.exe -NoProfile -File scripts/install-postgres-client.ps1: clientes 18.7 comprobados; ZIP de EDB con SHA-256 fijado, sin instalación global.
 - node scripts/verify-recovery.mjs: preparación, reinicios, respaldo y destino vacío; ensayo corregido conservado.
@@ -65,7 +69,7 @@ Evidencias principales:
 - docs/evidence/recovery-2026-12-18T13-47-36.316Z-14d14730: conclusión automática, salida de regresión independiente y pruebas locales.
 - docs/evidence/recovery-interface-2026-12-18T14-14-36.191Z: interfaz de ambas instalaciones, registro de teclado y capturas.
 
-Los informes se enlazan mediante resumedFrom/previousEvidence y conservan sus instantes originales. Las comprobaciones ya correctas no se presentan como repetidas durante una continuación. Los resultados históricos del catálogo siguen acreditando su ejecución anterior; la regresión de 142 sí se repitió ahora en la instalación independiente.
+Los informes se enlazan mediante resumedFrom/previousEvidence y conservan sus instantes originales. Las comprobaciones ya correctas no se presentan como repetidas durante una continuación. Los resultados históricos del catálogo siguen acreditando su ejecución anterior; la regresión de 142 se ejecutó entonces en la instalación independiente. No se repitió durante esta consolidación.
 
 ## Correcciones conservadas
 
@@ -75,12 +79,36 @@ La API auxiliar se mantiene en una terminal abierta hasta su parada explícita; 
 
 ## Aceptación y límites
 
-La matriz vigente está en ACCEPTANCE.md y los procedimientos en RECOVERY.md. El candidato queda preparado para revisión posterior al commit/push manual. La V1 no se declara cerrada.
+La matriz vigente está en ACCEPTANCE.md y los procedimientos en RECOVERY.md. El alcance local de V1 queda completado y aceptado sobre la base publicada indicada. La publicación pendiente afecta solo a la corrección final y la documentación; no reabre la aceptación funcional contrastada.
 
 El recorrido físico pendiente está resuelto para los controles solicitados en Chrome 158 visible. No equivale a una auditoría exhaustiva de accesibilidad. Los ejecutores alternativos completos mediante CDP permanecen sin ejecutar; se usaron la conexión disponible y el teclado nativo de Windows. No se acreditan otros sistemas operativos, despliegue externo, usuarios de producción ni capacidad no medida.
 
-Las fuentes finales se contrastan con sus copias independientes. La aplicación y sus migraciones usadas por las 142 pruebas permanecen iguales; las adiciones posteriores son herramientas de comprobación, recopilación y documentación, verificadas de forma acotada. Los informes distinguen el inventario inicial de ejecución del inventario final entregado.
+Las fuentes de la base aceptada se contrastaron con sus copias independientes. La aplicación y sus migraciones usadas por las 142 pruebas permanecen iguales; el cambio posterior queda limitado a herramientas, pruebas acotadas y documentación. Los informes distinguen el inventario inicial de ejecución del inventario final entregado.
 
 Evidencia adicional de permisos: docs/evidence/recovery-permissions-2026-12-18T14-23-04.210Z. Las ACL normalizadas coinciden en ambas bases de los tres clústeres y el origen conserva su estado preparado. Pruebas de rechazo y conservación: docs/evidence/recovery-safety-2026-12-18T14-27-42.852Z (12/12).
 
 Continuidad de sesión contrastada por HTTP: la cookie del origen sigue válida después de sus reinicios (200) y no autentica en la restauración (401), sin crear otra sesión para comprobarlo. Evidencia: docs/evidence/session-recovery-2026-12-18T14-29-18.471Z.
+
+## Corrección final y comprobaciones de esta consolidación
+
+cleanEnv sustituye un filtro por prefijos por una lista explícita de variables básicas del sistema permitidas. Se comparan los nombres sin distinguir mayúsculas; se conservan nombres y valores originales. Cualquier otra variable se descarta, incluidas opciones Node y configuración de otras aplicaciones. privateCommand usa esta política por defecto; pgEnvironment añade expresamente su archivo privado de acceso y su tiempo de conexión, y startApi incorpora su configuración local explícita.
+
+Comprobaciones ejecutadas:
+
+| Comando                                                                               | Resultado                                             |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| npx --no-install prettier --write scripts/recovery-tools.mjs tests/recovery-tools.mjs | Dos archivos formateados                              |
+| node --check scripts/recovery-tools.mjs                                               | Salida 0                                              |
+| node --test tests/recovery-tools.mjs                                                  | 8/8 correctas, cero fallos, omisiones o cancelaciones |
+
+Las ocho unidades comprueban conservación de variables del sistema, rechazo por defecto de configuración privada/ajena, ausencia de mutación del mapa recibido y las protecciones existentes de rutas, archivos, fallo de herramienta y comparación. Una unidad ejecuta un hijo real mediante privateCommand: confirma ausencia de variables ficticias inyectadas, disponibilidad del entorno básico y ejecución correcta de Node, npm y PowerShell. No se imprimieron valores del entorno.
+
+Evidencia acotada: docs/evidence/local-acceptance-2026-12-18T15-25-29.698Z-230b8a56/run.json. Registra resultados observados, huellas del módulo/pruebas y referencias históricas. Las 142 pruebas de regresión, las doce de recuperación con destino, los reinicios, restauraciones e interfaz no se repitieron. No hubo cambios de dependencias, migraciones o negocio que exigieran ampliarlas. No se arrancaron PostgreSQL, API o navegador; bases, respaldos, configuración e instalaciones de ensayo se conservan.
+
+## Límites vigentes
+
+Aplicación y validación locales en Windows x64. Facturas ficticias sin validez fiscal; solo EUR. Cantidades NUMERIC(12,3), precios NUMERIC(14,4), importes NUMERIC(24,2), cadenas decimales y redondeo por línea con empate alejándose de cero. Sin pagos, contabilidad completa ni ERP externo. No se acreditan usuarios de producción, capacidad no medida, auditoría exhaustiva de accesibilidad o rendimiento. Los ejecutores alternativos completos mediante CDP no se ejecutaron; los recorridos reales mediante la conexión disponible y teclado Windows sí constan en las evidencias anteriores.
+
+La ficha breve reutilizable está en EVIDENCE_SHEET.md. El cierre local no autoriza eliminar los recursos conservados. No quedan bloqueos técnicos dentro del alcance aceptado; queda la publicación manual de estos cambios y su comprobación posterior, sin despliegue.
+
+Revisión final: node --check tests/recovery-tools.mjs y git diff --check terminaron con salida 0. Se aplicó Prettier a los ocho documentos afectados. La revisión editorial de nombres, contenidos y textos para GitHub Desktop no encontró referencias privadas ni firmas ajenas al dominio. HEAD y main remoto se mantuvieron en la base aceptada; el índice continúa vacío.

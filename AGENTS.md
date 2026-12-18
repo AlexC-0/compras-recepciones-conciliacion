@@ -29,7 +29,7 @@
 - Comparar versión documental y revisión operativa del pedido bajo la cabecera bloqueada. Anulación/sustituto, cambios de sustento, vínculo, evento y resultado idempotente se confirman juntos. Compartir el identificador de operación.
 - Factura anulada: historial consultable sin efecto operativo ni nuevas aceptaciones/reaperturas. Registrar anulación y sustituto en recordSupportChange solo para sus líneas; replays y rechazos no incrementan revisiones.
 - Conservar inmutables document_annulments y document_substitutions. No modificar migraciones 001–005 aplicadas. Verificar conservación con node scripts/check-rectifications-migration.mjs y compatibilidad con node scripts/check-migrations.mjs.
-- Cancelación y cierre son transiciones terminales. Mantener la V1 abierta hasta completar los criterios operativos y de aceptación restantes.
+- Cancelación y cierre son transiciones terminales. Distinguir las transiciones terminales del cierre de versión; el alcance local de V1 está completado y aceptado.
 
 - Estados funcionales desde order_states: borrador, confirmado, cancelado y cerrado. orders conserva el acuerdo original; no permitir UPDATE de confirmados para cambiar estados. order_transitions es inmutable y único por pedido.
 - Solo Compras cancela y cierra. Cancelar exige motivo recortado de 1 a 1000 caracteres y ausencia de documentos activos; cerrar exige confirmación explícita, cantidades exactas y precios coincidentes o aceptaciones vigentes por cada factura activa.
@@ -39,7 +39,7 @@
 - Listado paginado de servidor con orden estable; conservar filtro/página al volver y descartar respuestas tardías de filtros o cuentas anteriores. No volver al recorte silencioso en 200 ni filtrar solo los registros cargados.
 - Mantener la instancia del panel de ciclo y el intento al consultar un estado terminal para recuperar respuestas perdidas sin reactivar pedidos. Documentos anulados terminales son históricos, sin sustitución ejecutable.
 - Conservar migraciones 001–006 aplicadas. Verificar conservación con node scripts/check-order-lifecycle-migration.mjs y compatibilidad histórica sin ampliar excepciones.
-- La V1 sigue abierta hasta la revisión posterior del candidato publicado. Persistencia, recuperación, instalación independiente y teclado visible comprobados el 18 de diciembre de 2026; conservar la matriz de aceptación.
+- V1 cerrada en su alcance local, con aceptación funcional contrastada sobre e06c7a8152e034574da28e945de99cc422bff13d. Conservar matriz y evidencias; distinguir los cambios locales posteriores, su publicación manual y cualquier despliegue externo.
 
 - Catálogo: solo Compras cambia nombre de proveedor, descripción o actividad. Pertenencia/código/unidad son estables; no eliminar ni liberar códigos inactivos. Disponibilidad exige proveedor y referencia activos sin propagar marcas propias.
 - Mantenimiento con versión esperada, catálogo/historial/evento/recibo en un cliente y transacción; autorizar antes de replay. Historial inmutable y permisos UPDATE por columnas, sin DELETE/TRUNCATE.
@@ -47,7 +47,7 @@
 - Bloqueos: clave, cabecera de pedido si procede, proveedor, referencias ordenadas. Mantenimiento no espera cabeceras; referencia toma proveedor antes de su fila. No sustituir PostgreSQL por bloqueos en memoria.
 - order_work comparte preparación del cierre con listado, detalle y trigger. Filtros y opciones parten de pedidos autorizados antes de recuentos y páginas; solo documentos activos y confirmados operativos para trabajo pendiente.
 - Conservar migraciones 001–008 aplicadas. Verificar node scripts/check-catalogue-migration.mjs y compatibilidad histórica. La corrección de 008 no reescribe 007. Seed aditivo sin tocar catálogo mantenido.
-- Mantener las 142 pruebas y evidencias independientes. Distinguir activación DOM, revisión de capturas y teclado físico visible; este último permanece pendiente si no se identifica/restaura la ventana autorizada.
+- Mantener las 142 pruebas y evidencias independientes. El recorrido de teclado visible quedó comprobado; en comprobaciones futuras distinguir DOM, capturas y teclas, y registrar cualquier punto que no pueda verificarse.
 
 - Recuperación local: scripts/recovery*.mjs y verify-recovery.mjs. Respaldos, configuraciones, credenciales e instantáneas completas solo en .local ignorado. No añadir endpoints públicos ni mostrar conexiones/contraseñas/cookies.
 - Conservar el origen. Destinos nuevos y vacíos, PGDATA/identificador propios, marcador de ensayo y propósito verificados. Clústeres secuenciales en loopback 55473; sin --clean, borrados, reinicializaciones o disparadores deshabilitados.
@@ -58,3 +58,6 @@
 - Mantener las 142 pruebas de regresión; ejecutar la batería sobre instalación independiente y conservar pruebas de recuperación separadas. Un argv real alimenta testCommand. No repetir baterías correctas por cambios exclusivamente documentales o de recopilación.
 - recovery-serve conserva un registro de PID/ejecutable/comando/creación y verifica identidad de clúster antes de parar. Cerrar solo auxiliares propias identificadas por URL/título y eliminar únicamente archivos efímeros propios de acceso.
 - Windows SendInput solo sobre la única ventana Chrome propia acreditada. No confundir preparación DOM/clics/capturas con teclas nativas. Conservar evidencia de foco, visibilidad, validación y cancelación; si la identidad/foco no puede comprobarse, registrar el punto pendiente.
+
+- cleanEnv usa una lista explícita de variables del sistema permitidas, sin dependencias de nombres de otras aplicaciones. No heredar configuración privada o ajena; añadir solo la configuración explícita de cada herramienta. Conservar las comprobaciones unitarias y de proceso hijo.
+- El cierre local no autoriza eliminar bases, respaldos, configuraciones ni instalaciones de ensayo. No repetir baterías correctas por cambios editoriales; aplicar comprobaciones acotadas al riesgo de cada mantenimiento.

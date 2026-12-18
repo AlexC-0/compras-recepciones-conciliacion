@@ -1,0 +1,127 @@
+{
+  "recordedAt": "2026-12-18T15:25:29.708Z",
+  "scope": "Cierre local V1 y corrección acotada del entorno de herramientas",
+  "base": {
+    "branch": "main",
+    "head": "e06c7a8152e034574da28e945de99cc422bff13d",
+    "remoteHead": "e06c7a8152e034574da28e945de99cc422bff13d",
+    "origin": "https://github.com/AlexC-0/compras-recepciones-conciliacion.git",
+    "initialWorkingTree": "clean",
+    "functionalAcceptance": "contrastada",
+    "inventoryReview": {
+      "files": 78,
+      "finalNewlineDifferences": 8,
+      "basis": "Correspondencia de la base publicada contrastada en la aceptación; no nueva ejecución de recuperación"
+    }
+  },
+  "localClosure": "accepted",
+  "publication": {
+    "currentChanges": "pending-manual",
+    "futureCommit": null,
+    "externalDeployment": "not-performed"
+  },
+  "environmentPolicy": "Lista explícita de variables del sistema; resto descartado; configuración de herramienta explícita",
+  "observedCommands": [
+    {
+      "command": "npx --no-install prettier --write scripts/recovery-tools.mjs tests/recovery-tools.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check scripts/recovery-tools.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node --test tests/recovery-tools.mjs",
+      "exitCode": 0,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "command": "npx --no-install prettier --write README.md AGENTS.md docs/STATUS.md docs/ACCEPTANCE.md docs/DEMO.md docs/PROJECT_BRIEF.md docs/RECOVERY.md docs/EVIDENCE_SHEET.md",
+      "exitCode": 0
+    },
+    {
+      "command": "node --check tests/recovery-tools.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "resultRecording": "Resultados observados en esta ejecución, registrados después de finalizar los comandos. No es una nueva ejecución ni una transcripción de salida completa.",
+  "childProcess": {
+    "privateVariablesAbsent": true,
+    "systemVariablesAvailable": true,
+    "nodeExecuted": true,
+    "npmExecuted": true,
+    "systemToolExecuted": true,
+    "systemTool": "PowerShell",
+    "logContent": "Solo indicadores booleanos; no valores del entorno"
+  },
+  "tools": {
+    "node": "v24.13.0",
+    "npm": "11.6.2",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "sources": [
+    {
+      "path": "scripts/recovery-tools.mjs",
+      "bytes": 26761,
+      "sha256": "6216548e83736256efedfc3f9303e4527e5db93f132a8f9bd10c175849a92e7e"
+    },
+    {
+      "path": "tests/recovery-tools.mjs",
+      "bytes": 6998,
+      "sha256": "3cf2933097b3d21c837b51bb2412d7a08ca2c0bad03da401726115184bf7341f"
+    }
+  ],
+  "previousEvidence": {
+    "independentRegression": "docs/evidence/recovery-2026-12-18T13-47-36.316Z-14d14730/independent-regression/run.json",
+    "recoverySafety": "docs/evidence/recovery-safety-2026-12-18T14-27-42.852Z/run.json",
+    "restartAndBackup": "docs/evidence/recovery-2026-12-18T13-40-25.511Z-2cdf6b54/run.json",
+    "restore": "docs/evidence/recovery-2026-12-18T13-43-36.940Z-66bf6690/run.json",
+    "keyboard": "docs/evidence/recovery-interface-2026-12-18T14-14-36.191Z/run.json",
+    "permissions": "docs/evidence/recovery-permissions-2026-12-18T14-23-04.210Z/run.json",
+    "sessions": "docs/evidence/session-recovery-2026-12-18T14-29-18.471Z/run.json",
+    "finalInventory": "docs/evidence/recovery-final-2026-12-18T14-31-50.302Z/run.json"
+  },
+  "notRepeated": [
+    "142-prueba regresión",
+    "12-prueba recuperación con destino",
+    "PostgreSQL y API",
+    "restauración completa",
+    "navegador y teclado"
+  ],
+  "preservation": "Sin cambios de negocio, dependencias, migraciones, evidencias históricas, bases, respaldos o configuración privada",
+  "limitations": [
+    "Windows x64 local",
+    "EUR y facturas ficticias sin validez fiscal",
+    "Sin pagos, contabilidad completa o ERP externo",
+    "Sin usuarios productivos ni capacidad no medida",
+    "Sin auditoría exhaustiva de accesibilidad/rendimiento",
+    "Ejecutores alternativos completos CDP no ejecutados"
+  ],
+  "finalReview": {
+    "recordedAt": "2026-12-18T15:27:04.846Z",
+    "branch": "main",
+    "head": "e06c7a8152e034574da28e945de99cc422bff13d",
+    "remote": "https://github.com/AlexC-0/compras-recepciones-conciliacion.git",
+    "remoteHead": "e06c7a8152e034574da28e945de99cc422bff13d",
+    "indexEmpty": true,
+    "historicalEvidenceAndMigrationsUnmodified": true,
+    "businessAndDependenciesUnmodified": true,
+    "editorial": {
+      "affectedFiles": 11,
+      "namesAndContentsChecked": true,
+      "publicationTextsChecked": true,
+      "findings": 0
+    },
+    "referencedEvidenceExists": true,
+    "sourceHashesMatchVerifiedTests": true
+  }
+}

@@ -81,11 +81,11 @@ Cancelado y Cerrado son terminales: permiten consulta y recuperación autorizada
 
 El listado filtra en servidor por estado y pagina con orden estable. GET /api/orders devuelve un objeto con items, total, page, pageSize, totalPages y status; admite status=all|draft|confirmed|cancelled|closed, page positivo y pageSize de 1 a 50, por defecto 20. La autorización se aplica antes de contar y paginar. La interfaz muestra páginas y recuento y conserva filtro/página al volver del detalle.
 
-## Evolución pendiente de V1
+## Alcance local V1 aceptado
 
-Persistencia, respaldo, restauración, instalación independiente y recorrido de teclado visible comprobados el 18 de diciembre de 2026. La revisión posterior del candidato publicado determinará la aceptación final; la V1 permanece abierta.
+Persistencia, respaldo, restauración, instalación independiente y recorrido de teclado visible comprobados el 18 de diciembre de 2026. La aceptación funcional de la base publicada e06c7a8152e034574da28e945de99cc422bff13d está contrastada y permite cerrar el alcance local de V1. La corrección final de mantenimiento y documentación permanece sin publicar.
 
-Las rectificaciones conservan originales y referencias. No incorporan pagos, abonos fiscales, contabilidad ni devoluciones físicas. La implementación actual no constituye el cierre de V1.
+Las rectificaciones conservan originales y referencias. No incorporan pagos, abonos fiscales, contabilidad ni devoluciones físicas. El cierre local de V1 no amplía esos límites ni implica despliegue externo.
 
 ## Catálogo y consulta operativa
 
@@ -105,7 +105,7 @@ GET /api/orders añade supplierId opcional, q hasta 160 caracteres y situation=a
 
 Migraciones nuevas 007 y 008: actividad/versiones, historial, versiones de borradores y criterio operativo compartido; corrección posterior de la protección de identidad con ramas SQL separadas por tipo. Las migraciones ya aplicadas, incluidas 007 y sus huellas, permanecen intactas. No se modifican 001–006 ni la compatibilidad acotada de 001/002.
 
-## Recuperación y candidato local
+## Recuperación y cierre local
 
 Las herramientas locales incorporan respaldo custom verificable, aprovisionamiento de un clúster nuevo, restauración/comparación y preparación de fuentes independientes con sus dependencias y configuración propias. Las cuentas/hashes/estados, históricos, fotografías, permisos, secuencias y resultados idempotentes se conservan; las filas de sesiones se excluyen para impedir su reactivación.
 

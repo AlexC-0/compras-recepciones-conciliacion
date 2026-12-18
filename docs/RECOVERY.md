@@ -69,7 +69,7 @@ No se copian ciegamente conexiones del origen. Cada destino conserva su config.j
 
 ## Instalación limpia y correspondencia
 
-La copia limpia se prepara sin node_modules, dist, .local, .env, bases ni configuración heredadas. Incluye los archivos públicos sin commit, no solo HEAD. Los procesos hijos eliminan variables de base/aplicación y opciones Node heredadas. npm ci instala desde package-lock.json; local-db setup crea credenciales, clúster, bases y usuarios propios; las migraciones 001–008 se aplican en orden y 007/008 se comprueban consecutivas.
+La copia limpia se prepara sin node_modules, dist, .local, .env, bases ni configuración heredadas. Incluye los archivos públicos sin commit, no solo HEAD. Los procesos hijos heredan solo una lista explícita de ubicaciones y opciones básicas del sistema; el resto de variables se descarta por defecto. Los nombres se comparan sin distinguir mayúsculas y se conservan los nombres/valores originales permitidos. La configuración de cada herramienta se añade expresamente después. npm ci instala desde package-lock.json; local-db setup crea credenciales, clúster, bases y usuarios propios; las migraciones 001–008 se aplican en orden y 007/008 se comprueban consecutivas.
 
 Para las pruebas históricas se conservan solo objetos/referencias Git publicados y una configuración mínima sin remotos, hooks ni índice. No se ejecutan staging, commits ni push. La correspondencia registra cada ruta, tamaño y SHA-256. Los respaldos y configuraciones anteriores no se copian a la instalación limpia.
 
@@ -89,7 +89,7 @@ npm run test:recovery
 node scripts/recovery-serve.mjs stop
 ```
 
-Las doce pruebas reúnen validaciones de rutas/variables/archivos y comprobaciones reales contra el destino restaurado: identidad/propósito, destino poblado, archivo alterado/incompleto/no legible, fallo de herramienta y conservación exacta antes/después. El recorrido automatizado aporta además recuperación completa, sesiones, propietarios/permisos, secuencias, replay y preservación del origen. La batería funcional de 142 pruebas mantiene una única lista de argv para generar testCommand.
+La ejecución registrada de doce pruebas reunió validaciones de rutas/variables/archivos y comprobaciones reales contra el destino restaurado: identidad/propósito, destino poblado, archivo alterado/incompleto/no legible, fallo de herramienta y conservación exacta antes/después. El recorrido automatizado aporta además recuperación completa, sesiones, propietarios/permisos, secuencias, replay y preservación del origen. La batería funcional de 142 pruebas mantiene una única lista de argv para generar testCommand. En la corrección final de entorno se ejecutaron solo las ocho unidades actuales de herramientas, incluido un hijo real; las pruebas de destino y las baterías amplias conservan su evidencia anterior sin repetirse.
 
 Los accesos rápidos clean/restored de recovery-serve usan .local/recovery-latest.json. Arrancarlos de forma secuencial y detener el anterior antes de cambiar. Las instalaciones usadas permanecen en .local/recovery/2026-12-18T13-40-25.511Z-2cdf6b54/clean y /restored, cada una con configuración y PGDATA independientes. Los respaldos comprobados permanecen en .local/backups/2026-12-18T13-41-03.388Z-ae901681.
 
@@ -101,7 +101,7 @@ Véanse STATUS.md y ACCEPTANCE.md para resultados y evidencias del candidato act
 
 Los ensayos corregidos se conservan en rutas distintas: arranque comprobado antes de estar disponible, lectura de comentario compartido de base, recopilación de rutas del inventario y vida del proceso auxiliar. No hubo borrados, reinicializaciones ni ampliación de permisos para corregirlos.
 
-Solo se acredita el volumen y equipo observados. No se declara capacidad productiva, otros sistemas operativos, despliegue externo ni cierre de V1. La revisión posterior al commit/push manual determinará la aceptación final.
+Solo se acredita el volumen y equipo observados. El alcance local de V1 está cerrado y su aceptación funcional sobre e06c7a8152e034574da28e945de99cc422bff13d está contrastada. No se declaran capacidad productiva, otros sistemas operativos ni despliegue externo. La corrección final y su documentación siguen pendientes de publicación manual.
 
 Referencias técnicas: [pg_dump de PostgreSQL 18](https://www.postgresql.org/docs/18/app-pgdump.html), [pg_restore de PostgreSQL 18](https://www.postgresql.org/docs/18/app-pgrestore.html) y [binarios oficiales de EDB](https://www.enterprisedb.com/download-postgresql-binaries).
 

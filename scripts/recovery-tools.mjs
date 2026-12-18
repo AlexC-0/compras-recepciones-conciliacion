@@ -36,16 +36,44 @@ export const json = (path) =>
 export function save(path, data) {
   writeFileSync(path, JSON.stringify(data, null, 2) + "\n", { mode: 0o600 });
 }
-export function cleanEnv() {
+// Solo se heredan ubicaciones y opciones básicas del sistema. Cada herramienta
+// añade después su configuración explícita; otras variables se descartan.
+const inheritedSystemVariables = new Set([
+  "PATH",
+  "PATHEXT",
+  "SYSTEMROOT",
+  "WINDIR",
+  "SYSTEMDRIVE",
+  "COMSPEC",
+  "TEMP",
+  "TMP",
+  "TMPDIR",
+  "USERPROFILE",
+  "HOMEDRIVE",
+  "HOMEPATH",
+  "APPDATA",
+  "LOCALAPPDATA",
+  "PROGRAMDATA",
+  "PROGRAMFILES",
+  "PROGRAMFILES(X86)",
+  "PROGRAMW6432",
+  "COMMONPROGRAMFILES",
+  "COMMONPROGRAMFILES(X86)",
+  "COMMONPROGRAMW6432",
+  "HOME",
+  "LANG",
+  "LC_ALL",
+  "LC_CTYPE",
+  "TZ",
+]);
+export function cleanEnv(environment = process.env) {
   return Object.fromEntries(
-    Object.entries(process.env).filter(
-      ([k]) =>
-        !/^PG|^COMPRAS_|^P13_|^DOCUMENT|^DATABASE_URL$|^NODE_OPTIONS$|^NODE_PATH$|^NODE_ENV$/i.test(
-          k,
-        ),
+    Object.entries(environment).filter(([name]) =>
+      inheritedSystemVariables.has(name.toUpperCase()),
     ),
   );
 }
+
 export function inside(parent, path) {
   const p = realpathSync(parent),
     target = resolve(path),
