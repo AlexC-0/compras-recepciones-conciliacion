@@ -1,0 +1,531 @@
+{
+  "version": 1,
+  "complete": true,
+  "createdAt": "2026-12-18T13:41:03.390Z",
+  "source": {
+    "installation": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion",
+    "identifier": "7718001749852270568",
+    "host": "127.0.0.1",
+    "port": 55473
+  },
+  "sessionPolicy": "exclude-table-data=compras.sessions; accounts and schema retained; old sessions must not authenticate",
+  "consistency": "Own APIs stopped, no other database client connections before capture; exported repeatable-read snapshot per database; no writes/tests during capture",
+  "toolVersions": {
+    "pg_dump": "pg_dump (PostgreSQL) 18.7",
+    "pg_restore": "pg_restore (PostgreSQL) 18.7"
+  },
+  "candidateHead": "1efbd170fa500fab4c21815f2974fee61063ae2d",
+  "candidateFiles": [
+    {
+      "path": ".env.example",
+      "sha256": "a18e190430df8380b1f390e6dd614173fa075f31aa9bae720e55268d5bacce56"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "27e8bab28b503e7af1cace7c5db732ba92c960ecb03590ea9d0061296ab65621"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "6ffec789632091aa94c3c430b96a8df5ca771fbeefd15a3c6bb47b90767fe6a9"
+    },
+    {
+      "path": ".prettierrc.json",
+      "sha256": "d623eadcad488cd6ccacaa3528047bbf2e4ddf63c819af0434c7e2232cbc59df"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "ca32e90d9d63ae7fd427008eaeb7a768b70c6ad1cd928e795e33ceb8e77ad120"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8102b5a1df4f46a06e860e310b840855f5ef3cb6f4471daf06ba7226117edb16"
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "sha256": "e85f609e51298e8e82e80185553a7126c8fe0416bb021bcc79496b0e18616fe3"
+    },
+    {
+      "path": "apps/api/src/catalogue.ts",
+      "sha256": "1f9ad2a3bafc261e9416a5267f1ff1ce809afede0742e13612e16f9131dd7805"
+    },
+    {
+      "path": "apps/api/src/db.ts",
+      "sha256": "bcb2119badd3b83bab5ba4cd4ddafa8b17a9d9e3ceb40025a884cc74d1f387e7"
+    },
+    {
+      "path": "apps/api/src/documents.ts",
+      "sha256": "a1231807966e60fd41304fbc146e582c001ad34c92e873ff9324bb7934e2e5bd"
+    },
+    {
+      "path": "apps/api/src/domain.ts",
+      "sha256": "1dae4124aeb5f5f1537e3bc41a941a2dbf00228e64893957bfd3c6e93edee1d4"
+    },
+    {
+      "path": "apps/api/src/order-lifecycle.ts",
+      "sha256": "547fd71c34f08fa7761bc8cf89b6725a28c32e23a2acb6ec611451c02dfe902d"
+    },
+    {
+      "path": "apps/api/src/price-decisions.ts",
+      "sha256": "c92c3d25d1e949c77b183b2bf516fd723601910488ea7933d7e89387cf7c8b03"
+    },
+    {
+      "path": "apps/api/src/server.ts",
+      "sha256": "a673dd77d54410ba2b5a9ac775f0b2d8034c680447cf8a7f0f359d777fd917e0"
+    },
+    {
+      "path": "apps/web/index.html",
+      "sha256": "829132a58cdcb1d2ddca574a24f582be01ccfab4f5668204b9f01a1d5b62447a"
+    },
+    {
+      "path": "apps/web/public/favicon.svg",
+      "sha256": "361d99dfcff0b40244c9a0bc36528b9e5710160c3b00ef1c54716ef78382405a"
+    },
+    {
+      "path": "apps/web/src/CatalogueMaintenance.tsx",
+      "sha256": "ff46c8aa1a4874e0e1883c05e936784d019ef57d63f5bf7479d170a8da88009e"
+    },
+    {
+      "path": "apps/web/src/Documents.tsx",
+      "sha256": "7c8498a3210b1ba2d01802f7d9518ffbc835a9c952d8d8f31348ef73eb96df06"
+    },
+    {
+      "path": "apps/web/src/Lifecycle.tsx",
+      "sha256": "10877d97559d84756fd2da4bf817cca7e5e3066edc7a1ad2336c1160eba33a8d"
+    },
+    {
+      "path": "apps/web/src/PriceDecisions.tsx",
+      "sha256": "741bb1f9e2b4e8c5aae815948036bed167b1ac43c5c0b797706841b63f2e3418"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "sha256": "856062c2cd0db2b2d9e28388f392752c3d3a06f46acec31863b37913e876072c"
+    },
+    {
+      "path": "apps/web/src/operations.tsx",
+      "sha256": "6428294b90316fb667d68ceab0ad4ebbf4dca0c677ac703934b2e1937bf7c381"
+    },
+    {
+      "path": "apps/web/src/style.css",
+      "sha256": "98d971e120be21fce04b9caecbf1c797d805762e8a067b04ec3777f8e4dace35"
+    },
+    {
+      "path": "db/migrations/001_purchasing.sql",
+      "sha256": "595688e3644507b5473b921e6733ba69047ee9748514bf4ad39c979ada2f410a"
+    },
+    {
+      "path": "db/migrations/002_session_lock.sql",
+      "sha256": "85bb615ce0383c3b063227a6ae6b046df5ade5d7eeaa776c11d674ce46d861d5"
+    },
+    {
+      "path": "db/migrations/003_price_decisions.sql",
+      "sha256": "29d7dc25eee555d1bd1d7d4fd692d7dba032ae941546aa6140bc3c5d7c2ca3b1"
+    },
+    {
+      "path": "db/migrations/004_existing_support.sql",
+      "sha256": "ad93ffaf8eb6eeb8e0a89e22c2310fb6301f7059f1f56e54593ae9fe1c3caea7"
+    },
+    {
+      "path": "db/migrations/005_document_rectifications.sql",
+      "sha256": "6ecd981b33c2e4ab8fcee946b33209ff24fcb890d77e15dcf2c35f6642af4547"
+    },
+    {
+      "path": "db/migrations/006_order_lifecycle.sql",
+      "sha256": "c756498b164b725874aa5236a63babfa3bc1b7fe16c186f77a576f53d5a90b3a"
+    },
+    {
+      "path": "db/migrations/007_catalogue_operations.sql",
+      "sha256": "31388678a9f1ce5c50b4cdde96056eafac552819ae5629ff5d764efa011c9b5c"
+    },
+    {
+      "path": "db/migrations/008_catalogue_identity_guard.sql",
+      "sha256": "23f1bf0004d2b21251d3730b0a8280b3eefffba46203f8675e7f5bee62e287c9"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "a18a99f8a8d32c74054fdfd8db76acbc84a8d4f4e1e6616dd07a192376b6ee5b"
+    },
+    {
+      "path": "docs/DEMO.md",
+      "sha256": "3d108cd95554ff71c9f8f4221cefbd8ddaa01e68fd340eb747712e7161cf63b0"
+    },
+    {
+      "path": "docs/PROJECT_BRIEF.md",
+      "sha256": "2f04e083fe63a3cf4fd5063f556388d005aaae993be29da811cf8f5cdda916b5"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "sha256": "13e75425b11ea6a23e4f554038cf23de2d11d9c8cf49aea66802b7d6739eac4b"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "021065984a50945ca6e222ada9cedda39d46dd4d6ba741db944ae135e3efc8e1"
+    },
+    {
+      "path": "package.json",
+      "sha256": "19141bad5724f0fb03d4bc5e92f0e51b03a1e6a95d3b30cfbaf73422ed5e1b15"
+    },
+    {
+      "path": "scripts/catalogue-ui-test.mjs",
+      "sha256": "d4aee43b62c5ca204e20d8a7d5c8d23834071a6ff9dcb827ebb8d94a3d42d547"
+    },
+    {
+      "path": "scripts/check-catalogue-migration.mjs",
+      "sha256": "3605dfb39add5674bda50dc550aa4e2f0cf1831291e22fde25ce0fe540ae61e6"
+    },
+    {
+      "path": "scripts/check-local.mjs",
+      "sha256": "4ce455afc60e0f4ccf11dfa4c0b98a95be8676034af8fdca7280fe32fb710ce9"
+    },
+    {
+      "path": "scripts/check-migrations.mjs",
+      "sha256": "c55e809f899e6f27f8ee0272d241ff2b4237f8928c1642e9b1c8aadebe9e7ddf"
+    },
+    {
+      "path": "scripts/check-order-lifecycle-migration.mjs",
+      "sha256": "f19c71bf2f5ce6af34b8346818d852ef22b9fb9babb4e035a8158fb61db6f930"
+    },
+    {
+      "path": "scripts/check-rectifications-migration.mjs",
+      "sha256": "20a7cdc31d8cd88bb09b40a3d160775137a94190cf2af8e6825d8fc34fb9ae8d"
+    },
+    {
+      "path": "scripts/evidence.mjs",
+      "sha256": "e7f3e5a6b42d1d0319df1e838fc8efedca5a71919b41c17ccce3033d8404497b"
+    },
+    {
+      "path": "scripts/local-db.d.mts",
+      "sha256": "5da85257d785d8fb41fe42eb051f32bb4765012b1d48133f10aee2bc08c25652"
+    },
+    {
+      "path": "scripts/local-db.mjs",
+      "sha256": "76b3a221b2323ddf29fda117b0291f733b12e5ef044813b1767d0c62b60510ad"
+    },
+    {
+      "path": "scripts/migration-fingerprints.d.mts",
+      "sha256": "b74317124b974bb459bdc424b668f360b6c7271f31ae7974268634ee21948cef"
+    },
+    {
+      "path": "scripts/migration-fingerprints.mjs",
+      "sha256": "8fd80258e3eca971b4fd6166cff3439b210671d5f630408d6a8489b1d5ba8bf2"
+    },
+    {
+      "path": "scripts/recovery-cases.mjs",
+      "sha256": "d4241ac62c9adb8784f1b7e7315e0541e6eef4c891552ca1cb0019f0c82cc892"
+    },
+    {
+      "path": "scripts/recovery-tools.mjs",
+      "sha256": "c6430319a23b84e23f31b1e765cff1c6c6bdecc354de483332e6703fddbb8cfe"
+    },
+    {
+      "path": "scripts/recovery.mjs",
+      "sha256": "07d14111de1028190a566d582707747820f338992b18901bd502fed015d9b361"
+    },
+    {
+      "path": "scripts/ui-server.mjs",
+      "sha256": "cbc9d643c62b8448ed1f767ff49356bcbc0fbd5e623b194a432a036b95a57c28"
+    },
+    {
+      "path": "scripts/ui-test.mjs",
+      "sha256": "b2aa542754187849335101c9e6c6153fe967781da36b8837297c4a1502e75791"
+    },
+    {
+      "path": "scripts/verify-recovery.mjs",
+      "sha256": "fc82b8e104011ea915e8204487e68ea986f682519000b239812a17736af70cd6"
+    },
+    {
+      "path": "tests/catalogue-operations.ts",
+      "sha256": "35921a9e39c1684c4d7936f23587dbc5d25b9aedf5d5cf118db83db9271ef8c9"
+    },
+    {
+      "path": "tests/catalogue-ui.mjs",
+      "sha256": "d82c29ae638291d008e04ee499ac242c8a1dc1eebb785123c4e67500dff68c4d"
+    },
+    {
+      "path": "tests/document-rectifications-ui.mjs",
+      "sha256": "a31d19f2509743188f94c6511b8896e626503e2f240a4b7b7b4fc9c74c2decff"
+    },
+    {
+      "path": "tests/document-rectifications.ts",
+      "sha256": "21fd1cf764c05668603986edd73bce4349c994a4f8aeb7e51d43a05db11b4b91"
+    },
+    {
+      "path": "tests/integration.ts",
+      "sha256": "bcd3a07e855db3960b6a7a498639eb8d532dfe124df24728543ba71cd94ab6cd"
+    },
+    {
+      "path": "tests/lifecycle-decisions-request.mjs",
+      "sha256": "6af981a2aaabf546c714f3e64b2b83cdafa7ca2d8ec5b6e9470b62f7a7b92ff1"
+    },
+    {
+      "path": "tests/lifecycle-support.ts",
+      "sha256": "e2f2445ee325b21e08dfade62331ddc9d399872bf6614bf41f6d1d696c695fdb"
+    },
+    {
+      "path": "tests/migration-fingerprints.ts",
+      "sha256": "925f6679408b8797fc352960ac27dc352e4fc2fc05e1448cb0c334844a8735aa"
+    },
+    {
+      "path": "tests/order-lifecycle-ui.mjs",
+      "sha256": "b949121e864f6c75c1a0b9fcf19094b698cf350ba7fbbcd887a432aec4096f1e"
+    },
+    {
+      "path": "tests/order-lifecycle.ts",
+      "sha256": "08f749914193419193c7928c75ad9851cce099fae274f17b1594ca42cd42d3b3"
+    },
+    {
+      "path": "tests/price-decisions-ui.mjs",
+      "sha256": "e70f1b3aba1d72b03f4dd13833d3a923883103209531c5ce1774e5e5e98dbd7c"
+    },
+    {
+      "path": "tests/price-decisions.ts",
+      "sha256": "d69634da702828d0f962ec2973406544377970dab4078a57301cfcdeb1412cc4"
+    },
+    {
+      "path": "tests/recovery-tools.mjs",
+      "sha256": "d1219645b4dbbe517879a6ddcd8d6134ce6cba770041fe072352eb4ad8deac8b"
+    },
+    {
+      "path": "tests/rectification-support.ts",
+      "sha256": "e1cdb41a33817fa6fc0ce9b2a4524371b8536eb4308e352affbaca710c866220"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "2e397414b163e4c75194e5094999ae908c5339307bd9da1ca54abd638eb60602"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "9cf781a402fc6c49480d06e2ddc4d6cc93ea2321f34844e8b284e31eb802f540"
+    }
+  ],
+  "sourceMigrations": [
+    {
+      "name": "001_purchasing.sql",
+      "sha256": "595688e3644507b5473b921e6733ba69047ee9748514bf4ad39c979ada2f410a"
+    },
+    {
+      "name": "002_session_lock.sql",
+      "sha256": "85bb615ce0383c3b063227a6ae6b046df5ade5d7eeaa776c11d674ce46d861d5"
+    },
+    {
+      "name": "003_price_decisions.sql",
+      "sha256": "29d7dc25eee555d1bd1d7d4fd692d7dba032ae941546aa6140bc3c5d7c2ca3b1"
+    },
+    {
+      "name": "004_existing_support.sql",
+      "sha256": "ad93ffaf8eb6eeb8e0a89e22c2310fb6301f7059f1f56e54593ae9fe1c3caea7"
+    },
+    {
+      "name": "005_document_rectifications.sql",
+      "sha256": "6ecd981b33c2e4ab8fcee946b33209ff24fcb890d77e15dcf2c35f6642af4547"
+    },
+    {
+      "name": "006_order_lifecycle.sql",
+      "sha256": "c756498b164b725874aa5236a63babfa3bc1b7fe16c186f77a576f53d5a90b3a"
+    },
+    {
+      "name": "007_catalogue_operations.sql",
+      "sha256": "31388678a9f1ce5c50b4cdde96056eafac552819ae5629ff5d764efa011c9b5c"
+    },
+    {
+      "name": "008_catalogue_identity_guard.sql",
+      "sha256": "23f1bf0004d2b21251d3730b0a8280b3eefffba46203f8675e7f5bee62e287c9"
+    }
+  ],
+  "databases": [
+    {
+      "database": "compras_dev",
+      "purpose": "development",
+      "file": "compras_dev.dump",
+      "bytes": 106736,
+      "sha256": "9e331f7ebfe78dcc17ca5f1ba2d71257a50aaf5bb000c6c6c7b62d695bcc4e38",
+      "complete": true,
+      "snapshot": {
+        "database": "compras_dev",
+        "purpose": "development",
+        "tables": {
+          "catalogue_changes": {
+            "count": 2,
+            "sha256": "27c5e95e7385e111c4fa9ad3a29c0b1ba6d0ab72fad0c0a8e2593dbcb6b21d93"
+          },
+          "document_annulments": {
+            "count": 2,
+            "sha256": "021ed16d8b5c497c49355cc5f20f13fdf87b282250db37fb1b517268b9d44fc3"
+          },
+          "document_lines": {
+            "count": 11,
+            "sha256": "0ca935fc0c642fef5550558e931960034e311feb1f22cfb7b518270f42996f30"
+          },
+          "document_substitutions": {
+            "count": 2,
+            "sha256": "4465ac4af6d4cad2b2efd4acda905f6f6bdb3421094e872a69e706ddb5a794ef"
+          },
+          "documents": {
+            "count": 11,
+            "sha256": "ec2fd0cf52ee00a216891463732b6b2160cfeab6ab771ffee853090194de14a0"
+          },
+          "draft_catalogue": {
+            "count": 8,
+            "sha256": "5a03b67a393b6ca4c38676ca6345a3f18f4e7b3ada60a4bf7698d12be7cfaf46"
+          },
+          "events": {
+            "count": 37,
+            "sha256": "ab3cf6923fa956a0a86b9d9244104427a011c1d23a26a3c4ea20340178f97c7f"
+          },
+          "identity": {
+            "count": 1,
+            "sha256": "ece094a11c9bbcb9746cecf4e17c619005360845f788f1eeed2a1c02a16bd7a7"
+          },
+          "migrations": {
+            "count": 8,
+            "sha256": "96d87a365ebaadcd2bd88e5843c012d4a184e773283493110dda3735a6beec1e"
+          },
+          "order_lines": {
+            "count": 8,
+            "sha256": "a891d2334c48c8b2e5d56d2cbad7e21da0c15903b04e4b14b760f147fb5f4041"
+          },
+          "order_transitions": {
+            "count": 3,
+            "sha256": "f0d4f8279d98f6eace496f8db460e85d7a703ebf7392591344460b2ca02684a5"
+          },
+          "orders": {
+            "count": 8,
+            "sha256": "5cd975202d3028cc662ac6b65650fb880f69bdd4f2dd18e5d43109ad405f6517"
+          },
+          "price_decision_actions": {
+            "count": 2,
+            "sha256": "3f682a2099e2e82a060b13b17f6f75f515c77cbe5b8c3ab077e202a2ec14143b"
+          },
+          "products": {
+            "count": 2,
+            "sha256": "84501250cb40935b11a72846d74280c628ecad06446c483abf8ff994d44094a6"
+          },
+          "receipts": {
+            "count": 37,
+            "sha256": "8cbd1725aa4a5103f4f886db455acae5e4813b596ae05ced3273172ce6f54517"
+          },
+          "sessions": {
+            "excluded": true,
+            "policy": "schema retained; session rows excluded"
+          },
+          "suppliers": {
+            "count": 1,
+            "sha256": "a2120cbf7f1cfd9105bddf59a0b12bcbc730e8118af420b3854cf257eea99e0b"
+          },
+          "support_changes": {
+            "count": 13,
+            "sha256": "be38dbe8f0dfb2b0b9047d4d662ec72e9f0ad39a099c32b1d1672f18e721b1fa"
+          },
+          "users": {
+            "count": 4,
+            "sha256": "02001ece461d988bdbe28177332421cc97dcb69e8757a99a5fa5415cc527f2d8"
+          }
+        },
+        "sequences": {
+          "orders_number_seq": {
+            "last_value": "8",
+            "is_called": true
+          }
+        },
+        "structureSha256": "fea394760d44d2e4f7b3826c01347855447c2ed3a419956ebf37fd1939e9130d"
+      }
+    },
+    {
+      "database": "compras_test",
+      "purpose": "test",
+      "file": "compras_test.dump",
+      "bytes": 2797330,
+      "sha256": "86abb5565d256f60cec5aba3d57f93e3cf25d725b1d02563f0c1639d58193a26",
+      "complete": true,
+      "snapshot": {
+        "database": "compras_test",
+        "purpose": "test",
+        "tables": {
+          "catalogue_changes": {
+            "count": 120,
+            "sha256": "d516f86c3677c7620e58efd02033213fa4ec05b189f2d7f3e3cb2c35e0289189"
+          },
+          "document_annulments": {
+            "count": 356,
+            "sha256": "f24d36efb06a2ba05c1ad2bc898fd956ce294b55ed6589cec099ecc1262f796a"
+          },
+          "document_lines": {
+            "count": 2210,
+            "sha256": "0fb8ff911c07ec39475cff14108fcba5af01389663f7290b2c28ac0f2dcb9158"
+          },
+          "document_substitutions": {
+            "count": 154,
+            "sha256": "90e2e154325d761e136666a0668b1a593582368fc39fe1ed5a7a91a6ccef3dda"
+          },
+          "documents": {
+            "count": 2203,
+            "sha256": "15e9a8673e3eed491d28c51474f99f8f43c6e89f4ce483c2bf7d59b25c01e896"
+          },
+          "draft_catalogue": {
+            "count": 924,
+            "sha256": "624387a0e335be9e86d4c1ca07eb4669f7f4522ccb6e7282e6a4147203ad34f0"
+          },
+          "events": {
+            "count": 9000,
+            "sha256": "181552e9e15e01bd246a9810705937f5fd195d6549ba35ef73a9b51cf169b5d6"
+          },
+          "identity": {
+            "count": 1,
+            "sha256": "bc73a9feaab0329b5eb5134461fa1b5a518bad4dafb4ad292034b4fbe08a8c2a"
+          },
+          "migrations": {
+            "count": 8,
+            "sha256": "96d87a365ebaadcd2bd88e5843c012d4a184e773283493110dda3735a6beec1e"
+          },
+          "order_lines": {
+            "count": 2103,
+            "sha256": "8efd613f08b73598d75da666625aa0997b3440d074dcea67a7719136af62fab0"
+          },
+          "order_transitions": {
+            "count": 156,
+            "sha256": "f308f15500f0bca3512be38219b12dd0df77fefd3226efc5a02978824c251c05"
+          },
+          "orders": {
+            "count": 2037,
+            "sha256": "12322400e8ee5ffee46ea7a1d81655decc899ce7fda211b607ca4a7c62d2af7b"
+          },
+          "price_decision_actions": {
+            "count": 366,
+            "sha256": "3c01800e94f8c899671ded7e48dba08cb8e1a773a84b292271b88f5ee7a2055c"
+          },
+          "products": {
+            "count": 986,
+            "sha256": "ec952c2b48f4693acee8a8ffaea7cd755e0679759d9e363f4f0bdccb61936aa1"
+          },
+          "receipts": {
+            "count": 9000,
+            "sha256": "aa8eb0af1365e3fb2d38f4182e1dace1122b49f45372f91c91a61049ca0f240f"
+          },
+          "sessions": {
+            "excluded": true,
+            "policy": "schema retained; session rows excluded"
+          },
+          "suppliers": {
+            "count": 912,
+            "sha256": "6ea11e2054f9579d3c20e2e566afe9815808536837df7025b6839ffcaa34aeda"
+          },
+          "support_changes": {
+            "count": 2573,
+            "sha256": "01b6c02ac7318f86c8310fcba1c63430ab7934a2004050e919647a6972ba9d0f"
+          },
+          "users": {
+            "count": 3,
+            "sha256": "418db2e19b8461616252a014331095fb15c4e0c42876efea661cf7e99eb39885"
+          }
+        },
+        "sequences": {
+          "orders_number_seq": {
+            "last_value": "2067",
+            "is_called": true
+          }
+        },
+        "structureSha256": "fea394760d44d2e4f7b3826c01347855447c2ed3a419956ebf37fd1939e9130d"
+      }
+    }
+  ],
+  "finishedAt": "2026-12-18T13:41:08.037Z"
+}

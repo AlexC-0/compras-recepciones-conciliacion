@@ -1,0 +1,20 @@
+{
+  "command": "Comprobación HTTP de la cookie original sobre origen y restauración",
+  "results": [
+    {
+      "kind": "source",
+      "identifier": "7718001749852270568",
+      "status": 200,
+      "expected": 200,
+      "matched": true
+    },
+    {
+      "kind": "restored",
+      "identifier": "7720638748845939248",
+      "status": 401,
+      "expected": 401,
+      "matched": true
+    }
+  ],
+  "complete": true
+}

@@ -19,7 +19,10 @@
     "test:integration": "node --test --test-concurrency=1 tests/integration.ts tests/price-decisions.ts tests/migration-fingerprints.ts tests/document-rectifications.ts tests/order-lifecycle.ts tests/catalogue-operations.ts",
     "test:ui": "node scripts/ui-test.mjs",
     "evidence": "node scripts/evidence.mjs",
-    "test:catalogue-ui": "node scripts/catalogue-ui-test.mjs"
+    "test:catalogue-ui": "node scripts/catalogue-ui-test.mjs",
+    "backup": "node scripts/recovery.mjs backup",
+    "recovery:verify": "node scripts/verify-recovery.mjs",
+    "test:recovery": "node --test tests/recovery-tools.mjs tests/recovery-destination.mjs"
   },
   "dependencies": {
     "decimal.js": "10.6.0",

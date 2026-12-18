@@ -1,71 +1,86 @@
 ﻿# Estado técnico
 
-## Base publicada y cambios locales
+## Candidato y estado Git
 
-Raíz: C:/Users/kaosk/source/repos/compras-recepciones-conciliacion. Rama main. HEAD y main remoto comprobados el 17 de diciembre de 2026: 3417ddcf50ac14bff4f00acabd5af00c92a5c263. Origin: https://github.com/AlexC-0/compras-recepciones-conciliacion.git. Árbol limpio al inicio, sin trabajo pendiente ni commits posteriores a esa base.
+Raíz comprobada: C:/Users/kaosk/source/repos/compras-recepciones-conciliacion. Rama main. HEAD inicial y main remoto: 1efbd170fa500fab4c21815f2974fee61063ae2d. Origin: https://github.com/AlexC-0/compras-recepciones-conciliacion.git. Árbol limpio al comenzar el 18 de diciembre de 2026; no había cambios posteriores que conservar. Las herramientas de recuperación y esta documentación son cambios locales sin staging, commit ni push. No se crearon remotos, publicaciones ni despliegues.
 
-El mantenimiento de catálogo, las versiones de borradores y los filtros operativos son cambios locales sin staging, commit ni push. La base publicada ya incluye cancelación, cierre y paginación. No se crearon remotos, publicaciones ni despliegues. Los recibos históricos conservan su contexto original.
+La aplicación mantiene el alcance funcional publicado: acceso con tres perfiles, catálogo/versiones, pedidos, acuerdos congelados, documentos parciales, conciliación, decisiones, rectificaciones, terminales y filtros. Las migraciones 001–008 y la compatibilidad acotada de sus huellas se conservan. No se cambia código de negocio ni dependencias para recuperar datos.
 
-## Comportamiento implementado
+## Recuperación comprobada
 
-Compras consulta, busca, modifica nombre de proveedor o descripción de referencia y desactiva/reactiva con versión esperada e historial. Los listados de mantenimiento tienen búsqueda literal, actividad, proveedor y páginas del servidor. Identidad, código y unidad de referencia son estables; los códigos inactivos siguen reservados. La disponibilidad efectiva exige ambas marcas activas y no propaga cambios a las marcas de las referencias.
+| Recorrido                                     | Resultado real                                                                                                                                                                          |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reinicio de API en el origen                  | Proceso nuevo con PID diferente; identificadores, cantidades/importes, fotografías, actividad, estados y replay conservados                                                             |
+| Parada/arranque de PostgreSQL del origen      | Mismo identificador y PGDATA, instante de arranque distinto; API posterior y datos comprobados                                                                                          |
+| Respaldo de compras_dev                       | Custom de 106736 bytes; 8 pedidos representativos; SHA-256 9e331f7ebfe78dcc17ca5f1ba2d71257a50aaf5bb000c6c6c7b62d695bcc4e38                                                             |
+| Respaldo de compras_test                      | Custom de 2797330 bytes; 2037 pedidos; SHA-256 86abb5565d256f60cec5aba3d57f93e3cf25d725b1d02563f0c1639d58193a26                                                                         |
+| Restauración real de ambas bases              | Destino nuevo y vacío, sin aplicar primero el esquema de aplicación; comparación inicial exacta antes de accesos y operaciones nuevas                                                   |
+| Política de sesiones                          | Datos de sesiones excluidos, tabla conservada; cero sesiones iniciales y cookie anterior rechazada; usuarios/hashes/estados conservados                                                 |
+| Acceso recuperado                             | Tres perfiles con sus identidades originales; cuenta inactiva rechazada; permisos y terminales conservados                                                                              |
+| Idempotencia recuperada                       | Misma operación/cuerpo/clave devuelve el resultado original sin cambiar datos, eventos, revisiones, transiciones ni secuencias                                                          |
+| Continuación tras recuperación                | Pedido nuevo con número posterior e importe exacto 26,23 EUR; sin colisiones                                                                                                            |
+| Migraciones y seed en destino                 | Dos repeticiones, sin alterar datos restaurados ni reactivar catálogo o cuentas                                                                                                         |
+| Reinicio del destino restaurado               | Parada/arranque real y comprobación posterior de datos, permisos, terminales y replay                                                                                                   |
+| Instalación independiente                     | Fuentes candidatas con cambios sin commit, sin dependencias/compilación/datos/configuración anteriores; npm ci propio, migraciones 001–008 en orden, seed, tipos, build y API reales    |
+| Regresión independiente                       | 142/142 correctas, cero fallos, omisiones o cancelaciones; testCommand deriva de los argumentos reales                                                                                  |
+| Pruebas de recuperación                       | 12/12 correctas, incluidas comprobaciones reales de identidad, propósito, destino no vacío, archivo alterado/incompleto/no legible y preservación antes/después                         |
+| Interfaz en restauración e instalación limpia | Acceso, documentos, históricos, filtros y retorno, terminales y operación nueva comprobados                                                                                             |
+| Teclado visible pendiente                     | Completado mediante Windows SendInput: filtros, detalle/retorno, error/corrección, guardado/confirmación y cancelación con motivo/casilla; 133 eventos confiables, visibles y enfocados |
 
-Cada modificación registra anterior/posterior, actor, instante y operación, junto a evento y recibo idempotente en una transacción. Se autorizan sesión, perfil, origen y CSRF antes de ejecutar o devolver replay. Cambios obsoletos y contenidos distintos para una misma clave producen conflicto. Los formularios conservan cuerpo, destino y clave mientras permanecen abiertos; consultar y adoptar una nueva base son acciones distintas.
+Los ocho casos ficticios representan borrador con versiones del catálogo, documentos parciales, aceptación vigente, aceptación que requiere revisión, cadena con dos sustituciones y un documento activo, cancelación desde borrador, cancelación desde confirmado y cierre. Incluyen referencia inactiva, mantenimiento auditado, una cuenta ficticia inactiva y un recibo idempotente conocido. Las referencias y fotografías completas quedan privadas.
 
-Los borradores detectan cambios independientes del catálogo mediante draft_catalogue. No cambia orders.version como efecto del mantenimiento. Consultar valores actuales, revisar y guardar son necesarios antes de confirmar un borrador afectado; la desactivación bloquea nuevos pedidos y confirmaciones. Los confirmados conservan acuerdo, documentos, justificaciones, sustento y fotografías de cierre. Pueden continuar con catálogo inactivo.
+Las huellas se calculan sobre texto JSONB canónico de todas las tablas de negocio, con zona UTC y orden C. Los decimales no se convierten a Number. Se conservan estructuras, funciones, vistas, disparadores, restricciones, propietarios, permisos de tablas/columnas, roles y secuencias. Una comparación adicional contrasta ACL de bases, esquema, relaciones, secuencias, funciones, concesiones predeterminadas y membresías de roles. Las diferencias de datos de sesión son la única excepción expresa de la comparación inicial.
 
-Confirmación y mantenimiento coordinan bloqueos PostgreSQL: clave idempotente, cabecera del pedido cuando procede, proveedor y referencias ordenadas. Los escritores de catálogo no bloquean pedidos. Si el catálogo cambia primero, confirmar rechaza; si confirma primero, el acuerdo queda congelado y el mantenimiento posterior no lo altera.
+## Recursos conservados
 
-Los tres perfiles combinan proveedor, número/nombre del acuerdo, estado y situación. Cantidades y diferencias usan documentos activos y aceptaciones vigentes. order_work comparte preparación de cierre con el detalle y el trigger real. Cancelados/cerrados se excluyen del trabajo pendiente. Autorización SQL antes de opciones, recuentos y paginación; las opciones de proveedor proceden solo de acuerdos autorizados. Se conservan contexto de retorno, orden estable, ajuste de página y descarte de respuestas tardías.
+| Recurso                            | Ubicación o identidad                                                                         |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| Origen                             | .local/pgdata; identificador 7718001749852270568                                              |
+| Restauración                       | .local/recovery/2026-12-18T13-40-25.511Z-2cdf6b54/restored; identificador 7720638748845939248 |
+| Instalación limpia                 | .local/recovery/2026-12-18T13-40-25.511Z-2cdf6b54/clean; identificador 7720639564315290256    |
+| Respaldos utilizados               | .local/backups/2026-12-18T13-41-03.388Z-ae901681                                              |
+| Referencias y fotografías privadas | .local/recovery/2026-12-18T13-40-25.511Z-2cdf6b54                                             |
+| Clientes portables                 | .local/postgres-client/pgsql/bin; pg_dump/pg_restore 18.7                                     |
 
-## Comprobaciones ejecutadas
+Cada clúster conserva compras_dev/compras_test, compras_owner/compras_runtime, marcador y propósitos originales, pero PGDATA, identificador y credenciales de conexión propios. Solo escucha en loopback y se ejecuta uno por vez en 55473. Las APIs usan 3193 y runtime, con variables privadas heredadas eliminadas. Configuración de cuentas y contraseñas no se imprime ni se incorpora al repositorio.
 
-| Comando o recorrido                                              | Resultado observado                                                                                                                                                    |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Git: raíz, rama, HEAD, status y ls-remote origin refs/heads/main | Base 3417ddc coincidente y árbol inicialmente limpio                                                                                                                   |
-| Node/npm y recursos locales                                      | Node 24.13.0, npm 11.6.2; puertos 55473/3193/3194 libres al inicio                                                                                                     |
-| npm run db:start                                                 | Clúster propio conservado en .local/pgdata                                                                                                                             |
-| node scripts/check-migrations.mjs antes del cambio               | Identidades, huellas históricas y dos reejecuciones sin cambios                                                                                                        |
-| node scripts/check-catalogue-migration.mjs al añadir 007         | Filas/columnas originales conservadas; activos/versión 1, sin historia inventada; dos ejecuciones posteriores correctas                                                |
-| npm run db:migrate tras añadir 008                               | Función corregida en ambas bases sin reescribir 007                                                                                                                    |
-| npm run evidence                                                 | 142/142: las 117 anteriores y 25 nuevas; cero fallos, omisiones o cancelaciones                                                                                        |
-| npm run build                                                    | Tipos y compilación correctos, dependencias conservadas                                                                                                                |
-| node scripts/check-catalogue-migration.mjs final                 | Datos actuales conservados y dos reejecuciones sin efectos adicionales                                                                                                 |
-| node scripts/check-migrations.mjs final                          | Compatibilidad histórica acotada y conservación de todas las tablas de ambas bases                                                                                     |
-| Interfaz en Chrome 158 sobre compras_test                        | Creación, mantenimiento, revisión de borrador, historial, actividad, respuesta perdida, filtros, retorno, página 2 y respuesta tardía correctos mediante controles DOM |
-| Recepción y Administración en interfaz                           | Documentos reales del pedido 1678 con referencia inactiva; recepción 4, factura 6 y precio 13; facturado pendiente de recepción 2 y diferencia pendiente               |
-| Capturas de catálogo y listado                                   | 1440/375 píxeles, sin desbordamiento global; tablas con desplazamiento horizontal en móvil                                                                             |
+Al inicio no había API ni PostgreSQL propios escuchando. Al finalizar quedan detenidos APIs y clústeres de ensayo y el origen vuelve a estar detenido. Se conservan PGDATA, configuración, respaldos y sus materiales de acceso. Las dos auxiliares de navegador se identificaron por URL/título, se cerraron después de cerrar sesión y no se cerraron otras pestañas, ventanas o contextos. Los archivos efímeros de autenticación fueron eliminados.
 
-Se verificaron compras_dev/compras_test, compras_owner/compras_runtime, loopback 55473, esquema compras, marcador compras-recepciones-conciliacion y propósitos development/test antes de operar. No se reinstalaron dependencias, borraron bases/tablas ni sustituyeron cuentas. El seed se ejecutó dos veces dentro de las pruebas, sin modificar catálogo mantenido ni cuentas existentes.
+## Comandos ejecutados y evidencias
 
-Las pruebas nuevas incluyen permisos cruzados y autenticación antes de replay; campos e identidad; versiones obsoletas; cambios simultáneos; actividad y códigos reservados; revisión explícita; conservación exacta de acuerdos, documentos, aceptaciones y cierres; continuación con inactivos; ocho carreras de confirmación/catálogo; idempotencia simultánea/secuencial; fallo antes de commit; SQL/historial; filtros activos; preparación real del cierre; privacidad de opciones/recuentos/resultados; paginación y caducidad durante espera con reversión completa.
+- powershell.exe -NoProfile -File scripts/install-postgres-client.ps1: clientes 18.7 comprobados; ZIP de EDB con SHA-256 fijado, sin instalación global.
+- node scripts/verify-recovery.mjs: preparación, reinicios, respaldo y destino vacío; ensayo corregido conservado.
+- node scripts/verify-recovery.mjs --resume-empty 2026-12-18T13-40-25.511Z-2cdf6b54: restauración, operaciones recuperadas, reinicio e instalación limpia. La regresión terminó 142/142; falló después su recopilador.
+- node scripts/verify-recovery.mjs --resume-checked 2026-12-18T13-43-36.940Z-66bf6690: recopilación corregida, seis comprobaciones locales y preservación final del origen, sin repetir la regresión correcta.
+- node --test tests/recovery-tools.mjs tests/recovery-destination.mjs y npm run test:recovery: doce pruebas correctas sobre herramientas y destino restaurado.
+- node scripts/recovery-serve.mjs restored, clean y --installation con la ruta propia; stop en otra terminal: servidores reales de ensayo y paradas verificadas.
+- npm ci, npm run build, local-db setup/migrate/seed/start/stop y npm run evidence se ejecutaron en las instalaciones propias registradas. El origen solo se compiló; no se reinstalaron sus dependencias.
+- node scripts/recovery-permissions.mjs: comprobación adicional de ACL y preservación del origen con clústeres secuenciales.
 
-## Evidencias independientes
+Evidencias principales:
 
-- docs/evidence/migration-compatibility-2026-12-17T11-19-03.488Z-84933c88: comprobación inicial.
-- docs/evidence/catalogue-migration-2026-12-17T11-20-03.769Z-4576603a: migración sobre datos existentes y conservación de columnas originales.
-- docs/evidence/catalogue-corrected-attempts-2026-12-17T11-27-44.537Z: ensayos fallidos corregidos.
-- docs/evidence/integration-2026-12-17T11-27-45.630Z-6eae36c1: 141/141 antes de ampliar caducidad durante espera.
-- docs/evidence/integration-2026-12-17T11-36-25.430Z-24254991: 142/142 completas.
-- docs/evidence/catalogue-ui-2026-12-17T11-41-44.913Z: resultados, ensayos de interfaz y capturas.
-- docs/evidence/catalogue-migration-2026-12-17T11-41-08.913Z-783ae94e: conservación final del catálogo.
+- docs/evidence/recovery-2026-12-18T13-39-52.956Z-290374a0: primer intento corregido.
+- docs/evidence/recovery-2026-12-18T13-40-25.511Z-2cdf6b54: reinicios y manifiesto de respaldo.
+- docs/evidence/recovery-2026-12-18T13-43-36.940Z-66bf6690: restauración y correspondencia inicial de fuentes.
+- docs/evidence/recovery-2026-12-18T13-47-36.316Z-14d14730: conclusión automática, salida de regresión independiente y pruebas locales.
+- docs/evidence/recovery-interface-2026-12-18T14-14-36.191Z: interfaz de ambas instalaciones, registro de teclado y capturas.
 
-Las evidencias generadas por las pruebas anteriores de migración se conservan también. Las instantáneas completas con usuarios/sesiones y la configuración operativa permanecen en .local ignorado; la evidencia pública contiene recuentos y SHA-256. No se reescriben evidencias históricas.
+Los informes se enlazan mediante resumedFrom/previousEvidence y conservan sus instantes originales. Las comprobaciones ya correctas no se presentan como repetidas durante una continuación. Los resultados históricos del catálogo siguen acreditando su ejecución anterior; la regresión de 142 sí se repitió ahora en la instalación independiente.
 
-El primer ensayo descubrió una resolución de campos de products al modificar suppliers. 008 corrige la función mediante ramas anidadas; se conserva 007 aplicada. Otro ensayo no observaba wait_event_type de un rol distinto; se corrigió la observación con pg_blocking_pids sin ampliar permisos. Los localizadores accesibles de selectores y las esperas del navegador se corrigieron y se repitieron con datos nuevos; no se relajaron criterios del dominio.
+## Correcciones conservadas
 
-## Comprobaciones pendientes y límites
+La primera comprobación de arranque intentaba conectarse antes de iniciar PostgreSQL; se separó la validación posterior al arranque. El comentario de base está en catálogo compartido y exige shobj_description; el control rechazó el destino antes de restaurar hasta corregir esa lectura. Después de una regresión correcta, el recopilador trataba objetos del inventario como cadenas; se corrigió a su propiedad path y se recogió la salida existente. No se borraron datos ni se ampliaron permisos.
 
-El recorrido físico de teclado visible sigue pendiente: document.visibilityState informó hidden, document.hasFocus fue falso al inicio y verdadero en la consulta final, manteniéndose oculta; la enumeración Windows no identificó una ventana con el título del proyecto. No se activaron ventanas inciertas. Quedan acceso a filtros, apertura/retorno, edición/confirmación, foco/error y panel de cancelación o cierre mediante Tab/Enter. Las capturas y controles DOM no acreditan esa interacción física.
+La API auxiliar se mantiene en una terminal abierta hasta su parada explícita; ya no depende de un padre terminado. En teclado, el rechazo al perder primer plano protegió otras ventanas. La continuación solo activó la única ventana propia identificada, verificó el control realmente enfocado antes de activar y conservó el foco web sin restaurar innecesariamente la ventana en cada pulsación. Las preparaciones DOM/clic nativo y las teclas Windows quedan distinguidas en la evidencia.
 
-npm run test:ui y npm run test:catalogue-ui completos por CDP siguen pendientes: falta una conexión CDP del Chrome autorizado en ese formato. Los pasos de catálogo y operaciones equivalentes se ejecutaron por la conexión disponible. Los nuevos ejecutores se comprueban sintácticamente; no abren otro navegador ni cierran el compartido. No se declara una auditoría exhaustiva de accesibilidad ni capacidad productiva.
+## Aceptación y límites
 
-El intento del formulario se conserva durante su permanencia en pantalla, no después de cerrar la vista o el navegador. Los efectos y recibos confirmados sí se conservan en PostgreSQL. Las consultas completas del catálogo para consumidores anteriores y selectores no tienen recorte; la navegación de mantenimiento usa paginación explícita. Búsqueda de pedidos y opciones de proveedor usan fotografías del acuerdo, no nombres actuales del catálogo.
+La matriz vigente está en ACCEPTANCE.md y los procedimientos en RECOVERY.md. El candidato queda preparado para revisión posterior al commit/push manual. La V1 no se declara cerrada.
 
-La revisión editorial abarca los archivos de texto nuevos/modificados, nombres funcionales y superficies visibles comprobadas; conserva créditos y referencias legítimas. No comprende ajustes administrativos remotos ni ventanas ajenas. Configuración privada y credenciales quedan excluidas de archivos públicos y de la entrega.
+El recorrido físico pendiente está resuelto para los controles solicitados en Chrome 158 visible. No equivale a una auditoría exhaustiva de accesibilidad. Los ejecutores alternativos completos mediante CDP permanecen sin ejecutar; se usaron la conexión disponible y el teclado nativo de Windows. No se acreditan otros sistemas operativos, despliegue externo, usuarios de producción ni capacidad no medida.
 
-La V1 continúa abierta. El siguiente recorrido es respaldo, restauración, persistencia tras reinicios e instalación limpia, seguido de aceptación final. No se amplía esta entrega a esos trabajos.
+Las fuentes finales se contrastan con sus copias independientes. La aplicación y sus migraciones usadas por las 142 pruebas permanecen iguales; las adiciones posteriores son herramientas de comprobación, recopilación y documentación, verificadas de forma acotada. Los informes distinguen el inventario inicial de ejecución del inventario final entregado.
 
-El campo testCommand de los dos recibos de integración nuevos omitía el último archivo, aunque argv sí lo ejecutó y los resultados acreditan las pruebas de catálogo. Los recibos permanecen intactos; el generador actual deriva el comando de argv para evitar divergencias. La comprobación final registra el comando completo y las huellas de las salidas originales.
+Evidencia adicional de permisos: docs/evidence/recovery-permissions-2026-12-18T14-23-04.210Z. Las ACL normalizadas coinciden en ambas bases de los tres clústeres y el origen conserva su estado preparado. Pruebas de rechazo y conservación: docs/evidence/recovery-safety-2026-12-18T14-27-42.852Z (12/12).
 
-Limpieza final: sesión de pruebas cerrada, pestaña auxiliar identificada por URL/título y cerrada, API propia y clúster propio detenidos. Puertos 3193/3194/55473 sin escucha. Archivo efímero de acceso eliminado; .local/pgdata y configuración conservados. Estado vacío de filtros comprobado sobre la compilación final a 768 píxeles, sin desbordamiento global.
+Continuidad de sesión contrastada por HTTP: la cookie del origen sigue válida después de sus reinicios (200) y no autentica en la restauración (401), sin crear otra sesión para comprobarlo. Evidencia: docs/evidence/session-recovery-2026-12-18T14-29-18.471Z.

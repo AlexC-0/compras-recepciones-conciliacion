@@ -1,0 +1,14 @@
+✔ Recursos nuevos permanecen dentro del directorio propio; origen y rutas externas rechazados (11.8267ms)
+✔ Variables privadas de base y aplicación no se heredan a instalaciones o procesos hijos (1.3436ms)
+✔ Respaldo inexistente o sin finalización rechazado antes de herramientas (5.738ms)
+✔ Bytes alterados, truncados o formato equivocado no se marcan correctos (24.7042ms)
+✔ Fallo de herramienta conserva log privado y no produce un éxito (142.7302ms)
+✔ Comparación exige todas las tablas, exactitud decimal, secuencias y permisos (11.1612ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 943.8549

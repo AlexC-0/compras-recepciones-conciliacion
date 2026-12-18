@@ -1,0 +1,444 @@
+{
+  "command": "node scripts/verify-recovery.mjs --resume-empty 2026-12-18T13-40-25.511Z-2cdf6b54",
+  "startedAt": "2026-12-18T13:43:36.947Z",
+  "complete": false,
+  "platform": "win32",
+  "node": "v24.13.0",
+  "initial": {
+    "api": false,
+    "postgres": false
+  },
+  "checks": [
+    {
+      "check": "Origen identificado",
+      "recordedAt": "2026-12-18T13:40:30.974Z",
+      "cluster": {
+        "role": "compras_admin",
+        "db": "postgres",
+        "directory": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/.local/pgdata",
+        "host": "127.0.0.1",
+        "port": 55473,
+        "identifier": "7718001749852270568",
+        "started": "2026-12-18 13:40:26.63233+00"
+      },
+      "databases": [
+        {
+          "database": "compras_dev",
+          "purpose": "development",
+          "tables": {
+            "catalogue_changes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "document_annulments": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "document_lines": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "document_substitutions": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "documents": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "draft_catalogue": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "events": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "identity": {
+              "count": 1,
+              "sha256": "ece094a11c9bbcb9746cecf4e17c619005360845f788f1eeed2a1c02a16bd7a7"
+            },
+            "migrations": {
+              "count": 8,
+              "sha256": "96d87a365ebaadcd2bd88e5843c012d4a184e773283493110dda3735a6beec1e"
+            },
+            "order_lines": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "order_transitions": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "orders": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "price_decision_actions": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "products": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "receipts": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "sessions": {
+              "excluded": true,
+              "policy": "schema retained; session rows excluded"
+            },
+            "suppliers": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "support_changes": {
+              "count": 0,
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            "users": {
+              "count": 3,
+              "sha256": "e4f1d87ab561423aada53cfc3349de82012196a1ba21a7d9fa8ecebbeeafff84"
+            }
+          },
+          "sequences": {
+            "orders_number_seq": {
+              "last_value": "1",
+              "is_called": false
+            }
+          },
+          "structureSha256": "fea394760d44d2e4f7b3826c01347855447c2ed3a419956ebf37fd1939e9130d"
+        },
+        {
+          "database": "compras_test",
+          "purpose": "test",
+          "tables": {
+            "catalogue_changes": {
+              "count": 120,
+              "sha256": "d516f86c3677c7620e58efd02033213fa4ec05b189f2d7f3e3cb2c35e0289189"
+            },
+            "document_annulments": {
+              "count": 356,
+              "sha256": "f24d36efb06a2ba05c1ad2bc898fd956ce294b55ed6589cec099ecc1262f796a"
+            },
+            "document_lines": {
+              "count": 2210,
+              "sha256": "0fb8ff911c07ec39475cff14108fcba5af01389663f7290b2c28ac0f2dcb9158"
+            },
+            "document_substitutions": {
+              "count": 154,
+              "sha256": "90e2e154325d761e136666a0668b1a593582368fc39fe1ed5a7a91a6ccef3dda"
+            },
+            "documents": {
+              "count": 2203,
+              "sha256": "15e9a8673e3eed491d28c51474f99f8f43c6e89f4ce483c2bf7d59b25c01e896"
+            },
+            "draft_catalogue": {
+              "count": 924,
+              "sha256": "624387a0e335be9e86d4c1ca07eb4669f7f4522ccb6e7282e6a4147203ad34f0"
+            },
+            "events": {
+              "count": 9000,
+              "sha256": "181552e9e15e01bd246a9810705937f5fd195d6549ba35ef73a9b51cf169b5d6"
+            },
+            "identity": {
+              "count": 1,
+              "sha256": "bc73a9feaab0329b5eb5134461fa1b5a518bad4dafb4ad292034b4fbe08a8c2a"
+            },
+            "migrations": {
+              "count": 8,
+              "sha256": "96d87a365ebaadcd2bd88e5843c012d4a184e773283493110dda3735a6beec1e"
+            },
+            "order_lines": {
+              "count": 2103,
+              "sha256": "8efd613f08b73598d75da666625aa0997b3440d074dcea67a7719136af62fab0"
+            },
+            "order_transitions": {
+              "count": 156,
+              "sha256": "f308f15500f0bca3512be38219b12dd0df77fefd3226efc5a02978824c251c05"
+            },
+            "orders": {
+              "count": 2037,
+              "sha256": "12322400e8ee5ffee46ea7a1d81655decc899ce7fda211b607ca4a7c62d2af7b"
+            },
+            "price_decision_actions": {
+              "count": 366,
+              "sha256": "3c01800e94f8c899671ded7e48dba08cb8e1a773a84b292271b88f5ee7a2055c"
+            },
+            "products": {
+              "count": 986,
+              "sha256": "ec952c2b48f4693acee8a8ffaea7cd755e0679759d9e363f4f0bdccb61936aa1"
+            },
+            "receipts": {
+              "count": 9000,
+              "sha256": "aa8eb0af1365e3fb2d38f4182e1dace1122b49f45372f91c91a61049ca0f240f"
+            },
+            "sessions": {
+              "excluded": true,
+              "policy": "schema retained; session rows excluded"
+            },
+            "suppliers": {
+              "count": 912,
+              "sha256": "6ea11e2054f9579d3c20e2e566afe9815808536837df7025b6839ffcaa34aeda"
+            },
+            "support_changes": {
+              "count": 2573,
+              "sha256": "01b6c02ac7318f86c8310fcba1c63430ab7934a2004050e919647a6972ba9d0f"
+            },
+            "users": {
+              "count": 3,
+              "sha256": "418db2e19b8461616252a014331095fb15c4e0c42876efea661cf7e99eb39885"
+            }
+          },
+          "sequences": {
+            "orders_number_seq": {
+              "last_value": "2067",
+              "is_called": true
+            }
+          },
+          "structureSha256": "fea394760d44d2e4f7b3826c01347855447c2ed3a419956ebf37fd1939e9130d"
+        }
+      ],
+      "previousEvidence": "docs\\evidence\\recovery-2026-12-18T13-40-25.511Z-2cdf6b54\\run.json"
+    },
+    {
+      "check": "Casos representativos añadidos",
+      "recordedAt": "2026-12-18T13:40:50.102Z",
+      "cases": [
+        "draft",
+        "partial",
+        "accepted",
+        "stale",
+        "chain",
+        "cancelledDraft",
+        "cancelledConfirmed",
+        "closed"
+      ],
+      "photoSha256": "6dd708adcfaba7e267bfbe4216fc92ba3f73bad0f519643acae0b8620ed04af0",
+      "previousEvidence": "docs\\evidence\\recovery-2026-12-18T13-40-25.511Z-2cdf6b54\\run.json"
+    },
+    {
+      "check": "Persistencia después de reiniciar API",
+      "recordedAt": "2026-12-18T13:40:53.994Z",
+      "oldPid": 16224,
+      "newPid": 15760,
+      "result": {
+        "cases": 8,
+        "photoSha256": "6dd708adcfaba7e267bfbe4216fc92ba3f73bad0f519643acae0b8620ed04af0",
+        "accountsAndRolesPreserved": true,
+        "inactiveAccountRejected": true,
+        "terminalMutationsRejected": true,
+        "knownReplayUnchanged": true,
+        "oldSessionsRejected": false
+      },
+      "previousEvidence": "docs\\evidence\\recovery-2026-12-18T13-40-25.511Z-2cdf6b54\\run.json"
+    },
+    {
+      "check": "Persistencia después de parar y arrancar PostgreSQL",
+      "recordedAt": "2026-12-18T13:41:01.571Z",
+      "before": {
+        "role": "compras_admin",
+        "db": "postgres",
+        "directory": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/.local/pgdata",
+        "host": "127.0.0.1",
+        "port": 55473,
+        "identifier": "7718001749852270568",
+        "started": "2026-12-18 13:40:26.63233+00"
+      },
+      "after": {
+        "role": "compras_admin",
+        "db": "postgres",
+        "directory": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/.local/pgdata",
+        "host": "127.0.0.1",
+        "port": 55473,
+        "identifier": "7718001749852270568",
+        "started": "2026-12-18 13:40:57.345127+00"
+      },
+      "result": {
+        "cases": 8,
+        "photoSha256": "6dd708adcfaba7e267bfbe4216fc92ba3f73bad0f519643acae0b8620ed04af0",
+        "accountsAndRolesPreserved": true,
+        "inactiveAccountRejected": true,
+        "terminalMutationsRejected": true,
+        "knownReplayUnchanged": true,
+        "oldSessionsRejected": false
+      },
+      "previousEvidence": "docs\\evidence\\recovery-2026-12-18T13-40-25.511Z-2cdf6b54\\run.json"
+    },
+    {
+      "check": "Respaldo lógico de ambas bases completo",
+      "recordedAt": "2026-12-18T13:41:08.045Z",
+      "backupFolder": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\backups\\2026-12-18T13-41-03.388Z-ae901681",
+      "files": [
+        {
+          "database": "compras_dev",
+          "bytes": 106736,
+          "sha256": "9e331f7ebfe78dcc17ca5f1ba2d71257a50aaf5bb000c6c6c7b62d695bcc4e38"
+        },
+        {
+          "database": "compras_test",
+          "bytes": 2797330,
+          "sha256": "86abb5565d256f60cec5aba3d57f93e3cf25d725b1d02563f0c1639d58193a26"
+        }
+      ],
+      "versions": {
+        "pg_dump": "pg_dump (PostgreSQL) 18.7",
+        "pg_restore": "pg_restore (PostgreSQL) 18.7"
+      },
+      "previousEvidence": "docs\\evidence\\recovery-2026-12-18T13-40-25.511Z-2cdf6b54\\run.json"
+    },
+    {
+      "check": "Dependencias de restauración instaladas desde bloqueo",
+      "recordedAt": "2026-12-18T13:41:27.812Z",
+      "command": "npm ci",
+      "installation": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-40-25.511Z-2cdf6b54\\restored",
+      "previousEvidence": "docs\\evidence\\recovery-2026-12-18T13-40-25.511Z-2cdf6b54\\run.json"
+    },
+    {
+      "check": "Continuación sobre destino propio aún vacío; sin repetir reinicios ni respaldo",
+      "recordedAt": "2026-12-18T13:43:39.851Z",
+      "previousEvidence": "docs\\evidence\\recovery-2026-12-18T13-40-25.511Z-2cdf6b54\\run.json"
+    },
+    {
+      "check": "Origen y propósito equivocado rechazados antes de restaurar",
+      "recordedAt": "2026-12-18T13:43:40.463Z"
+    },
+    {
+      "check": "Restauración real y comparación inicial exacta",
+      "recordedAt": "2026-12-18T13:43:45.971Z",
+      "destination": {
+        "role": "compras_admin",
+        "db": "postgres",
+        "directory": "C:/Users/kaosk/source/repos/compras-recepciones-conciliacion/.local/recovery/2026-12-18T13-40-25.511Z-2cdf6b54/restored/.local/pgdata",
+        "host": "127.0.0.1",
+        "port": 55473,
+        "identifier": "7720638748845939248",
+        "started": "2026-12-18 13:43:38.278948+00"
+      },
+      "result": {
+        "complete": true,
+        "comparedBeforeNewWrites": true,
+        "databases": [
+          {
+            "database": "compras_dev",
+            "purpose": "development",
+            "exactBusinessMatch": true,
+            "sessions": 0
+          },
+          {
+            "database": "compras_test",
+            "purpose": "test",
+            "exactBusinessMatch": true,
+            "sessions": 0
+          }
+        ]
+      }
+    },
+    {
+      "check": "Destino poblado rechazado sin nueva restauración",
+      "recordedAt": "2026-12-18T13:43:46.175Z"
+    },
+    {
+      "check": "Permisos, terminales y replay después de restauración",
+      "recordedAt": "2026-12-18T13:43:58.469Z",
+      "result": {
+        "cases": 8,
+        "photoSha256": "6dd708adcfaba7e267bfbe4216fc92ba3f73bad0f519643acae0b8620ed04af0",
+        "accountsAndRolesPreserved": true,
+        "inactiveAccountRejected": true,
+        "terminalMutationsRejected": true,
+        "knownReplayUnchanged": true,
+        "oldSessionsRejected": true
+      }
+    },
+    {
+      "check": "Operación nueva y continuidad de secuencia",
+      "recordedAt": "2026-12-18T13:44:00.029Z",
+      "result": {
+        "id": "5b164e0e-a92a-4298-b1bf-a258739f64d8",
+        "number": "9",
+        "total": "26.23",
+        "supplier": "25c0dbe0-ba1e-495e-b9ad-ad7eba597d88",
+        "product": "67413f40-b12c-46a9-8599-5d7ce22a7616",
+        "sequenceContinues": true
+      }
+    },
+    {
+      "check": "Migraciones y seed repetidos conservan datos recuperados",
+      "recordedAt": "2026-12-18T13:44:09.073Z"
+    },
+    {
+      "check": "Destino restaurado reiniciado y comprobado",
+      "recordedAt": "2026-12-18T13:44:17.642Z",
+      "result": {
+        "cases": 8,
+        "photoSha256": "6dd708adcfaba7e267bfbe4216fc92ba3f73bad0f519643acae0b8620ed04af0",
+        "accountsAndRolesPreserved": true,
+        "inactiveAccountRejected": true,
+        "terminalMutationsRejected": true,
+        "knownReplayUnchanged": true,
+        "oldSessionsRejected": true
+      }
+    },
+    {
+      "check": "Instalación independiente de fuentes candidatas",
+      "recordedAt": "2026-12-18T13:44:36.343Z",
+      "files": 179,
+      "command": "npm ci",
+      "copiedWorkingTree": true,
+      "priorPrivateConfiguration": false
+    },
+    {
+      "check": "Instalación limpia: acceso, catálogo tras 007/008 y recorrido funcional",
+      "recordedAt": "2026-12-18T13:45:07.665Z",
+      "result": {
+        "cases": 8,
+        "photoSha256": "271f794851be6feca504ab4bdbe35e318b0795869176f245e5059398e0e0c13e",
+        "accountsAndRolesPreserved": true,
+        "inactiveAccountRejected": true,
+        "terminalMutationsRejected": true,
+        "knownReplayUnchanged": true,
+        "oldSessionsRejected": false
+      }
+    },
+    {
+      "check": "Instalación limpia opera con datos propios",
+      "recordedAt": "2026-12-18T13:45:08.531Z",
+      "result": {
+        "id": "4c93f003-10b2-4f44-b854-b6b73bea932b",
+        "number": "9",
+        "total": "26.23",
+        "supplier": "12ce2247-0a53-441d-95da-49d6b33ae8cc",
+        "product": "7cf57245-0dc6-4a0e-8ec4-5af2cba9ac9b",
+        "sequenceContinues": true
+      }
+    }
+  ],
+  "installations": {
+    "source": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion",
+    "restored": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-40-25.511Z-2cdf6b54\\restored",
+    "clean": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-40-25.511Z-2cdf6b54\\clean"
+  },
+  "pending": [
+    "Interfaz de instalaciones restaurada y limpia",
+    "Teclado físico con pestaña visible"
+  ],
+  "sessionPolicy": "Sessions excluded; restored accounts and states retained",
+  "restoredIdentifier": "7720638748845939248",
+  "finalSourcePostgresRunning": false,
+  "finalApiRunning": false,
+  "resumedFrom": "docs\\evidence\\recovery-2026-12-18T13-40-25.511Z-2cdf6b54\\run.json",
+  "previousFailure": {
+    "recordedAt": "2026-12-18T13:41:40.986Z",
+    "name": "Error",
+    "message": "Destino incorrecto o no vacío"
+  },
+  "cleanIdentifier": "7720639564315290256",
+  "failure": {
+    "recordedAt": "2026-12-18T13:46:37.268Z",
+    "name": "TypeError",
+    "message": "f.startsWith is not a function"
+  }
+}

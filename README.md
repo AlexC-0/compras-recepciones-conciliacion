@@ -92,7 +92,7 @@ Compras mantiene proveedores, referencias y borradores y confirma, cancela o cie
 
 Sesiones persistidas en PostgreSQL, cookies HttpOnly y SameSite=Strict, vencimiento de ocho horas, hash scrypt, límite de intentos y comprobación de origen/cabecera y token CSRF. En HTTP local se utiliza `COMPRAS_SECURE_COOKIE=false`. HTTPS o `NODE_ENV=production` exigen cookie Secure. El despliegue externo queda fuera del alcance local.
 
-La V1 sigue abierta: quedan teclado físico visible y comprobaciones de respaldo, restauración, persistencia e instalación limpia. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
+La V1 sigue abierta: queda la revisión posterior del candidato y sus evidencias después del commit/push manual. Véanse `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` y `docs/STATUS.md`.
 
 ## Catálogo y consulta operativa
 
@@ -113,3 +113,22 @@ GET /api/orders añade supplierId opcional, q hasta 160 caracteres y situation=a
 Migraciones nuevas 007 y 008: actividad/versiones, historial, versiones de borradores y criterio operativo compartido; corrección posterior de la protección de identidad con ramas SQL separadas por tipo. Las migraciones ya aplicadas, incluidas 007 y sus huellas, permanecen intactas. No se modifican 001–006 ni la compatibilidad acotada de 001/002.
 
 Comprobación del 17 de diciembre de 2026: 142/142 pruebas de integración, tipos y compilación correctos. Conservación y reejecución del catálogo: node scripts/check-catalogue-migration.mjs. Recorridos DOM y capturas del catálogo/listado comprobados; teclado físico visible pendiente. Estado y evidencias en docs/STATUS.md. La V1 sigue abierta.
+
+## Persistencia y recuperación local
+
+El recorrido del 18 de diciembre de 2026 comprobó reinicios reales de API/PostgreSQL, respaldo custom de ambas bases, restauración en un clúster nuevo e instalación independiente de las fuentes candidatas. Conserva cuentas, estados, acuerdos, históricos, permisos, secuencias y recibos idempotentes. Se excluyen únicamente los datos efímeros de sesiones al restaurar; las cuentas no se sustituyen ni reactivan.
+
+Desde esta raíz, con las APIs propias detenidas:
+
+```powershell
+powershell.exe -NoProfile -File scripts/install-postgres-client.ps1
+npm run recovery:verify
+```
+
+La instalación principal conserva dependencias y PGDATA. Los ensayos crean recursos privados en .local/recovery y respaldos fuera de PGDATA en .local/backups. Cada destino tiene configuración y credenciales de conexión nuevas. Se verifican directorio, servidor, puerto, identificador, marcador y propósito, y se rechaza una base poblada o ajena antes de restaurar. No se crean servicios globales ni rutas públicas de respaldo.
+
+La regresión se ejecutó sobre la copia independiente: 142/142 correctas. Doce comprobaciones de recuperación validaron destinos/archivos inválidos y preservación del destino. La comparación inicial de restauración precede a sesiones y operaciones nuevas; una auditoría adicional de ACL comprueba también funciones, secuencias, esquema, bases y membresías.
+
+El pendiente de teclado del 17 de diciembre quedó resuelto con Chrome visible y Windows SendInput: filtros, detalle/retorno, error y foco, edición/confirmación y cancelación con motivo/casilla. Las evidencias distinguen preparación DOM, capturas y teclas reales. Los ejecutores alternativos completos mediante CDP siguen sin ejecutarse.
+
+[Guía de recuperación](docs/RECOVERY.md), [matriz de aceptación](docs/ACCEPTANCE.md) y [estado/evidencias](docs/STATUS.md) contienen comandos, recursos y límites. No se declara cerrada la V1: falta revisar el candidato después de su commit/push manual.

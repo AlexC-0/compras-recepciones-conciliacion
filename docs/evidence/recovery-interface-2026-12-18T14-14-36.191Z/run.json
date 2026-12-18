@@ -1,0 +1,2104 @@
+{
+  "recordedAt": "2026-12-18T14:15:20.275Z",
+  "origin": "http://127.0.0.1:3193",
+  "browser": "Chrome 158.0.0.0",
+  "system": "Windows 10 x64",
+  "restored": {
+    "consult": {
+      "documents": 2,
+      "chainDocuments": 3,
+      "history": true,
+      "filtersAndReturn": true,
+      "closedAndCancelled": true
+    },
+    "newOperation": {
+      "id": "89ae6ac1-df6c-4ab1-a628-9ed07a2169fc",
+      "number": "10",
+      "status": "confirmed",
+      "total": "27.78",
+      "version": 3
+    },
+    "terminal": "cancelled"
+  },
+  "clean": {
+    "consult": {
+      "documents": 2,
+      "chainDocuments": 3,
+      "history": true,
+      "filtersAndReturn": true,
+      "closedAndCancelled": true
+    },
+    "newOperation": {
+      "id": "277b87db-a3e7-4e34-9fc1-85aeadcc8bcc",
+      "number": "10",
+      "total": "27.78",
+      "createdEditedConfirmed": true,
+      "validationErrorChecked": true,
+      "activation": "DOM"
+    }
+  },
+  "nativeKeyboard": {
+    "method": "Windows SendInput",
+    "window": {
+      "title": "Compras, recepciones y conciliación - Google Chrome",
+      "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "pid": 29520,
+      "uniqueTitleMatch": true
+    },
+    "completed": [
+      "Búsqueda y filtro operativo mediante Tab/teclas",
+      "Abrir detalle y volver conservando contexto mediante Enter",
+      "Cantidad negativa y error visible",
+      "Consulta, descarte explícito y corrección de cantidad",
+      "Guardar borrador y confirmar pedido",
+      "Motivo, casilla y confirmación de cancelación terminal",
+      "Foco visible en controles y antes de enviar"
+    ],
+    "events": [
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y conciliaciónProveedores y r"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y conciliaciónProveedores y r"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Descartar intento tras consultar el estado"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Descartar intento tras consultar el estado"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Proveedor"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar ciclo vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar ciclo vigente"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar estado vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar estado vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar ciclo vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Descartar intento tras consultar el estado"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y conciliaciónProveedores y r"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Confirmar pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Confirmar pedido"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Control",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "2",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": ".",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "2",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "5",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "0",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y conciliaciónProveedores y r"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Confirmar pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y conciliaciónProveedores y r"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Conciliación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Documentos"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Actividad"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Ciclo del pedido"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Ciclo del pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Ciclo del pedido"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Actividad"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Actividad"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Documentos"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Documentos"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Conciliación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Conciliación"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Preparar cierre con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Preparar cierre con datos vigentes"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Preparar cierre con datos vigentes"
+      },
+      {
+        "key": "P",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "d",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "i",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "d",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "o",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "n",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "l",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "d",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "o",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "n",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "o",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "m",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "p",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "r",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "o",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "b",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "i",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "ó",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "n",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "d",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "r",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "u",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "p",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "r",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "i",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "ó",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "n",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Confirmo la transición terminal del pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Confirmo la transición terminal del pedido"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "visible": "visible",
+        "focus": true,
+        "label": "Confirmar cancelación"
+      }
+    ],
+    "initialEvents": [
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BODY",
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y concili"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "A",
+        "label": "CCompras, recepcionesy conciliación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Pedidos y conciliación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Proveedores y referencias"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Cerrar sesión"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Nuevo pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Actualizar"
+      },
+      {
+        "key": "2",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Buscar pedido o proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Buscar pedido o proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Proveedor del pedido"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Situación operativa"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Situación operativa"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Estado del pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Ir a página"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Ir a página"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Abrir pedido 5"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Abrir pedido 4"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Abrir pedido 2"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BODY",
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y concili"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "← Volver a pedidos"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar estado vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Conciliación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Documentos"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Actividad"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Actividad"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Actividad"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Documentos"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Documentos"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Conciliación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Conciliación"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar estado vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar estado vigente"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "← Volver a pedidos"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BODY",
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y concili"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "← Volver a pedidos"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar estado vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar ciclo vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Control",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "-",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "1",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Alt",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BODY",
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y concili"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BODY",
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y concili"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Descartar intento tras consultar el estado"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Descartar intento tras consultar el estado"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Proveedor"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar ciclo vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar ciclo vigente"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar estado vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar estado vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar ciclo vigente"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Consultar valores actuales del catálogo"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Proveedor"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "SELECT",
+        "label": "Referencia 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Descartar intento tras consultar el estado"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BODY",
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y concili"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Confirmar pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Confirmar pedido"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Control",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "2",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": ".",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "2",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "5",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "0",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Cantidad 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Precio unitario 1"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Añadir línea"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Guardar borrador"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BODY",
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y concili"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Confirmar pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BODY",
+        "label": "CCompras, recepcionesy conciliaciónESPACIO DE TRABAJOPedidos y concili"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Conciliación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Documentos"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Actividad"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Ciclo del pedido"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Ciclo del pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Ciclo del pedido"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Actividad"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Actividad"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Documentos"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Documentos"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Conciliación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Conciliación"
+      },
+      {
+        "key": "Shift",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cierre con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cierre con datos vigentes"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cancelación con datos vigentes"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Preparar cierre con datos vigentes"
+      },
+      {
+        "key": "P",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "d",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "i",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "d",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "o",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "n",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "l",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "d",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "o",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "n",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "o",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "m",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "p",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "r",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "o",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "b",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "i",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "ó",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "n",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "d",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "r",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "u",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "p",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "e",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "r",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "a",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "c",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "i",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "ó",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "n",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "TEXTAREA",
+        "label": "Motivo de cancelación"
+      },
+      {
+        "key": " ",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Confirmo la transición terminal del pedido"
+      },
+      {
+        "key": "Tab",
+        "trusted": true,
+        "tag": "INPUT",
+        "label": "Confirmo la transición terminal del pedido"
+      },
+      {
+        "key": "Enter",
+        "trusted": true,
+        "tag": "BUTTON",
+        "label": "Confirmar cancelación"
+      }
+    ],
+    "eventCount": 133,
+    "allTrusted": true,
+    "allVisible": true,
+    "allFocused": true,
+    "initialMousePreparation": "Preparación de datos mediante controles DOM; un clic nativo en el encabezado recuperó foco web antes de continuar con teclas",
+    "result": {
+      "id": "89ae6ac1-df6c-4ab1-a628-9ed07a2169fc",
+      "number": "10",
+      "total": "27.78",
+      "status": "cancelled"
+    }
+  },
+  "correctedAttempts": [
+    {
+      "issue": "API auxiliar terminó con el proceso que la lanzó",
+      "correction": "Ejecutor permanece abierto hasta parada explícita; proceso y creación verificados antes de detener"
+    },
+    {
+      "issue": "La ventana perdió primer plano y la protección rechazó enviar teclas",
+      "correction": "Identificar una única ventana propia y activar solo esa ventana; comprobar foco real después de cada movimiento"
+    },
+    {
+      "issue": "Un cálculo de tabulaciones desde BODY no reflejaba el punto secuencial conservado por Chrome",
+      "correction": "Primera tabulación de anclaje y comprobación del control realmente enfocado antes de activar"
+    },
+    {
+      "issue": "Localizador de casilla incluía un punto ajeno al nombre aria",
+      "correction": "Usar el nombre accesible vigente"
+    }
+  ],
+  "cleanup": {
+    "loggedOutBoth": true,
+    "closedOnlyOwnAuxiliaries": true,
+    "ownApiAndPostgresStopped": true,
+    "otherTabsUntouched": true,
+    "temporaryAccessFilesRemoved": true
+  },
+  "completed": true
+}

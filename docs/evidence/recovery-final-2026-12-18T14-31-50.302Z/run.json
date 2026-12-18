@@ -1,0 +1,471 @@
+{
+  "recordedAt": "2026-12-18T14:31:52.056Z",
+  "root": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion",
+  "branch": "main",
+  "head": "1efbd170fa500fab4c21815f2974fee61063ae2d",
+  "remote": "https://github.com/AlexC-0/compras-recepciones-conciliacion.git",
+  "remoteHead": "1efbd170fa500fab4c21815f2974fee61063ae2d",
+  "stagedFiles": [],
+  "sourceInventory": [
+    {
+      "path": ".env.example",
+      "bytes": 260,
+      "sha256": "a18e190430df8380b1f390e6dd614173fa075f31aa9bae720e55268d5bacce56"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 32,
+      "sha256": "27e8bab28b503e7af1cace7c5db732ba92c960ecb03590ea9d0061296ab65621"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 64,
+      "sha256": "6ffec789632091aa94c3c430b96a8df5ca771fbeefd15a3c6bb47b90767fe6a9"
+    },
+    {
+      "path": ".prettierrc.json",
+      "bytes": 36,
+      "sha256": "d623eadcad488cd6ccacaa3528047bbf2e4ddf63c819af0434c7e2232cbc59df"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 11599,
+      "sha256": "304bd6790479a6b4eb9fd326b7115d111dcacbb37fd53520bae79b8909536e4c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17330,
+      "sha256": "dae1e141fd2adf59fbce0473ed982f035c746cfcff6c7e9d74e6e5adf622cb9f"
+    },
+    {
+      "path": "apps/api/src/app.ts",
+      "bytes": 28428,
+      "sha256": "e85f609e51298e8e82e80185553a7126c8fe0416bb021bcc79496b0e18616fe3"
+    },
+    {
+      "path": "apps/api/src/catalogue.ts",
+      "bytes": 6170,
+      "sha256": "1f9ad2a3bafc261e9416a5267f1ff1ce809afede0742e13612e16f9131dd7805"
+    },
+    {
+      "path": "apps/api/src/db.ts",
+      "bytes": 2075,
+      "sha256": "bcb2119badd3b83bab5ba4cd4ddafa8b17a9d9e3ceb40025a884cc74d1f387e7"
+    },
+    {
+      "path": "apps/api/src/documents.ts",
+      "bytes": 6739,
+      "sha256": "a1231807966e60fd41304fbc146e582c001ad34c92e873ff9324bb7934e2e5bd"
+    },
+    {
+      "path": "apps/api/src/domain.ts",
+      "bytes": 3464,
+      "sha256": "1dae4124aeb5f5f1537e3bc41a941a2dbf00228e64893957bfd3c6e93edee1d4"
+    },
+    {
+      "path": "apps/api/src/order-lifecycle.ts",
+      "bytes": 6223,
+      "sha256": "547fd71c34f08fa7761bc8cf89b6725a28c32e23a2acb6ec611451c02dfe902d"
+    },
+    {
+      "path": "apps/api/src/price-decisions.ts",
+      "bytes": 7274,
+      "sha256": "c92c3d25d1e949c77b183b2bf516fd723601910488ea7933d7e89387cf7c8b03"
+    },
+    {
+      "path": "apps/api/src/server.ts",
+      "bytes": 945,
+      "sha256": "a673dd77d54410ba2b5a9ac775f0b2d8034c680447cf8a7f0f359d777fd917e0"
+    },
+    {
+      "path": "apps/web/index.html",
+      "bytes": 438,
+      "sha256": "829132a58cdcb1d2ddca574a24f582be01ccfab4f5668204b9f01a1d5b62447a"
+    },
+    {
+      "path": "apps/web/public/favicon.svg",
+      "bytes": 197,
+      "sha256": "361d99dfcff0b40244c9a0bc36528b9e5710160c3b00ef1c54716ef78382405a"
+    },
+    {
+      "path": "apps/web/src/CatalogueMaintenance.tsx",
+      "bytes": 10464,
+      "sha256": "ff46c8aa1a4874e0e1883c05e936784d019ef57d63f5bf7479d170a8da88009e"
+    },
+    {
+      "path": "apps/web/src/Documents.tsx",
+      "bytes": 15728,
+      "sha256": "7c8498a3210b1ba2d01802f7d9518ffbc835a9c952d8d8f31348ef73eb96df06"
+    },
+    {
+      "path": "apps/web/src/Lifecycle.tsx",
+      "bytes": 10075,
+      "sha256": "10877d97559d84756fd2da4bf817cca7e5e3066edc7a1ad2336c1160eba33a8d"
+    },
+    {
+      "path": "apps/web/src/PriceDecisions.tsx",
+      "bytes": 12975,
+      "sha256": "741bb1f9e2b4e8c5aae815948036bed167b1ac43c5c0b797706841b63f2e3418"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "bytes": 44812,
+      "sha256": "856062c2cd0db2b2d9e28388f392752c3d3a06f46acec31863b37913e876072c"
+    },
+    {
+      "path": "apps/web/src/operations.tsx",
+      "bytes": 4218,
+      "sha256": "6428294b90316fb667d68ceab0ad4ebbf4dca0c677ac703934b2e1937bf7c381"
+    },
+    {
+      "path": "apps/web/src/style.css",
+      "bytes": 12131,
+      "sha256": "98d971e120be21fce04b9caecbf1c797d805762e8a067b04ec3777f8e4dace35"
+    },
+    {
+      "path": "db/migrations/001_purchasing.sql",
+      "bytes": 5686,
+      "sha256": "595688e3644507b5473b921e6733ba69047ee9748514bf4ad39c979ada2f410a"
+    },
+    {
+      "path": "db/migrations/002_session_lock.sql",
+      "bytes": 634,
+      "sha256": "85bb615ce0383c3b063227a6ae6b046df5ade5d7eeaa776c11d674ce46d861d5"
+    },
+    {
+      "path": "db/migrations/003_price_decisions.sql",
+      "bytes": 3280,
+      "sha256": "29d7dc25eee555d1bd1d7d4fd692d7dba032ae941546aa6140bc3c5d7c2ca3b1"
+    },
+    {
+      "path": "db/migrations/004_existing_support.sql",
+      "bytes": 401,
+      "sha256": "ad93ffaf8eb6eeb8e0a89e22c2310fb6301f7059f1f56e54593ae9fe1c3caea7"
+    },
+    {
+      "path": "db/migrations/005_document_rectifications.sql",
+      "bytes": 4744,
+      "sha256": "6ecd981b33c2e4ab8fcee946b33209ff24fcb890d77e15dcf2c35f6642af4547"
+    },
+    {
+      "path": "db/migrations/006_order_lifecycle.sql",
+      "bytes": 6433,
+      "sha256": "c756498b164b725874aa5236a63babfa3bc1b7fe16c186f77a576f53d5a90b3a"
+    },
+    {
+      "path": "db/migrations/007_catalogue_operations.sql",
+      "bytes": 5372,
+      "sha256": "31388678a9f1ce5c50b4cdde96056eafac552819ae5629ff5d764efa011c9b5c"
+    },
+    {
+      "path": "db/migrations/008_catalogue_identity_guard.sql",
+      "bytes": 621,
+      "sha256": "23f1bf0004d2b21251d3730b0a8280b3eefffba46203f8675e7f5bee62e287c9"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "bytes": 8451,
+      "sha256": "3b3cf79800594ef8fa4097450f9d796cf313bbf9c57935b1f01e289bc2ed212e"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "bytes": 17429,
+      "sha256": "91deeab33e3784b1412f6e624abe544360e00c2525bcc5ff72651d727131ed7a"
+    },
+    {
+      "path": "docs/DEMO.md",
+      "bytes": 11602,
+      "sha256": "0cae18819f158a902251ce9d6fd6015f8b3c5f9c3167edc9e311cf420f96ff6f"
+    },
+    {
+      "path": "docs/PROJECT_BRIEF.md",
+      "bytes": 17345,
+      "sha256": "1419f98053968db343e62e8324a195aba18a904f5f7465e0cf866a6628fff296"
+    },
+    {
+      "path": "docs/RECOVERY.md",
+      "bytes": 11894,
+      "sha256": "fe0cb6e6fb2be66815c878b89a12f655989c87cb3a568880ed7364abcf99c4fb"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "bytes": 13080,
+      "sha256": "661ef71598461e748983fc84b17dc8ad37b21966c7d7121c375e599a09a51fb8"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 78126,
+      "sha256": "021065984a50945ca6e222ada9cedda39d46dd4d6ba741db944ae135e3efc8e1"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1748,
+      "sha256": "2fa2802f883e536c22c179a84104c1042d29c608c67134e8291b8fec67b5c7c8"
+    },
+    {
+      "path": "scripts/catalogue-ui-test.mjs",
+      "bytes": 3366,
+      "sha256": "d4aee43b62c5ca204e20d8a7d5c8d23834071a6ff9dcb827ebb8d94a3d42d547"
+    },
+    {
+      "path": "scripts/check-catalogue-migration.mjs",
+      "bytes": 5066,
+      "sha256": "3605dfb39add5674bda50dc550aa4e2f0cf1831291e22fde25ce0fe540ae61e6"
+    },
+    {
+      "path": "scripts/check-local.mjs",
+      "bytes": 3140,
+      "sha256": "4ce455afc60e0f4ccf11dfa4c0b98a95be8676034af8fdca7280fe32fb710ce9"
+    },
+    {
+      "path": "scripts/check-migrations.mjs",
+      "bytes": 4752,
+      "sha256": "c55e809f899e6f27f8ee0272d241ff2b4237f8928c1642e9b1c8aadebe9e7ddf"
+    },
+    {
+      "path": "scripts/check-order-lifecycle-migration.mjs",
+      "bytes": 4096,
+      "sha256": "f19c71bf2f5ce6af34b8346818d852ef22b9fb9babb4e035a8158fb61db6f930"
+    },
+    {
+      "path": "scripts/check-rectifications-migration.mjs",
+      "bytes": 4134,
+      "sha256": "20a7cdc31d8cd88bb09b40a3d160775137a94190cf2af8e6825d8fc34fb9ae8d"
+    },
+    {
+      "path": "scripts/evidence.mjs",
+      "bytes": 1336,
+      "sha256": "e7f3e5a6b42d1d0319df1e838fc8efedca5a71919b41c17ccce3033d8404497b"
+    },
+    {
+      "path": "scripts/install-postgres-client.ps1",
+      "bytes": 2139,
+      "sha256": "cf6283db8013654fb3d2e74f1f1a7297989c35ae8cf6aace78f6d18705525e82"
+    },
+    {
+      "path": "scripts/local-db.d.mts",
+      "bytes": 386,
+      "sha256": "5da85257d785d8fb41fe42eb051f32bb4765012b1d48133f10aee2bc08c25652"
+    },
+    {
+      "path": "scripts/local-db.mjs",
+      "bytes": 12037,
+      "sha256": "76b3a221b2323ddf29fda117b0291f733b12e5ef044813b1767d0c62b60510ad"
+    },
+    {
+      "path": "scripts/migration-fingerprints.d.mts",
+      "bytes": 357,
+      "sha256": "b74317124b974bb459bdc424b668f360b6c7271f31ae7974268634ee21948cef"
+    },
+    {
+      "path": "scripts/migration-fingerprints.mjs",
+      "bytes": 1582,
+      "sha256": "8fd80258e3eca971b4fd6166cff3439b210671d5f630408d6a8489b1d5ba8bf2"
+    },
+    {
+      "path": "scripts/recovery-cases.mjs",
+      "bytes": 13670,
+      "sha256": "634040f17a6072a97924e9c5af535dcdf772a708fa3942b6cbcfc4510dd0fb78"
+    },
+    {
+      "path": "scripts/recovery-keyboard.ps1",
+      "bytes": 4239,
+      "sha256": "5d4901b85b406d8846059130b2d94d9a533bf0daba3bb860d26692d82c6266fe"
+    },
+    {
+      "path": "scripts/recovery-permissions.mjs",
+      "bytes": 5872,
+      "sha256": "b3a2ddb14d331f24bec3d6dd0eeb1ea0e17ab49489bde798d80347fb339e4acd"
+    },
+    {
+      "path": "scripts/recovery-serve.mjs",
+      "bytes": 3854,
+      "sha256": "1fd9417d793fe800b772a85d74c1e25b0beb9b42f92b2d1fde2bd9406568d638"
+    },
+    {
+      "path": "scripts/recovery-tools.mjs",
+      "bytes": 26205,
+      "sha256": "d01ff2dc8d091dd4670c918a665f02cef3b00b11418397537693df28f7dd55e1"
+    },
+    {
+      "path": "scripts/recovery.mjs",
+      "bytes": 2919,
+      "sha256": "07d14111de1028190a566d582707747820f338992b18901bd502fed015d9b361"
+    },
+    {
+      "path": "scripts/ui-server.mjs",
+      "bytes": 609,
+      "sha256": "cbc9d643c62b8448ed1f767ff49356bcbc0fbd5e623b194a432a036b95a57c28"
+    },
+    {
+      "path": "scripts/ui-test.mjs",
+      "bytes": 9851,
+      "sha256": "b2aa542754187849335101c9e6c6153fe967781da36b8837297c4a1502e75791"
+    },
+    {
+      "path": "scripts/verify-recovery.mjs",
+      "bytes": 18349,
+      "sha256": "2cbf8711480b871935352b7dcf18ba1657cf8dc1b4b3c851bf532e4dd4053bd3"
+    },
+    {
+      "path": "tests/catalogue-operations.ts",
+      "bytes": 23460,
+      "sha256": "35921a9e39c1684c4d7936f23587dbc5d25b9aedf5d5cf118db83db9271ef8c9"
+    },
+    {
+      "path": "tests/catalogue-ui.mjs",
+      "bytes": 16467,
+      "sha256": "d82c29ae638291d008e04ee499ac242c8a1dc1eebb785123c4e67500dff68c4d"
+    },
+    {
+      "path": "tests/document-rectifications-ui.mjs",
+      "bytes": 17230,
+      "sha256": "a31d19f2509743188f94c6511b8896e626503e2f240a4b7b7b4fc9c74c2decff"
+    },
+    {
+      "path": "tests/document-rectifications.ts",
+      "bytes": 33038,
+      "sha256": "21fd1cf764c05668603986edd73bce4349c994a4f8aeb7e51d43a05db11b4b91"
+    },
+    {
+      "path": "tests/integration.ts",
+      "bytes": 29061,
+      "sha256": "bcd3a07e855db3960b6a7a498639eb8d532dfe124df24728543ba71cd94ab6cd"
+    },
+    {
+      "path": "tests/lifecycle-decisions-request.mjs",
+      "bytes": 2621,
+      "sha256": "6af981a2aaabf546c714f3e64b2b83cdafa7ca2d8ec5b6e9470b62f7a7b92ff1"
+    },
+    {
+      "path": "tests/lifecycle-support.ts",
+      "bytes": 3610,
+      "sha256": "e2f2445ee325b21e08dfade62331ddc9d399872bf6614bf41f6d1d696c695fdb"
+    },
+    {
+      "path": "tests/migration-fingerprints.ts",
+      "bytes": 2174,
+      "sha256": "925f6679408b8797fc352960ac27dc352e4fc2fc05e1448cb0c334844a8735aa"
+    },
+    {
+      "path": "tests/order-lifecycle-ui.mjs",
+      "bytes": 18457,
+      "sha256": "b949121e864f6c75c1a0b9fcf19094b698cf350ba7fbbcd887a432aec4096f1e"
+    },
+    {
+      "path": "tests/order-lifecycle.ts",
+      "bytes": 32637,
+      "sha256": "08f749914193419193c7928c75ad9851cce099fae274f17b1594ca42cd42d3b3"
+    },
+    {
+      "path": "tests/price-decisions-ui.mjs",
+      "bytes": 16974,
+      "sha256": "e70f1b3aba1d72b03f4dd13833d3a923883103209531c5ce1774e5e5e98dbd7c"
+    },
+    {
+      "path": "tests/price-decisions.ts",
+      "bytes": 28510,
+      "sha256": "d69634da702828d0f962ec2973406544377970dab4078a57301cfcdeb1412cc4"
+    },
+    {
+      "path": "tests/recovery-destination.mjs",
+      "bytes": 3130,
+      "sha256": "ea7b1f9451d5475a3a0a766e66c918f2df81db3d4be1588dfe30690a22bd1c4f"
+    },
+    {
+      "path": "tests/recovery-tools.mjs",
+      "bytes": 3329,
+      "sha256": "d1219645b4dbbe517879a6ddcd8d6134ce6cba770041fe072352eb4ad8deac8b"
+    },
+    {
+      "path": "tests/recovery-ui.mjs",
+      "bytes": 7091,
+      "sha256": "d848e209a8fc5a7caa77a9d579cbc968443dc6952c03d3701df0c428c9bd5a5b"
+    },
+    {
+      "path": "tests/rectification-support.ts",
+      "bytes": 8469,
+      "sha256": "e1cdb41a33817fa6fc0ce9b2a4524371b8536eb4308e352affbaca710c866220"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 459,
+      "sha256": "2e397414b163e4c75194e5094999ae908c5339307bd9da1ca54abd638eb60602"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 255,
+      "sha256": "9cf781a402fc6c49480d06e2ddc4d6cc93ea2321f34844e8b284e31eb802f540"
+    }
+  ],
+  "correspondence": {
+    "restored": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-40-25.511Z-2cdf6b54\\restored",
+    "clean": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-40-25.511Z-2cdf6b54\\clean",
+    "allFinalPublicInputsCopiedByBytes": true,
+    "applicationAndTypescriptTestFilesIdenticalToIndependentRegression": 34,
+    "initialExecutionInventory": "docs/evidence/recovery-2026-12-18T13-43-36.940Z-66bf6690/clean-source-manifest.json",
+    "laterToolsAndDocumentationCheckedSeparately": true,
+    "noIndexOrRemotesInCopies": true
+  },
+  "backup": {
+    "privateFolder": ".local\\backups\\2026-12-18T13-41-03.388Z-ae901681",
+    "complete": true,
+    "files": [
+      {
+        "database": "compras_dev",
+        "purpose": "development",
+        "bytes": 106736,
+        "sha256": "9e331f7ebfe78dcc17ca5f1ba2d71257a50aaf5bb000c6c6c7b62d695bcc4e38"
+      },
+      {
+        "database": "compras_test",
+        "purpose": "test",
+        "bytes": 2797330,
+        "sha256": "86abb5565d256f60cec5aba3d57f93e3cf25d725b1d02563f0c1639d58193a26"
+      }
+    ],
+    "sourceMigrationsUnchanged": true,
+    "archivesUnchanged": true
+  },
+  "checks": {
+    "independentRegression": {
+      "tests": 142,
+      "pass": 142,
+      "fail": 0,
+      "evidence": "docs\\evidence\\recovery-2026-12-18T13-47-36.316Z-14d14730\\independent-regression",
+      "resultSha256": "dd148403b96052d51256b144a7964b5bb700793526b19ee2fc6edf096ebb8f15"
+    },
+    "recoveryTests": {
+      "tests": 12,
+      "pass": 12,
+      "evidence": "docs\\evidence\\recovery-safety-2026-12-18T14-27-42.852Z"
+    },
+    "independentFinalBuild": 0,
+    "independentToolTests": 6,
+    "aclComparison": "docs/evidence/recovery-permissions-2026-12-18T14-23-04.210Z/run.json",
+    "sessionContinuity": "docs/evidence/session-recovery-2026-12-18T14-29-18.471Z/run.json",
+    "interfaceAndKeyboard": "docs/evidence/recovery-interface-2026-12-18T14-14-36.191Z/run.json"
+  },
+  "editorial": {
+    "files": 36,
+    "findings": [],
+    "configurationSecretMatches": 0,
+    "scope": "Archivos de texto públicos nuevos/modificados, nombres, manifiestos y superficies propias comprobadas"
+  },
+  "cleanup": {
+    "sourceApiInitiallyRunning": false,
+    "sourcePostgresInitiallyRunning": false,
+    "ownApisStopped": true,
+    "ownPostgresStopped": true,
+    "originalDataAndBackupsRetained": true,
+    "temporaryAccessFilesRemoved": true,
+    "ownAuxiliariesClosed": true,
+    "otherBrowserTabsPreserved": true
+  },
+  "pending": [
+    "Commit y push manuales",
+    "Revisión posterior del candidato y evidencias publicadas",
+    "Ejecutores alternativos completos CDP no ejecutados; recorrido de interfaz y teclado nativo sí comprobado"
+  ],
+  "v1Closed": false
+}

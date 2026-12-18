@@ -1,0 +1,24 @@
+
+> compras-recepciones-conciliacion@0.1.0 test:recovery
+> node --test tests/recovery-tools.mjs tests/recovery-destination.mjs
+
+✔ Destino restaurado no vacío y origen original rechazados sin tocar datos (1135.2838ms)
+✔ Propósito incorrecto y metadatos de ensayo ajenos rechazados (229.3962ms)
+✔ Archivo de recuperación missing rechazado antes de escribir en PostgreSQL (394.4028ms)
+✔ Archivo de recuperación altered rechazado antes de escribir en PostgreSQL (393.3696ms)
+✔ Archivo de recuperación incomplete rechazado antes de escribir en PostgreSQL (404.7108ms)
+✔ Archivo de recuperación unreadable rechazado antes de escribir en PostgreSQL (421.828ms)
+✔ Recursos nuevos permanecen dentro del directorio propio; origen y rutas externas rechazados (11.0498ms)
+✔ Variables privadas de base y aplicación no se heredan a instalaciones o procesos hijos (2.0384ms)
+✔ Respaldo inexistente o sin finalización rechazado antes de herramientas (5.6272ms)
+✔ Bytes alterados, truncados o formato equivocado no se marcan correctos (26.7744ms)
+✔ Fallo de herramienta conserva log privado y no produce un éxito (101.948ms)
+✔ Comparación exige todas las tablas, exactitud decimal, secuencias y permisos (9.2627ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4204.3927

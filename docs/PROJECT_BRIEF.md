@@ -83,7 +83,7 @@ El listado filtra en servidor por estado y pagina con orden estable. GET /api/or
 
 ## Evolución pendiente de V1
 
-Recorrido físico de teclado visible, respaldo, restauración, persistencia tras reinicios e instalación limpia; después, aceptación final. Mantenimiento del catálogo y filtros operativos implementados.
+Persistencia, respaldo, restauración, instalación independiente y recorrido de teclado visible comprobados el 18 de diciembre de 2026. La revisión posterior del candidato publicado determinará la aceptación final; la V1 permanece abierta.
 
 Las rectificaciones conservan originales y referencias. No incorporan pagos, abonos fiscales, contabilidad ni devoluciones físicas. La implementación actual no constituye el cierre de V1.
 
@@ -104,3 +104,11 @@ La autorización SQL precede a opciones, recuentos y páginas. Los proveedores d
 GET /api/orders añade supplierId opcional, q hasta 160 caracteres y situation=all|pending_receipt|pending_invoice|invoiced_unreceived|pending_price|ready_to_close. Conserva status, page y pageSize y añade suppliers al resultado. GET /api/suppliers y /api/products conservan los arrays completos para consumidores existentes; con paged=1 devuelven items/total/page/totalPages/pageSize, admiten q y activity=all|active|inactive|available, y products también supplierId. No existe un corte silencioso. PUT /api/suppliers/:id admite version y name/active; PUT /api/products/:id, version y description/active. GET de cada identidad seguido de /history consulta todo su historial de mantenimiento, solo para Compras.
 
 Migraciones nuevas 007 y 008: actividad/versiones, historial, versiones de borradores y criterio operativo compartido; corrección posterior de la protección de identidad con ramas SQL separadas por tipo. Las migraciones ya aplicadas, incluidas 007 y sus huellas, permanecen intactas. No se modifican 001–006 ni la compatibilidad acotada de 001/002.
+
+## Recuperación y candidato local
+
+Las herramientas locales incorporan respaldo custom verificable, aprovisionamiento de un clúster nuevo, restauración/comparación y preparación de fuentes independientes con sus dependencias y configuración propias. Las cuentas/hashes/estados, históricos, fotografías, permisos, secuencias y resultados idempotentes se conservan; las filas de sesiones se excluyen para impedir su reactivación.
+
+Los reinicios de API y PostgreSQL se comprobaron por separado. La restauración comparó todas las tablas de negocio antes de nuevas operaciones, y después comprobó acceso por perfiles, cuenta inactiva, terminales, replay, secuencias, migraciones/seed y un reinicio del destino. La copia limpia aplicó 001–008 desde cero, compiló, arrancó y ejecutó la regresión 142/142. Los casos y datos completos son privados; los manifiestos públicos contienen recuentos y huellas.
+
+Las dos instalaciones pasaron consulta y operación de interfaz. El recorrido pendiente de teclado se completó mediante Windows SendInput sobre la ventana propia visible, con foco, error/corrección y cancelación explícita. No acredita otros sistemas operativos, accesibilidad exhaustiva, capacidad productiva ni despliegue. RECOVERY.md y ACCEPTANCE.md detallan procedimientos y evidencias.

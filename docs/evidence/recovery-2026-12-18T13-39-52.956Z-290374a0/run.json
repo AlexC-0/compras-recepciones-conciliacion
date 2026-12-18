@@ -1,0 +1,29 @@
+{
+  "command": "node scripts/verify-recovery.mjs",
+  "startedAt": "2026-12-18T13:39:52.973Z",
+  "complete": false,
+  "platform": "win32",
+  "node": "v24.13.0",
+  "initial": {
+    "api": false,
+    "postgres": false
+  },
+  "checks": [],
+  "installations": {
+    "source": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion",
+    "restored": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-39-52.956Z-290374a0\\restored",
+    "clean": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-39-52.956Z-290374a0\\clean"
+  },
+  "pending": [
+    "Interfaz de instalaciones restaurada y limpia",
+    "Teclado físico con pestaña visible"
+  ],
+  "sessionPolicy": "Sessions excluded; restored accounts and states retained",
+  "failure": {
+    "recordedAt": "2026-12-18T13:39:53.003Z",
+    "name": "Error",
+    "message": "connect ECONNREFUSED 127.0.0.1:55473"
+  },
+  "finalSourcePostgresRunning": false,
+  "finalApiRunning": false
+}

@@ -49,7 +49,7 @@ npm run evidence ejecuta 142 pruebas contra PostgreSQL real, incluidas las 117 a
 
 node scripts/ui-server.mjs sirve la compilación en http://127.0.0.1:3194 contra compras_test. Identificar la pestaña propia del Chrome existente antes de actuar. tests/order-lifecycle-ui.mjs contiene los pasos funcionales, y tests/price-decisions-ui.mjs la preparación y aceptación reutilizadas.
 
-El recorrido mediante extensión completó cancelaciones, bloqueos, cierre, historial, privacidad, filtro, segunda página y retorno. Chrome mantuvo la pestaña oculta; se activaron controles DOM nativos y se conservaron validaciones. El detalle se comprobó a 1440/768/375 sin desbordamiento. El recorrido físico de teclado y una auditoría exhaustiva de accesibilidad siguen pendientes.
+El recorrido mediante extensión completó cancelaciones, bloqueos, cierre, historial, privacidad, filtro, segunda página y retorno. Chrome mantuvo la pestaña oculta; se activaron controles DOM nativos y se conservaron validaciones. El detalle se comprobó a 1440/768/375 sin desbordamiento. En aquella ejecución quedó pendiente el recorrido físico de teclado; se completó el 18 de diciembre mediante Windows SendInput. La auditoría exhaustiva de accesibilidad no se declara realizada.
 
 La variante completa npm run test:ui exige COMPRAS_CDP_URL del Chrome autorizado. Está ampliada y comprobada sintácticamente, pero no se ejecutó. No abre un navegador alternativo ni cierra el compartido. Al terminar el recorrido mediante extensión se cerró sesión y únicamente la pestaña auxiliar propia.
 
@@ -71,3 +71,13 @@ node scripts/check-catalogue-migration.mjs verifica identidades, conservación y
 tests/catalogue-ui.mjs contiene pasos reproducibles sobre la pestaña propia ya autenticada; recibe datos de setup para conservar contexto al cambiar de perfil. npm run test:catalogue-ui necesita COMPRAS_CDP_URL del Chrome autorizado y la única pestaña propia en http://127.0.0.1:3194. Usa credenciales ficticias de configuración local en memoria, no abre otro navegador ni cierra el compartido. Este ejecutor CDP completo está comprobado sintácticamente y pendiente de ejecución; los pasos equivalentes sí se ejecutaron mediante la conexión disponible.
 
 Los recorridos del 17 de diciembre utilizaron controles DOM en Chrome 158 y fotografías a 1440/375. Incluyen revisión de borrador, actividad, historial, respuesta perdida, filtros, página 2, respuesta tardía y continuidad de documentos con referencia inactiva para ambos perfiles. La pestaña estaba oculta y Windows no identificó una ventana con el título del proyecto: quedan pendientes Tab/Enter, foco/error y el panel de cancelación/cierre con teclado físico visible. No se atribuye esa comprobación a las activaciones DOM.
+
+## Recuperación y teclado comprobados
+
+La guía RECOVERY.md ejecuta respaldo/restauración e instalación limpia, con referencias a manifiestos y comprobaciones. El recorrido añadió ocho casos representativos privados y conservó sus identificadores, cantidades, fotografías, vínculos y recibos después de reiniciar y recuperar. La instalación independiente usa sus propios datos nuevos, no el respaldo del origen.
+
+En cada instalación: acceder como Compras, localizar el pedido parcial mediante filtros, abrir documentos y actividad, volver conservando contexto, consultar la cadena de sustitución y revisar Cerrado/Cancelado. Crear otro borrador con una referencia disponible, corregir una cantidad negativa, guardar y confirmar. El importe comprobado de 2,250 por 12,3456 es 27,78 EUR. tests/recovery-ui.mjs conserva los pasos DOM sobre la pestaña autorizada; los datos concretos permanecen en la referencia privada del ensayo.
+
+El recorrido visible de teclado utilizó scripts/recovery-keyboard.ps1, que envía Windows SendInput únicamente a la ventana propia verificada. Se alcanzaron búsqueda/situación con Tab y teclas, se abrió y volvió del detalle con Enter, se revisó un error real, se consultó/descartó expresamente el intento, se corrigió/guardó/confirmó y se completó cancelación con motivo y casilla. Las pulsaciones registradas fueron confiables con visibilidad y foco reales. La preparación de datos y un clic nativo de recuperación del foco no se presentan como teclas.
+
+Solo se cerraron las auxiliares propias tras cerrar sesión. APIs y clústeres de ensayo quedaron detenidos; configuración y respaldos permanecen privados. ACCEPTANCE.md contiene la matriz vigente. La V1 no queda cerrada antes de la revisión posterior al commit/push manual.

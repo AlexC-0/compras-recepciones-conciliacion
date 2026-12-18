@@ -1,0 +1,14 @@
+{
+  "command": "npm run test:recovery",
+  "testCommand": "node --test tests/recovery-tools.mjs tests/recovery-destination.mjs",
+  "exitCode": 0,
+  "tests": 12,
+  "pass": 12,
+  "fail": 0,
+  "originalPrivateOutputSha256": "5463b2f75f5557f853e458550075445f74c36e0e66ca4d0a79db0cd1a1327751",
+  "publicUtf8OutputSha256": "7fff29f23323038f48753237b723aa223dfdd21aa98050eb85305b5cd582fe7a",
+  "recordedAt": "2026-12-18T14:27:42.870Z",
+  "database": "compras_dev",
+  "cluster": "restored",
+  "dataBeforeAfterUnchanged": true
+}

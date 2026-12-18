@@ -39,7 +39,7 @@
 - Listado paginado de servidor con orden estable; conservar filtro/página al volver y descartar respuestas tardías de filtros o cuentas anteriores. No volver al recorte silencioso en 200 ni filtrar solo los registros cargados.
 - Mantener la instancia del panel de ciclo y el intento al consultar un estado terminal para recuperar respuestas perdidas sin reactivar pedidos. Documentos anulados terminales son históricos, sin sustitución ejecutable.
 - Conservar migraciones 001–006 aplicadas. Verificar conservación con node scripts/check-order-lifecycle-migration.mjs y compatibilidad histórica sin ampliar excepciones.
-- La V1 sigue abierta: teclado físico visible, respaldo, restauración, persistencia e instalación limpia pendientes.
+- La V1 sigue abierta hasta la revisión posterior del candidato publicado. Persistencia, recuperación, instalación independiente y teclado visible comprobados el 18 de diciembre de 2026; conservar la matriz de aceptación.
 
 - Catálogo: solo Compras cambia nombre de proveedor, descripción o actividad. Pertenencia/código/unidad son estables; no eliminar ni liberar códigos inactivos. Disponibilidad exige proveedor y referencia activos sin propagar marcas propias.
 - Mantenimiento con versión esperada, catálogo/historial/evento/recibo en un cliente y transacción; autorizar antes de replay. Historial inmutable y permisos UPDATE por columnas, sin DELETE/TRUNCATE.
@@ -48,3 +48,13 @@
 - order_work comparte preparación del cierre con listado, detalle y trigger. Filtros y opciones parten de pedidos autorizados antes de recuentos y páginas; solo documentos activos y confirmados operativos para trabajo pendiente.
 - Conservar migraciones 001–008 aplicadas. Verificar node scripts/check-catalogue-migration.mjs y compatibilidad histórica. La corrección de 008 no reescribe 007. Seed aditivo sin tocar catálogo mantenido.
 - Mantener las 142 pruebas y evidencias independientes. Distinguir activación DOM, revisión de capturas y teclado físico visible; este último permanece pendiente si no se identifica/restaura la ventana autorizada.
+
+- Recuperación local: scripts/recovery*.mjs y verify-recovery.mjs. Respaldos, configuraciones, credenciales e instantáneas completas solo en .local ignorado. No añadir endpoints públicos ni mostrar conexiones/contraseñas/cookies.
+- Conservar el origen. Destinos nuevos y vacíos, PGDATA/identificador propios, marcador de ensayo y propósito verificados. Clústeres secuenciales en loopback 55473; sin --clean, borrados, reinicializaciones o disparadores deshabilitados.
+- Respaldar ambas bases con pg_dump custom y snapshot exportado por base, sin escrituras/pruebas durante la captura. Marcar completo solo tras éxito de herramientas, tamaño/SHA-256 y lectura del índice. No borrar archivos parciales ni evidencias de intentos corregidos.
+- Excluir solo filas de sessions; preservar su esquema, cuentas/hashes/estados y rechazar cookies antiguas tras restaurar. Nuevas credenciales de roles de destino, sin copiar ciegamente conexiones del origen.
+- Comparar todas las tablas de negocio, secuencias, estructura y permisos antes de nuevas operaciones. Repetir migraciones/seed sin reactivar catálogo o cuentas; comprobar replay y reinicio del destino. Mantener separado el ensayo de instalación limpia.
+- Copiar fuentes candidatas por bytes, incluidos cambios sin commit; sin node_modules, dist, .local ni configuración previa. Limpiar variables privadas heredadas en hijos. Metadata Git de prueba sin índice/remotos/hooks, sin staging ni commits.
+- Mantener las 142 pruebas de regresión; ejecutar la batería sobre instalación independiente y conservar pruebas de recuperación separadas. Un argv real alimenta testCommand. No repetir baterías correctas por cambios exclusivamente documentales o de recopilación.
+- recovery-serve conserva un registro de PID/ejecutable/comando/creación y verifica identidad de clúster antes de parar. Cerrar solo auxiliares propias identificadas por URL/título y eliminar únicamente archivos efímeros propios de acceso.
+- Windows SendInput solo sobre la única ventana Chrome propia acreditada. No confundir preparación DOM/clics/capturas con teclas nativas. Conservar evidencia de foco, visibilidad, validación y cancelación; si la identidad/foco no puede comprobarse, registrar el punto pendiente.

@@ -1,0 +1,106 @@
+{
+  "command": "node scripts/recovery-permissions.mjs",
+  "startedAt": "2026-12-18T14:23:04.214Z",
+  "complete": true,
+  "installations": [
+    {
+      "kind": "source",
+      "installation": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion",
+      "identifier": "7718001749852270568",
+      "databases": [
+        {
+          "database": "compras_dev",
+          "sha256": "e07688a7d3e72d4726e0d288def5746f1686b0b9a56c9e823c4e3c83ff9d7f3c",
+          "counts": {
+            "relations": 247,
+            "functions": 21,
+            "schemas": 3,
+            "database": 4,
+            "memberships": 0,
+            "defaults": 0
+          }
+        },
+        {
+          "database": "compras_test",
+          "sha256": "211648a4958d6a149953f7cc34c5ddde46e138383e74ceeba2175ac0b6d39968",
+          "counts": {
+            "relations": 247,
+            "functions": 21,
+            "schemas": 3,
+            "database": 4,
+            "memberships": 0,
+            "defaults": 0
+          }
+        }
+      ],
+      "matchesSource": true
+    },
+    {
+      "kind": "restored",
+      "installation": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-40-25.511Z-2cdf6b54\\restored",
+      "identifier": "7720638748845939248",
+      "databases": [
+        {
+          "database": "compras_dev",
+          "sha256": "e07688a7d3e72d4726e0d288def5746f1686b0b9a56c9e823c4e3c83ff9d7f3c",
+          "counts": {
+            "relations": 247,
+            "functions": 21,
+            "schemas": 3,
+            "database": 4,
+            "memberships": 0,
+            "defaults": 0
+          }
+        },
+        {
+          "database": "compras_test",
+          "sha256": "211648a4958d6a149953f7cc34c5ddde46e138383e74ceeba2175ac0b6d39968",
+          "counts": {
+            "relations": 247,
+            "functions": 21,
+            "schemas": 3,
+            "database": 4,
+            "memberships": 0,
+            "defaults": 0
+          }
+        }
+      ],
+      "matchesSource": true
+    },
+    {
+      "kind": "clean",
+      "installation": "C:\\Users\\kaosk\\source\\repos\\compras-recepciones-conciliacion\\.local\\recovery\\2026-12-18T13-40-25.511Z-2cdf6b54\\clean",
+      "identifier": "7720639564315290256",
+      "databases": [
+        {
+          "database": "compras_dev",
+          "sha256": "e07688a7d3e72d4726e0d288def5746f1686b0b9a56c9e823c4e3c83ff9d7f3c",
+          "counts": {
+            "relations": 247,
+            "functions": 21,
+            "schemas": 3,
+            "database": 4,
+            "memberships": 0,
+            "defaults": 0
+          }
+        },
+        {
+          "database": "compras_test",
+          "sha256": "211648a4958d6a149953f7cc34c5ddde46e138383e74ceeba2175ac0b6d39968",
+          "counts": {
+            "relations": 247,
+            "functions": 21,
+            "schemas": 3,
+            "database": 4,
+            "memberships": 0,
+            "defaults": 0
+          }
+        }
+      ],
+      "matchesSource": true
+    }
+  ],
+  "comparison": "ACL of databases, schema, relations, sequences, functions, default grants and role memberships; normalized role names instead of OIDs",
+  "sourceBusinessPreserved": true,
+  "finishedAt": "2026-12-18T14:23:14.834Z"
+}
